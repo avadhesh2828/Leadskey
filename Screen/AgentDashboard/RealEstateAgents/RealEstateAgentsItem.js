@@ -17,10 +17,6 @@ import {
   statusColor,
 } from '../../../constants/appStyles';
 
-import {authAgentPropertyDelete} from '../../../api/auth';
-import {Toast} from 'react-native-toast-message/lib/src/Toast';
-
-import DocumentPicker from 'react-native-document-picker';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import Loader from '../../../Components/loader';
 
