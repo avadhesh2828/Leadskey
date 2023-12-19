@@ -1,0 +1,259 @@
+import React, {useState} from 'react';
+import {
+  KeyboardAvoidingView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+  ActivityIndicator,
+  Image,
+  ScrollView,
+} from 'react-native';
+import {processLogin} from '../Services/RequestService';
+import {useUserInfo} from '../contexts/userInfo';
+// import { ActivityIndicator } from "react-native-paper";
+import TextBox from '../Components/textBox';
+import {colors} from '../constants/appStyles';
+import LinearGradient from 'react-native-linear-gradient';
+
+export default function Login(props) {
+  const [mobile, setMobile] = useState('');
+  const [password, setPassword] = useState('');
+  const [loading, setLoading] = useState(false);
+  const {onLogin, fcmToken, user} = useUserInfo();
+  const [error, setError] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
+  function onPressLogin() {
+    setError(false);
+    setErrorMsg('');
+
+    setLoading(true);
+
+    console.log('setMpin to setAccounttransferpin', mobile, password);
+    processLogin(mobile, password, fcmToken)
+      .then(data => {
+        console.log('processLogin', data);
+        if (data.status) {
+          if (data.responseData.mpin && data.responseData.mpin !== 'NULL') {
+            onLogin(data.responseData);
+          } else {
+            props.navigation.navigate('SetMPIN', {mobile, password});
+          }
+          console.log('login to setMPIN ');
+        } else {
+          setError(true);
+          if (typeof data.message === 'string') setErrorMsg(data?.message);
+          else setErrorMsg('Invalid Login details!');
+        }
+      })
+      .catch(error => {
+        //alert
+        setError(true);
+        setErrorMsg('error in catch:');
+        console.log('login Api', error);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  }
+  {
+    console.log('Login+++++++++++++');
+  }
+  return (
+    <ScrollView
+      style={{flex: 1, width: '100%', backgroundColor: colors.background}}>
+      <KeyboardAvoidingView
+        style={{
+          alignItems: 'center',
+          flex: 1,
+          padding: 10,
+          justifyContent: 'space-around',
+        }}>
+        <View
+          style={{
+            width: '20%',
+            justifyContent: 'center',
+            alignItems: 'center',
+            margin: 5,
+          }}>
+          <Image
+            style={{width: 75, height: 75}}
+            resizeMode="center"
+            source={require('../assets/logo.png')}
+          />
+        </View>
+        <View>
+          <TextBox
+            style={{fontSize: 24, textAlign: 'center', color: colors.white}}>
+            {'Login Here'}
+          </TextBox>
+          <TextBox
+            style={{
+              fontSize: 12,
+              marginTop: 10,
+              color: colors.primary,
+              textAlign: 'center',
+            }}>
+            {'Please enter Registered mobile Number\nand Password to login'}
+          </TextBox>
+          {error && (
+            <TextBox
+              style={{
+                fontSize: 16,
+                margin: 15,
+                color: '#f00',
+                textAlign: 'center',
+              }}>
+              {errorMsg}
+            </TextBox>
+          )}
+        </View>
+
+        <View style={{width: '80%', marginHorizontal: 20, marginTop: 10}}>
+          {/* <Text style={{ margin: 20, fontSize: 16 }}>Phone Number</Text> */}
+          <TextInput
+            autoFocus={true}
+            selectionColor={colors.primary}
+            placeholder="Phone Number"
+            placeholderTextColor={'#666'}
+            keyboardType="phone-pad"
+            maxLength={10}
+            value={mobile}
+            style={{
+              paddingVertical: 5,
+              paddingHorizontal: 20,
+              borderRadius: 5,
+              fontSize: 16,
+              borderWidth: 1,
+              textAlign: 'center',
+              borderColor: colors.primary,
+              color: colors.white,
+              backgroundColor: colors.background2,
+            }}
+            onChangeText={text => setMobile(text)}
+          />
+          {/* <Text style={{ margin: 20, fontSize: 16 }}>Password</Text> */}
+          <TextInput
+            selectionColor={colors.primary}
+            placeholder="Password"
+            placeholderTextColor={'#666'}
+            secureTextEntry={true}
+            value={password}
+            style={{
+              marginTop: 20,
+              paddingVertical: 5,
+              paddingHorizontal: 20,
+              borderRadius: 5,
+              fontSize: 16,
+              borderWidth: 1,
+              textAlign: 'center',
+              borderColor: colors.primary,
+              color: colors.white,
+              backgroundColor: colors.background2,
+            }}
+            onChangeText={text => setPassword(text)}
+          />
+          <View
+            style={{
+              width: '100%',
+              justifyContent: 'center',
+              alignItems: 'center',
+            }}>
+            <LinearGradient
+              start={{x: 0, y: 0}}
+              end={{x: 0, y: 1}}
+              colors={['#96939e', '#2b263e']}
+              style={{
+                marginTop: 30,
+                borderRadius: 20,
+                width: '50%',
+                height: 40,
+                alignContent: 'center',
+                justifyContent: 'center',
+              }}>
+              {loading ? (
+                <ActivityIndicator
+                  size={'large'}
+                  color={colors.primary}></ActivityIndicator>
+              ) : (
+                <TouchableOpacity
+                  style={{
+                    width: 'auto',
+                    // borderRadius: 5,
+
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    // backgroundColor: colors.primary,
+                  }}
+                  onPress={onPressLogin}>
+                  <TextBox
+                    style={{color: '#fff', fontWeight: 'bold', fontSize: 14}}>
+                    CONFIRM
+                  </TextBox>
+                </TouchableOpacity>
+              )}
+            </LinearGradient>
+          </View>
+          {/* {loading ? (
+            <View style={{marginTop: 30, height: 40}}>
+              <ActivityIndicator size={'large'}></ActivityIndicator>
+            </View>
+          ) : (
+            <LinearGradient
+              start={{x: 0, y: 0}}
+              end={{x: 0, y: 1}}
+              colors={['#96939e', '#2b263e']}
+              style={{marginTop: 30, borderRadius: 20}}>
+              <TouchableOpacity
+                style={{
+                  width: 'auto',
+                  borderRadius: 5,
+                  height: 40,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  // backgroundColor: colors.primary,
+                }}
+                onPress={onPressLogin}>
+                <TextBox
+                  style={{color: '#fff', fontWeight: 'bold', fontSize: 14}}>
+                  LOGIN
+                </TextBox>
+              </TouchableOpacity>
+            </LinearGradient>
+          )} */}
+        </View>
+
+        <View style={{height: 25}}></View>
+      </KeyboardAvoidingView>
+      <View style={{alignItems: 'center'}}>
+        <TextBox style={{color: colors.white, fontSize: 12}}>
+          Forget Password ?
+        </TextBox>
+        <TextBox
+          onPress={() => {
+            props.navigation.navigate('ForgetPassword');
+          }}
+          style={{color: colors.primary, fontWeight: 'bold', fontSize: 14}}>
+          RESET PASSWORD
+        </TextBox>
+      </View>
+      <View style={{alignItems: 'center', marginTop: 10}}>
+        <TextBox style={{color: colors.white, fontSize: 12}}>
+          Don't have an account ?
+        </TextBox>
+        <TextBox
+          onPress={() => {
+            props.navigation.navigate('Register');
+          }}
+          style={{
+            color: colors.primaryLight,
+            fontWeight: 'bold',
+            fontSize: 14,
+          }}>
+          REGISTER NOW !
+        </TextBox>
+      </View>
+    </ScrollView>
+  );
+}

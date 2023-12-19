@@ -1,0 +1,55 @@
+{
+  "project_info": {
+    "project_number": "809031802815",
+    "project_id": "leadskey-1973",
+    "storage_bucket": "leadskey-1973.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:809031802815:android:f7e1a87ca7d693efeccb0a",
+        "android_client_info": {
+          "package_name": "com.leadskey"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "809031802815-62vr474qlap1o0qmgc8v96kbaoichr63.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.leadskey",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "809031802815-m9grv83uqauem360ttem7avspu5ttf0e.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.leadskey",
+            "certificate_hash": "710049fd485676e995e9c72a4cf2f9dbe92bd0ab"
+          }
+        },
+        {
+          "client_id": "809031802815-p3vseumvb1rcb22ut278d1cu5h98nsiu.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCn1lWZzsh7RiC5sbt8a2bK2wjpSZbdHp4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "809031802815-p3vseumvb1rcb22ut278d1cu5h98nsiu.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

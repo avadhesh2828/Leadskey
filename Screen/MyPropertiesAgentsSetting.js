@@ -1,0 +1,601 @@
+import React, {useState, useEffect, useRef} from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  KeyboardAvoidingView,
+  TextInput,
+  TouchableOpacity,
+  ActivityIndicator,
+  Image,
+  ScrollView,
+  Switch,
+} from 'react-native';
+
+import TextBox from '../Components/textBox';
+import CountDown from 'react-native-countdown-component';
+
+import {createAccount} from '../Services/RequestService';
+import SmoothPinCodeInput from 'react-native-smooth-pincode-input';
+import {sendMobileOTP} from '../Services/RequestService';
+import {colors, spacing, statusColor} from '../constants/appStyles';
+import LinearGradient from 'react-native-linear-gradient';
+import {
+  activeInactiveProperty,
+  allowBroker,
+  getProjectSubscriptionPacks,
+  getRealestatePropertySubscriptionPacks,
+  projectsPriceList,
+  reprojectsPriceList,
+  uploadComtact,
+} from '../api/auth';
+import {Toast} from 'react-native-toast-message/lib/src/Toast';
+import PopupView from '../Components/popup';
+import PacksDialog from '../Components/packsDialog';
+import ConfirmationDialog from '../Components/confirmationDialog';
+import DocumentPicker from 'react-native-document-picker';
+import Ionicons from 'react-native-vector-icons/Ionicons';
+import TelecallerAssignAgentsProject from './AgentDashboard/TelecallerAssignAgentsProject';
+import AssignTelecallerAgentsProject from './AgentDashboard/AssignTelecallerAgentsProject';
+
+export default function MyPropertiesAgentsSetting(props) {
+  const [showDialog, setShowDialog] = React.useState(false);
+  const [showDialog2, setShowDialog2] = useState(false);
+  const [message, setMessage] = useState('');
+  const [confirmText, setConfirmText] = useState('OK');
+  const [cancelText, setCancelText] = useState('Cancel');
+  const [pay_type, setPay_type] = useState(1);
+  const [packs, setPacks] = useState([]);
+  const [loadingPacks, setLoadingPacks] = useState(false);
+  const [uploadPopup, setUploadPopup] = useState(false);
+  const [packsPublisher, setPacksPublisher] = useState([]);
+  const [amount, setAmount] = useState('');
+  //   const [item, setSelectedItem] = useState();
+  const [isEnabled, setIsEnabled] = useState(true);
+  const [isEnabledBroker, setIsEnabledBroker] = useState(false);
+
+  const {item, navigation, index, phone, mpin, propertyId} =
+    props?.navigation?.state?.params;
+
+  const toggleSwitch = data => {
+    setIsEnabled(previousState => !previousState);
+    console.log('data', data);
+    if (isEnabled) {
+      activeInactiveProperty(phone, mpin, data?.id, 1);
+    }
+  };
+
+  const toggleSwitchBroker = () =>
+    setIsEnabledBroker(previousState => !previousState);
+
+  const onGetPacks = () => {
+    setLoadingPacks(true);
+    console.log('data are ', phone, mpin, item);
+
+    getRealestatePropertySubscriptionPacks(
+      phone,
+      mpin,
+      propertyId,
+      item?.category_id,
+      pay_type,
+    )
+      .then(data => {
+        if (data.status === true) {
+          console.log('packs value is ', data.responseData?.Packages);
+          setPacks(data.responseData?.Packages);
+        }
+      })
+      .catch(er => {
+        console.log(er);
+      })
+      .finally(() => {
+        setLoadingPacks(false);
+      });
+  };
+
+  const onGetPacksPublisher = () => {
+    setLoadingPacks(true);
+    console.log('data are ', phone, mpin, propertyId, item?.isRealEstate);
+    if (item?.isRealEstate === false) {
+      getRealestatePropertySubscriptionPacks(
+        phone,
+        mpin,
+        propertyId,
+        item?.category_id,
+        pay_type,
+      )
+        .then(data => {
+          if (data.status === true) {
+            console.log('packs value is', data.responseData?.packages);
+            setPacksPublisher(data.responseData?.packages);
+          }
+        })
+        .catch(er => {
+          console.log(er);
+        })
+        .finally(() => {
+          setLoadingPacks(false);
+        });
+    }
+  };
+
+  useEffect(() => {
+    if (showDialog === true) {
+      onGetPacksPublisher();
+    }
+  }, [showDialog]);
+
+  useEffect(() => {
+    if (showDialog === true) {
+      onGetPacks();
+    }
+  }, [showDialog]);
+
+  const assignTelecaller = item => {
+    // setSelectedItem(item);
+    console.log('item', item);
+    if (item.status === 1 && item.paid_amount === 0) {
+      // Upgrade subscription button funcality
+      setPay_type(1);
+      setMessage('To assign Telecaller \n Need to upgrade package');
+      setCancelText('Not now');
+      setConfirmText('Upgrade');
+      setShowDialog2(true);
+    } else if (item.status === 2) {
+      // Publish button funcality
+      setPay_type(1);
+      setMessage('To assign Telecaller \n Need to Publish Project');
+      setCancelText('Not now');
+      setConfirmText('Publish');
+      setShowDialog2(true);
+    } else if (item.status === 9) {
+      // Renew button funcality
+      setPay_type(9);
+      setMessage('To assign Telecaller \n Need to Renew Project');
+      setCancelText('Not now');
+      setConfirmText('Renew');
+      setShowDialog2(true);
+    } else if (
+      item?.status === 1 &&
+      item?.paid_amount > 0 &&
+      item?.tele_budget === 0
+    ) {
+      setMessage('To assign Telecaller \n Need to add Budget');
+      setCancelText('Not now');
+      setConfirmText('Add Budget');
+      setShowDialog2(true);
+    } else if (item?.tele_budget === 0) {
+      setMessage('To assign Telecaller \n Need to add Budget');
+      setCancelText('Not now');
+      setConfirmText('Add Budget');
+      setShowDialog2(true);
+    } else {
+      props.navigation.navigate('TelecallerAssignProject', {item});
+    }
+  };
+
+  const onUploadContacts = async item => {
+    setUploadPopup(false);
+    try {
+      const file = await DocumentPicker.pick({
+        copyTo: 'documentDirectory',
+      });
+      // if (file[0]?.type === 'text/comma-separated-values') {
+      console.log('file', file);
+      const imageData = {
+        uri: file[0]?.fileCopyUri,
+        name: file[0]?.name,
+        type: file[0]?.type,
+      };
+      let formData = new FormData();
+      formData.append('csv_file', imageData);
+      console.log('file', imageData);
+      uploadComtact(
+        {
+          mobile: phone,
+          mpin: mpin,
+          property_id: item?.id,
+          property_type: 're',
+        },
+        formData,
+      ).then(res =>
+        Toast.show({
+          type: 'success',
+          text1: 'Numbers Uploaded Successfully!',
+        }),
+      );
+      // }
+      //    else {
+      //     Toast.show({
+      //       type: 'error',
+      //       text1: 'Invalid File Type! Please Enter CSV File Type',
+      //     });
+      //   }
+    } catch (error) {
+      if (DocumentPicker.isCancel(error)) {
+        // The user canceled the document picker.
+      } else {
+        throw error;
+      }
+    }
+  };
+
+  const publishProject = item => {
+    // setSelectedItem(item);
+    console.log('publishProject', item);
+    // Publish button funcality
+    setPay_type(1);
+    setMessage('Publish Project');
+    setCancelText('Not now');
+    setConfirmText('Publish');
+    setShowDialog(true);
+  };
+
+  function editProperty(item, screen, data, itemData) {
+    console.log('onItemPress', item, screen, data);
+    props.navigation.navigate(screen, {projectId: item});
+  }
+
+  return (
+    <View style={{flex: 1, width: '100%', backgroundColor: colors.background}}>
+      {/* <HeaderBackButton {...props} title={'My Properties'} /> */}
+      <ScrollView style={{flex: 1, width: '100%'}}>
+        <View
+          style={{
+            flexDirection: 'row',
+            justifyContent: 'flex-start',
+            alignItems: 'center',
+            padding: 20,
+          }}>
+          <TouchableOpacity
+            onPress={() => {
+              props.navigation.goBack();
+            }}>
+            <Ionicons
+              name="chevron-back-outline"
+              size={30}
+              color={colors.white}
+            />
+          </TouchableOpacity>
+          <Text
+            numberOfLines={1}
+            style={[
+              styles.realstateText,
+              {
+                textAlign: 'center',
+                fontSize: spacing(22),
+
+                fontWeight: '500',
+              },
+            ]}>
+            {item?.project_name}
+          </Text>
+        </View>
+        <View
+          style={{
+            flex: 1,
+
+            marginVertical: 10,
+          }}>
+          {/* <View style={styles.rowComponenet}>
+            <Text style={[styles.realstateText, {textAlign: 'center'}]}>
+              {'Status'}
+            </Text>
+            <TextBox
+              style={{
+                fontSize: spacing(18),
+                fontWeight: 'bold',
+                color: statusColor[item?.status],
+                marginRight: spacing(15),
+              }}>
+              {item.status === 0
+                ? 'Under Verification'
+                : item.status === 1
+                ? 'Published'
+                : item.status === 2
+                ? 'Publish'
+                : item.status === 3
+                ? 'Waiting to be published'
+                : item.status === 4
+                ? 'Cancelled'
+                : null}
+            </TextBox>
+          </View> */}
+          {/* {item.status === 2 ? (
+            <View style={styles.rowComponenet}>
+              <Text style={[styles.realstateText, {textAlign: 'center'}]}>
+                {'Action'}
+              </Text>
+              <TouchableOpacity
+                onPress={() => publishProject(item)}
+                style={{
+                  backgroundColor: colors.background3,
+                  paddingHorizontal: spacing(20),
+                  paddingVertical: spacing(10),
+                  borderRadius: spacing(10),
+                }}>
+                <TextBox
+                  style={{
+                    fontSize: spacing(16),
+                    fontWeight: 'bold',
+                    color: 'white',
+                  }}>
+                  Publish
+                </TextBox>
+              </TouchableOpacity>
+            </View>
+          ) : null} */}
+
+          <View style={styles.rowComponenet}>
+            <Text style={[styles.realstateText, {textAlign: 'center'}]}>
+              {'Upload Contacts'}
+            </Text>
+            <TouchableOpacity
+              onPress={() => setUploadPopup(true)}
+              disabled={!(item.status == 2 || item.status == 1)}>
+              <Image
+                style={{
+                  width: spacing(40),
+                  height: spacing(40),
+
+                  tintColor: colors.gold,
+
+                  // borderRadius: 25,
+                  // tintColor: 'skyblue',
+                  marginRight: spacing(20),
+                }}
+                resizeMode="contain"
+                source={require('../assets/icon_images/contacts.png')}
+              />
+            </TouchableOpacity>
+          </View>
+
+          <View style={styles.rowComponenet}>
+            <Text style={[styles.realstateText, {textAlign: 'center'}]}>
+              {'Add Budget'}
+            </Text>
+            <TouchableOpacity
+              onPress={() => {
+                if (item.status === 1 && item.paid_amount === 0) {
+                  // Upgrade subscription button funcality
+                  setPay_type(1);
+                  setMessage('To add Budget \n Need to upgrade package');
+                  setCancelText('Not now');
+                  setConfirmText('Upgrade');
+                  setShowDialog2(true);
+                } else if (item.status === 2) {
+                  // Publish button funcality
+                  setPay_type(1);
+                  setMessage('To add Budget \n Need to Publish Project');
+                  setCancelText('Not now');
+                  setConfirmText('Publish');
+                  setShowDialog2(true);
+                } else if (item.status === 9) {
+                  // Renew button funcality
+                  setPay_type(9);
+                  setMessage('To add Budget \n Need to Renew Project');
+                  setCancelText('Not now');
+                  setConfirmText('Renew');
+                  setShowDialog2(true);
+                } else {
+                  props.navigation.navigate('TelemarketingBudget', {
+                    item,
+                    item,
+                    isPublished: true,
+                  });
+                }
+              }}
+              disabled={!(item.status == 2 || item.status == 1)}>
+              <Image
+                style={{
+                  width: spacing(35),
+                  height: spacing(35),
+                  tintColor: statusColor[1],
+                  // borderRadius: 25,
+                  marginRight: spacing(20),
+                }}
+                resizeMode="contain"
+                source={require('../assets/icon_images/ruppe.png')}
+              />
+            </TouchableOpacity>
+          </View>
+
+          <View style={styles.rowComponenet}>
+            <Text style={[styles.realstateText, {textAlign: 'center'}]}>
+              {'Assign Telecaller'}
+            </Text>
+
+            <TouchableOpacity
+              // disabled={
+              //   item.status === 2 || item.status === 1 || item.status === 9
+              // }
+              onPress={() => assignTelecaller(item)}>
+              <Image
+                style={{
+                  width: spacing(35),
+                  height: spacing(35),
+                  marginRight: spacing(20),
+                  // borderRadius: 25,
+                }}
+                resizeMode="contain"
+                source={require('../assets/icon_images/supportPublisher.png')}
+              />
+            </TouchableOpacity>
+          </View>
+
+          <AssignTelecallerAgentsProject item={item} />
+          <PopupView
+            // containerStyle={{
+            //   backgroundColor: 'transparent',
+            //   opacity: 0.01,
+            // }}
+            onRequestClose={() => setUploadPopup(false)}
+            visible={uploadPopup}
+            cardStyle={styles.cardStyle}>
+            <Text style={[styles.hurryText, {textAlign: 'center'}]}>
+              {'Upload phone numbers list as CSV file.'}
+            </Text>
+            <TouchableOpacity
+              onPress={() => onUploadContacts(item)}
+              style={styles.button}>
+              <Text style={[styles.hurryText, {textAlign: 'center'}]}>
+                {'ok'}
+              </Text>
+            </TouchableOpacity>
+          </PopupView>
+          <PacksDialog
+            visible={showDialog}
+            onRequestClose={() => setShowDialog(false)}
+            confirmText="Close"
+            hideCancel={true}
+            title={'Select Package'}
+            refetchData={item}
+            pr_id={item?.id}
+            cat_id={item?.category_id}
+            loadingPacks={loadingPacks}
+            packs={packs}
+            pay_type={pay_type}
+            isRealEstate={true}
+            // setShowDialog={setShowDialog}
+            onConfirm={() => {
+              setShowDialog(false);
+            }}
+            navigation={props.navigation}
+          />
+
+          <ConfirmationDialog
+            visible={showDialog2}
+            confirmText={confirmText}
+            cancelText={cancelText}
+            // hideCancel={true}
+            onRequestClose={() => setShowDialog2(false)}
+            title={message}
+            // "Are you sure to reject this telecaller "
+            onConfirm={() => {
+              setShowDialog2(false);
+              if (
+                item?.status === 1 &&
+                item?.paid_amount > 0 &&
+                item?.tele_budget === 0
+              ) {
+                navigation.navigate('TelemarketingBudget', {
+                  item,
+                  item,
+                });
+              } else {
+                setShowDialog(true);
+              }
+            }}
+          />
+        </View>
+      </ScrollView>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  lableText: {
+    fontSize: 10,
+    color: colors.white,
+  },
+  priceText: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: colors.white,
+  },
+  tochLabel: {
+    color: colors.primaryLight,
+    fontSize: 20,
+    fontWeight: '300',
+    textAlign: 'center',
+  },
+  telecallerTest: {
+    fontSize: 25,
+    color: colors.primaryLight,
+
+    fontWeight: '300',
+    width: '90%',
+    paddingLeft: 20,
+  },
+  languageTab: {
+    backgroundColor: colors.background,
+    borderRadius: 30,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+
+    height: 50,
+
+    borderColor: colors.background3,
+    borderWidth: 5,
+    shadowColor: colors.background,
+    shadowOffset: {width: 2, height: 2},
+    shadowOpacity: 0.8,
+    shadowRadius: 3,
+  },
+  boldText: {
+    fontSize: 20,
+    color: colors.white,
+    fontWeight: '700',
+    margin: spacing(20),
+  },
+  realstateText: {
+    fontSize: 16,
+    color: colors.white,
+    fontWeight: '400',
+  },
+  uploadContactsText: {
+    fontSize: 14,
+    color: colors.gold,
+
+    fontWeight: '400',
+    textAlign: 'center',
+    alignSelf: 'center',
+  },
+  hurryText: {
+    fontSize: 16,
+    color: colors.white,
+
+    fontWeight: '500',
+    paddingVertical: 5,
+    width: '80%',
+  },
+  cardStyle: {
+    width: '85%',
+    marginVertical: spacing(20),
+    backgroundColor: colors.background3,
+    paddingVertical: spacing(20),
+    borderRadius: spacing(20),
+    // flexDirection:'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    opacity: 1,
+  },
+  button: {
+    width: '20%',
+    padding: spacing(8),
+    backgroundColor: colors.background,
+    borderColor: colors.background2,
+    borderWidth: 1,
+    color: 'white',
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: 10,
+    marginTop: spacing(20),
+  },
+  rowComponenet: {
+    flex: 1,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    margin: spacing(15),
+    marginHorizontal: 20,
+  },
+  brokerComissionCompo: {
+    flex: 1,
+    flexDirection: 'row-reverse',
+    justifyContent: 'flex-start',
+    alignItems: 'flex-start',
+    marginVertical: spacing(20),
+  },
+});

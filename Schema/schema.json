@@ -1,0 +1,2983 @@
+{
+  "info": {
+    "_postman_id": "b34851d7-8c9b-4a75-be15-8f0c649cd839",
+    "name": "TraO Business",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Investor",
+      "item": [
+        {
+          "name": "Registration",
+          "item": [
+            {
+              "name": "Sent Mobile OTP",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"phone\": \"8019333198\" \r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{TB_BASE_URL}}{{TB_API_TARGET}}investment/send-mobile-code",
+                  "host": ["{{TB_BASE_URL}}{{TB_API_TARGET}}investment"],
+                  "path": ["send-mobile-code"]
+                }
+              },
+              "response": [
+                {
+                  "name": "Sent Mobile OTP",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"phone\": \"8019333198\" \r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{TB_BASE_URL}}{{TB_API_TARGET}}investment/send-mobile-code",
+                      "host": ["{{TB_BASE_URL}}{{TB_API_TARGET}}investment"],
+                      "path": ["send-mobile-code"]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Wed, 01 Dec 2021 20:16:16 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Wed, 01 Dec 2021 20:16:16 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/7.4.10"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "60"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "58"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"status\": true,\n    \"responseData\": {\n        \"reference_code\": 5977886622\n    },\n    \"message\": \"OTP was successfully sent\"\n}"
+                },
+                {
+                  "name": "Sent Mobile OTP Validation",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{TB_BASE_URL}}{{TB_API_TARGET}}investment/send-mobile-code",
+                      "host": ["{{TB_BASE_URL}}{{TB_API_TARGET}}investment"],
+                      "path": ["send-mobile-code"]
+                    }
+                  },
+                  "status": "Unprocessable Content",
+                  "code": 422,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Dec 2021 19:09:25 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Dec 2021 19:09:25 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/7.4.10"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "60"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "59"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"message\": \"The given data was invalid.\",\n    \"errors\": {\n        \"phone\": [\n            \"The Phone Number field is required.\"\n        ]\n    }\n}"
+                },
+                {
+                  "name": "Sent Mobile OTP Error",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"phone\": \"8019333198\" \r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{TB_BASE_URL}}{{TB_API_TARGET}}investment/send-mobile-code",
+                      "host": ["{{TB_BASE_URL}}{{TB_API_TARGET}}investment"],
+                      "path": ["send-mobile-code"]
+                    }
+                  },
+                  "status": "Internal Server Error",
+                  "code": 500,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Dec 2021 19:10:26 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Dec 2021 19:10:26 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/7.4.10"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "60"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "59"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"status\": false,\n    \"message\": \"There was an issue occured. Please try again\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Create Account",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"phone\": 8019333198,\r\n    \"reference_code\": 5924647144,\r\n    \"otp\": 845990\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{TB_BASE_URL}}{{TB_API_TARGET}}investment/create-account",
+                  "host": ["{{TB_BASE_URL}}{{TB_API_TARGET}}investment"],
+                  "path": ["create-account"]
+                }
+              },
+              "response": [
+                {
+                  "name": "Create Account",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"phone\": 8019333198,\r\n    \"reference_code\": 5977886622,\r\n    \"otp\": 12345\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{TB_BASE_URL}}{{TB_API_TARGET}}investment/create-account",
+                      "host": ["{{TB_BASE_URL}}{{TB_API_TARGET}}investment"],
+                      "path": ["create-account"]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Wed, 01 Dec 2021 20:16:34 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Wed, 01 Dec 2021 20:16:34 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/7.4.10"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "60"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "57"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"status\": true,\n    \"responseData\": {\n        \"username\": 8019333198,\n        \"updated_at\": \"2021-12-01T20:16:34.000000Z\",\n        \"created_at\": \"2021-12-01T20:16:34.000000Z\",\n        \"id\": 1,\n        \"token\": \"1|WCRzF9OdZCBjDlqwxzUrukNit1NbnZZe1QFZ8moD\",\n        \"account_status\": {\n            \"hasPassword\": false,\n            \"hasLoginPin\": false,\n            \"hasTxPin\": false,\n            \"hasPersonalDetails\": false,\n            \"hasKyc\": false,\n            \"hasKycVerified\": false,\n            \"hasBank\": false\n        }\n    },\n    \"message\": \"Account was successfully created\"\n}"
+                },
+                {
+                  "name": "Create Account Validation",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"phone\": 8019333198,\r\n    \"reference_code\": 5977886622,\r\n    \"otp\": 12345\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{TB_BASE_URL}}{{TB_API_TARGET}}investment/create-account",
+                      "host": ["{{TB_BASE_URL}}{{TB_API_TARGET}}investment"],
+                      "path": ["create-account"]
+                    }
+                  },
+                  "status": "Unprocessable Content",
+                  "code": 422,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Dec 2021 19:11:52 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Dec 2021 19:11:52 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/7.4.10"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "60"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "59"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"message\": \"The given data was invalid.\",\n    \"errors\": {\n        \"phone\": [\n            \"The Phone Number field is required.\"\n        ],\n        \"otp\": [\n            \"The OTP field is required.\"\n        ],\n        \"reference_code\": [\n            \"The Reference Code field is required.\"\n        ]\n    }\n}"
+                },
+                {
+                  "name": "Create Account Wrong Input",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"phone\": 8019333198,\r\n    \"reference_code\": 5977886622,\r\n    \"otp\": 12345\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{TB_BASE_URL}}{{TB_API_TARGET}}investment/create-account",
+                      "host": ["{{TB_BASE_URL}}{{TB_API_TARGET}}investment"],
+                      "path": ["create-account"]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Dec 2021 19:12:12 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Dec 2021 19:12:12 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/7.4.10"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "60"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "58"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"status\": false,\n    \"message\": \"The input data is not correct\"\n}"
+                },
+                {
+                  "name": "Create Account OTP Expired",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"phone\": 8019333198,\r\n    \"reference_code\": 5977886622,\r\n    \"otp\": 12345\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{TB_BASE_URL}}{{TB_API_TARGET}}investment/create-account",
+                      "host": ["{{TB_BASE_URL}}{{TB_API_TARGET}}investment"],
+                      "path": ["create-account"]
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Dec 2021 19:12:12 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Dec 2021 19:12:12 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/7.4.10"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "60"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "58"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"status\": false,\n    \"message\": \"The OTP provided has expired\"\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Account",
+          "item": [
+            {
+              "name": "Generate Login OTP",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"phone\": \"8019333198\",\r\n    \"password\": \"Rihan040617@\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{TB_BASE_URL}}{{TB_API_TARGET}}investment/generate-login-otp",
+                  "host": ["{{TB_BASE_URL}}{{TB_API_TARGET}}investment"],
+                  "path": ["generate-login-otp"]
+                }
+              },
+              "response": [
+                {
+                  "name": "Generate Login OTP Validation",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{TB_BASE_URL}}{{TB_API_TARGET}}investment/generate-login-otp",
+                      "host": ["{{TB_BASE_URL}}{{TB_API_TARGET}}investment"],
+                      "path": ["generate-login-otp"]
+                    }
+                  },
+                  "status": "Unprocessable Content",
+                  "code": 422,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 20 Dec 2021 20:12:58 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 20 Dec 2021 20:12:58 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/7.4.10"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "60"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "59"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"message\": \"The given data was invalid.\",\n    \"errors\": {\n        \"phone\": [\n            \"The Phone Number field is required.\"\n        ],\n        \"password\": [\n            \"The Password field is required.\"\n        ]\n    }\n}"
+                },
+                {
+                  "name": "Generate Login OTP Password Rules",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"phone\": \"8019333198\",\r\n    \"password\": \"Rihan040617\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{TB_BASE_URL}}{{TB_API_TARGET}}investment/generate-login-otp",
+                      "host": ["{{TB_BASE_URL}}{{TB_API_TARGET}}investment"],
+                      "path": ["generate-login-otp"]
+                    }
+                  },
+                  "status": "Unprocessable Content",
+                  "code": 422,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 20 Dec 2021 20:13:22 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 20 Dec 2021 20:13:22 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/7.4.10"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "60"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "58"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"message\": \"The given data was invalid.\",\n    \"errors\": {\n        \"password\": [\n            \"The password must contain at least one symbol.\"\n        ]\n    }\n}"
+                },
+                {
+                  "name": "Generate Login OTP Incorrect Password",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"phone\": \"8019333198\",\r\n    \"password\": \"Rihan040617@\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{TB_BASE_URL}}{{TB_API_TARGET}}investment/generate-login-otp",
+                      "host": ["{{TB_BASE_URL}}{{TB_API_TARGET}}investment"],
+                      "path": ["generate-login-otp"]
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 20 Dec 2021 20:13:45 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 20 Dec 2021 20:13:45 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/7.4.10"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "60"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "57"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"status\": false,\n    \"message\": \"The provided credentials are incorrect.\"\n}"
+                },
+                {
+                  "name": "Generate Login OTP Success",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"phone\": \"8019333198\",\r\n    \"password\": \"Rihan040617@\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{TB_BASE_URL}}{{TB_API_TARGET}}investment/generate-login-otp",
+                      "host": ["{{TB_BASE_URL}}{{TB_API_TARGET}}investment"],
+                      "path": ["generate-login-otp"]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 20 Dec 2021 20:15:29 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 20 Dec 2021 20:15:29 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/7.4.10"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "60"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "52"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"status\": true,\n    \"responseData\": {\n        \"id\": 2,\n        \"referenceCode\": 6750900568\n    },\n    \"message\": \"OTP was successfully sent\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Process Login",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{TB_APP_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"id\": 2,\r\n    \"otp\": 794693,\r\n    \"reference_code\": 7454325032\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{TB_BASE_URL}}{{TB_API_TARGET}}investment/process-login",
+                  "host": ["{{TB_BASE_URL}}{{TB_API_TARGET}}investment"],
+                  "path": ["process-login"]
+                }
+              },
+              "response": [
+                {
+                  "name": "Process Login OTP expired",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"id\": 2,\r\n    \"otp\": 612186,\r\n    \"reference_code\": 6750900568\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{TB_BASE_URL}}{{TB_API_TARGET}}investment/process-login",
+                      "host": ["{{TB_BASE_URL}}{{TB_API_TARGET}}investment"],
+                      "path": ["process-login"]
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 20 Dec 2021 20:25:57 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 20 Dec 2021 20:25:57 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/7.4.10"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "60"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "59"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"status\": false,\n    \"message\": \"The OTP provided has expired\"\n}"
+                },
+                {
+                  "name": "Process Login response",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"id\": 2,\r\n    \"otp\": 794693,\r\n    \"reference_code\": 7454325032\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{TB_BASE_URL}}{{TB_API_TARGET}}investment/process-login",
+                      "host": ["{{TB_BASE_URL}}{{TB_API_TARGET}}investment"],
+                      "path": ["process-login"]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 20 Dec 2021 20:26:29 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 20 Dec 2021 20:26:29 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/7.4.10"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "60"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "56"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"status\": true,\n    \"responseData\": {\n        \"id\": 2,\n        \"username\": \"8019333198\",\n        \"login_status\": 0,\n        \"account_status\": {\n            \"hasPassword\": true,\n            \"hasLoginPin\": true,\n            \"hasTxPin\": false,\n            \"hasPersonalDetails\": true,\n            \"hasKyc\": true,\n            \"hasKycVerified\": false,\n            \"hasBank\": true\n        },\n        \"last_login\": null,\n        \"created_at\": \"2021-12-20T18:44:13.000000Z\",\n        \"updated_at\": \"2021-12-20T18:53:16.000000Z\",\n        \"token\": \"1|WCRzF9OdZCBjDlqwxzUrukNit1NbnZZe1QFZ8moD\",\n        \"login_pin\": \"4851\",\n        \"first_name\": \"Shaik Fujale Ahmed\",\n        \"name\": \"Shaik Fujale Ahmed\",\n        \"father_name\": \"Mastan Vali Shaik\",\n        \"email\": \"shaikfujale@gmail.com\",\n        \"address\": \"Provident Kenworth, Hyderabad, TS 500030\",\n        \"pan_number\": \"DZKPS6589A\",\n        \"aadhar_number\": \"968415522551\",\n        \"pan_data\": \"http://127.0.0.1:8000/storage/account-kyc/dubsrgerwaj85ceyaKoHoJtbx5nJZuEG0XF29iVO.jpg\",\n        \"aadhar_data\": \"http://127.0.0.1:8000/storage/account-kyc/KGorVdZIAfktmJm71BadUi5iprmOmcYNCOrLYSWQ.jpg\",\n        \"account_number\": \"12312312312\",\n        \"ifsc_code\": \"HDFC0000968\",\n        \"bank\": \"HDFC Bank\",\n        \"branch\": \"GACHIBOWLI\",\n        \"bank_address\": \"PLOT NO.79, GROUND AND FIRST FLOOR, DIAMOND PARK, VINAYAK NAGAR, GACHIBOWLI, HYDERABAD A P 500032\",\n        \"bank_city\": \"HYDERABAD\",\n        \"bank_state\": \"ANDHRA PRADESH\"\n    },\n    \"message\": \"You have successfully logged in\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Set/Update Account Password",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{TB_APP_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"id\": 2,\r\n    \"password\": \"Rihan040617@\",\r\n    \"password_confirmation\": \"Rihan040617@\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{TB_BASE_URL}}{{TB_API_TARGET}}investment/set-account-password",
+                  "host": ["{{TB_BASE_URL}}{{TB_API_TARGET}}investment"],
+                  "path": ["set-account-password"]
+                }
+              },
+              "response": [
+                {
+                  "name": "Set/Update Account Password",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"id\": 1,\r\n    \"password\": \"Rihan040617@\",\r\n    \"password_confirmation\": \"Rihan040617@\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{TB_BASE_URL}}{{TB_API_TARGET}}investment/set-account-password",
+                      "host": ["{{TB_BASE_URL}}{{TB_API_TARGET}}investment"],
+                      "path": ["set-account-password"]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Wed, 01 Dec 2021 20:16:53 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Wed, 01 Dec 2021 20:16:53 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/7.4.10"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "60"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "56"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"status\": true,\n    \"responseData\": {\n        \"id\": 1,\n        \"username\": \"8019333198\",\n        \"login_status\": 0,\n        \"last_login\": null,\n        \"created_at\": \"2021-12-01T20:16:34.000000Z\",\n        \"updated_at\": \"2021-12-01T20:16:53.000000Z\",\n        \"account_status\": {\n            \"hasPassword\": true,\n            \"hasLoginPin\": false,\n            \"hasTxPin\": false,\n            \"hasPersonalDetails\": false,\n            \"hasKyc\": false,\n            \"hasKycVerified\": false,\n            \"hasBank\": false\n        }\n    },\n    \"message\": \"Account Password was successfully update\"\n}"
+                },
+                {
+                  "name": "Set/Update Account Password Valdiation",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{TB_BASE_URL}}{{TB_API_TARGET}}investment/set-account-password",
+                      "host": ["{{TB_BASE_URL}}{{TB_API_TARGET}}investment"],
+                      "path": ["set-account-password"]
+                    }
+                  },
+                  "status": "Unprocessable Content",
+                  "code": 422,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Dec 2021 19:15:36 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Dec 2021 19:15:36 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/7.4.10"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "60"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "59"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"message\": \"The given data was invalid.\",\n    \"errors\": {\n        \"id\": [\n            \"The id field is required.\"\n        ],\n        \"password\": [\n            \"The password field is required.\"\n        ]\n    }\n}"
+                },
+                {
+                  "name": "Set/Update Account Password Rule Validation",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"id\": 1,\r\n    \"password\": \"rihan04061@\",\r\n    \"password_confirmation\": \"Rihan040617@\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{TB_BASE_URL}}{{TB_API_TARGET}}investment/set-account-password",
+                      "host": ["{{TB_BASE_URL}}{{TB_API_TARGET}}investment"],
+                      "path": ["set-account-password"]
+                    }
+                  },
+                  "status": "Unprocessable Content",
+                  "code": 422,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Dec 2021 19:16:08 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Dec 2021 19:16:08 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/7.4.10"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "60"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "57"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"message\": \"The given data was invalid.\",\n    \"errors\": {\n        \"password\": [\n            \"The password confirmation does not match.\",\n            \"The password must contain at least one uppercase and one lowercase letter.\"\n        ]\n    }\n}"
+                },
+                {
+                  "name": "Set/Update Account Password",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{TB_BASE_URL}}{{TB_API_TARGET}}investment/update-account-password",
+                      "host": ["{{TB_BASE_URL}}{{TB_API_TARGET}}investment"],
+                      "path": ["update-account-password"]
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 20 Dec 2021 20:30:31 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 20 Dec 2021 20:30:31 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/7.4.10"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"message\": \"Unauthenticated.\"\n}"
+                },
+                {
+                  "name": "Set/Update Account Password Token Validation",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"id\": 2,\r\n    \"password\": \"Rihan040617@\",\r\n    \"password_confirmation\": \"Rihan040617@\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{TB_BASE_URL}}{{TB_API_TARGET}}investment/set-account-password",
+                      "host": ["{{TB_BASE_URL}}{{TB_API_TARGET}}investment"],
+                      "path": ["set-account-password"]
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 20 Dec 2021 20:47:22 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 20 Dec 2021 20:47:22 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/7.4.10"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"message\": \"Unauthenticated.\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Set/Update Account OR Transaction Pin",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{TB_APP_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"id\": 2,\r\n    \"type\": \"login_pin\",\r\n    \"pin\": \"4851\",\r\n    \"pin_confirmation\": \"4851\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{TB_BASE_URL}}{{TB_API_TARGET}}investment/set-account-transaction-pin",
+                  "host": ["{{TB_BASE_URL}}{{TB_API_TARGET}}investment"],
+                  "path": ["set-account-transaction-pin"]
+                }
+              },
+              "response": [
+                {
+                  "name": "Set/Update Login Pin",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"id\": 1,\r\n    \"type\": \"login_pin\",\r\n    \"pin\": \"4851\",\r\n    \"pin_confirmation\": \"4851\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{TB_BASE_URL}}{{TB_API_TARGET}}investment/set-account-transaction-pin",
+                      "host": ["{{TB_BASE_URL}}{{TB_API_TARGET}}investment"],
+                      "path": ["set-account-transaction-pin"]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 06 Dec 2021 10:32:52 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 06 Dec 2021 10:32:52 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/7.4.10"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "60"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "59"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"status\": true,\n    \"responseData\": {\n        \"id\": 1,\n        \"username\": \"8019333198\",\n        \"login_status\": 0,\n        \"last_login\": null,\n        \"created_at\": \"2021-12-01T20:16:34.000000Z\",\n        \"updated_at\": \"2021-12-01T20:16:53.000000Z\",\n        \"login_pin\": \"4851\",\n        \"tx_pin\": \"4851\",\n        \"account_status\": {\n            \"hasPassword\": true,\n            \"hasLoginPin\": true,\n            \"hasTxPin\": true,\n            \"hasPersonalDetails\": false,\n            \"hasKyc\": false,\n            \"hasKycVerified\": false,\n            \"hasBank\": false\n        }\n    },\n    \"message\": \"Login Pin was successfully update\"\n}"
+                },
+                {
+                  "name": "Set/Update Account OR Transaction Pin Validation",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{TB_BASE_URL}}{{TB_API_TARGET}}investment/set-account-transaction-pin",
+                      "host": ["{{TB_BASE_URL}}{{TB_API_TARGET}}investment"],
+                      "path": ["set-account-transaction-pin"]
+                    }
+                  },
+                  "status": "Unprocessable Content",
+                  "code": 422,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Dec 2021 19:24:23 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Dec 2021 19:24:23 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/7.4.10"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "60"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "58"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"message\": \"The given data was invalid.\",\n    \"errors\": {\n        \"id\": [\n            \"The User ID field is required.\"\n        ],\n        \"type\": [\n            \"The Pin Type field is required.\"\n        ],\n        \"pin\": [\n            \"The Pin field is required.\"\n        ]\n    }\n}"
+                },
+                {
+                  "name": "Set/Update Account OR Transaction Pin Type Validation",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"id\": 1,\r\n    \"type\": \"login_pin1\",\r\n    \"pin\": \"4851\",\r\n    \"pin_confirmation\": \"4851\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{TB_BASE_URL}}{{TB_API_TARGET}}investment/set-account-transaction-pin",
+                      "host": ["{{TB_BASE_URL}}{{TB_API_TARGET}}investment"],
+                      "path": ["set-account-transaction-pin"]
+                    }
+                  },
+                  "status": "Unprocessable Content",
+                  "code": 422,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Dec 2021 19:24:43 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Dec 2021 19:24:43 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/7.4.10"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "60"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "57"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"message\": \"The given data was invalid.\",\n    \"errors\": {\n        \"type\": [\n            \"The selected Pin Type is invalid.\"\n        ]\n    }\n}"
+                },
+                {
+                  "name": "Set/Update Account OR Transaction Pin Confirmation",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"id\": 1,\r\n    \"type\": \"login_pin\",\r\n    \"pin\": \"4851\",\r\n    \"pin_confirmation\": \"481\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{TB_BASE_URL}}{{TB_API_TARGET}}investment/set-account-transaction-pin",
+                      "host": ["{{TB_BASE_URL}}{{TB_API_TARGET}}investment"],
+                      "path": ["set-account-transaction-pin"]
+                    }
+                  },
+                  "status": "Unprocessable Content",
+                  "code": 422,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Dec 2021 19:25:09 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Dec 2021 19:25:09 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/7.4.10"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "60"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "59"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"message\": \"The given data was invalid.\",\n    \"errors\": {\n        \"pin\": [\n            \"The Pin confirmation does not match.\"\n        ]\n    }\n}"
+                }
+              ]
+            },
+            {
+              "name": "Set/Update Account Details",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{TB_APP_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"id\": 2,\r\n    \"first_name\": \"Shaik Fujale Ahmed\",\r\n    \"father_name\": \"Mastan Vali Shaik\",\r\n    \"email\": \"shaikfujale@gmail.com\",\r\n    \"address\": \"Provident Kenworth, Hyderabad, TS 500030\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{TB_BASE_URL}}{{TB_API_TARGET}}investment/set-account-deatils",
+                  "host": ["{{TB_BASE_URL}}{{TB_API_TARGET}}investment"],
+                  "path": ["set-account-deatils"]
+                }
+              },
+              "response": [
+                {
+                  "name": "Set/Update Account Details",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"id\": 1,\r\n    \"first_name\": \"Shaik Fujale Ahmed\",\r\n    \"father_name\": \"Mastan Vali Shaik\",\r\n    \"email\": \"shaikfujale@gmail.com\",\r\n    \"address\": \"Provident Kenworth, Hyderabad, TS 500030\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{TB_BASE_URL}}{{TB_API_TARGET}}investment/set-account-deatils",
+                      "host": ["{{TB_BASE_URL}}{{TB_API_TARGET}}investment"],
+                      "path": ["set-account-deatils"]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 06 Dec 2021 10:54:38 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 06 Dec 2021 10:54:38 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/7.4.10"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "60"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "57"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"status\": true,\n    \"responseData\": {\n        \"id\": 1,\n        \"username\": \"8019333198\",\n        \"login_status\": 0,\n        \"last_login\": null,\n        \"created_at\": \"2021-12-01T20:16:34.000000Z\",\n        \"updated_at\": \"2021-12-01T20:16:53.000000Z\",\n        \"login_pin\": \"4851\",\n        \"tx_pin\": \"4851\",\n        \"first_name\": \"Shaik Fujale Ahmed\",\n        \"father_name\": \"Mastan Vali Shaik\",\n        \"email\": \"shaikfujale@gmail.com\",\n        \"address\": \"Provident Kenworth, Hyderabad, TS 500030\",\n        \"account_status\": {\n            \"hasPassword\": true,\n            \"hasLoginPin\": true,\n            \"hasTxPin\": true,\n            \"hasPersonalDetails\": true,\n            \"hasKyc\": false,\n            \"hasKycVerified\": false,\n            \"hasBank\": false\n        }\n    },\n    \"message\": \"Personal Details was successfully update\"\n}"
+                },
+                {
+                  "name": "Set Account Details Validation",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{TB_BASE_URL}}{{TB_API_TARGET}}investment/set-account-deatils",
+                      "host": ["{{TB_BASE_URL}}{{TB_API_TARGET}}investment"],
+                      "path": ["set-account-deatils"]
+                    }
+                  },
+                  "status": "Unprocessable Content",
+                  "code": 422,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Dec 2021 19:25:41 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Dec 2021 19:25:41 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/7.4.10"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "60"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "58"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"message\": \"The given data was invalid.\",\n    \"errors\": {\n        \"id\": [\n            \"The id field is required.\"\n        ],\n        \"first_name\": [\n            \"The Full Name field is required.\"\n        ],\n        \"father_name\": [\n            \"The Father Name field is required.\"\n        ],\n        \"email\": [\n            \"The E-mail ID field is required.\"\n        ],\n        \"address\": [\n            \"The Address field is required.\"\n        ]\n    }\n}"
+                }
+              ]
+            },
+            {
+              "name": "Set/Update Kyc Details",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{TB_APP_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "id",
+                      "value": "2",
+                      "type": "text"
+                    },
+                    {
+                      "key": "pan_number",
+                      "value": "DZKPS6589A",
+                      "type": "text"
+                    },
+                    {
+                      "key": "aadhar_number",
+                      "value": "968415522551",
+                      "type": "text"
+                    },
+                    {
+                      "key": "pan_data",
+                      "type": "file",
+                      "src": "/D:/Projects/Reactjs/conekt-admin-ui-layer/public/avatars/8.jpg"
+                    },
+                    {
+                      "key": "aadhar_data",
+                      "type": "file",
+                      "src": "/D:/Projects/Reactjs/conekt-admin-ui-layer/public/avatars/5.jpg"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{TB_BASE_URL}}{{TB_API_TARGET}}investment/set-account-kyc",
+                  "host": ["{{TB_BASE_URL}}{{TB_API_TARGET}}investment"],
+                  "path": ["set-account-kyc"]
+                }
+              },
+              "response": [
+                {
+                  "name": "Set/Update Kyc Details",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "formdata",
+                      "formdata": [
+                        {
+                          "key": "id",
+                          "value": "1",
+                          "type": "text"
+                        },
+                        {
+                          "key": "pan_number",
+                          "value": "DZKPS6589A",
+                          "type": "text"
+                        },
+                        {
+                          "key": "aadhar_number",
+                          "value": "968415522551",
+                          "type": "text"
+                        },
+                        {
+                          "key": "pan_data",
+                          "type": "file",
+                          "src": "/D:/Projects/Reactjs/conekt-admin-ui-layer/public/avatars/8.jpg"
+                        },
+                        {
+                          "key": "aadhar_data",
+                          "type": "file",
+                          "src": "/D:/Projects/Reactjs/conekt-admin-ui-layer/public/avatars/5.jpg"
+                        }
+                      ],
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{TB_BASE_URL}}{{TB_API_TARGET}}investment/set-account-kyc",
+                      "host": ["{{TB_BASE_URL}}{{TB_API_TARGET}}investment"],
+                      "path": ["set-account-kyc"]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 06 Dec 2021 13:25:20 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 06 Dec 2021 13:25:20 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/7.4.10"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "60"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "59"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"status\": true,\n    \"responseData\": {\n        \"id\": 1,\n        \"username\": \"8019333198\",\n        \"login_status\": 0,\n        \"last_login\": null,\n        \"created_at\": \"2021-12-01T20:16:34.000000Z\",\n        \"updated_at\": \"2021-12-01T20:16:53.000000Z\",\n        \"login_pin\": \"4851\",\n        \"first_name\": \"Shaik Fujale Ahmed\",\n        \"father_name\": \"Mastan Vali Shaik\",\n        \"email\": \"shaikfujale@gmail.com\",\n        \"address\": \"Provident Kenworth, Hyderabad, TS 500030\",\n        \"pan_number\": \"DZKPS6589A\",\n        \"aadhar_number\": \"968415522551\",\n        \"pan_data\": \"http://localhost/storage/account-kyc/GrzSG55GECoHIJwrb8e9QZADholS7IOFE98hOOQL.jpg\",\n        \"aadhar_data\": \"http://localhost/storage/account-kyc/9TLbd4zVw09mXg6r70kl1mfnetSvaB7xY4xPip8H.jpg\",\n        \"account_status\": {\n            \"hasPassword\": true,\n            \"hasLoginPin\": true,\n            \"hasTxPin\": false,\n            \"hasPersonalDetails\": true,\n            \"hasKyc\": true,\n            \"hasKycVerified\": false,\n            \"hasBank\": false\n        }\n    },\n    \"message\": \"Kyc Details was successfully update\"\n}"
+                },
+                {
+                  "name": "Set/Update Kyc Details Validation",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "formdata",
+                      "formdata": [
+                        {
+                          "key": "id",
+                          "value": "1",
+                          "type": "text",
+                          "disabled": true
+                        },
+                        {
+                          "key": "pan_number",
+                          "value": "DZKPS6589A",
+                          "type": "text",
+                          "disabled": true
+                        },
+                        {
+                          "key": "aadhar_number",
+                          "value": "968415522551",
+                          "type": "text",
+                          "disabled": true
+                        },
+                        {
+                          "key": "pan_data",
+                          "type": "file",
+                          "src": "/D:/Projects/Reactjs/conekt-admin-ui-layer/public/avatars/8.jpg",
+                          "disabled": true
+                        },
+                        {
+                          "key": "aadhar_data",
+                          "type": "file",
+                          "src": "/D:/Projects/Reactjs/conekt-admin-ui-layer/public/avatars/5.jpg",
+                          "disabled": true
+                        }
+                      ]
+                    },
+                    "url": {
+                      "raw": "{{TB_BASE_URL}}{{TB_API_TARGET}}investment/set-account-kyc",
+                      "host": ["{{TB_BASE_URL}}{{TB_API_TARGET}}investment"],
+                      "path": ["set-account-kyc"]
+                    }
+                  },
+                  "status": "Unprocessable Content",
+                  "code": 422,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Dec 2021 19:26:27 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Dec 2021 19:26:27 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/7.4.10"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "60"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "59"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"message\": \"The given data was invalid.\",\n    \"errors\": {\n        \"id\": [\n            \"The id field is required.\"\n        ],\n        \"pan_number\": [\n            \"The Pan Number field is required.\"\n        ],\n        \"aadhar_number\": [\n            \"The Aadhar Number field is required.\"\n        ],\n        \"pan_data\": [\n            \"The Pan Card field is required.\"\n        ],\n        \"aadhar_data\": [\n            \"The Aadhar Card field is required.\"\n        ]\n    }\n}"
+                },
+                {
+                  "name": "Set/Update Kyc Details PAN and Aadhar format validation",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "formdata",
+                      "formdata": [
+                        {
+                          "key": "id",
+                          "value": "1",
+                          "type": "text"
+                        },
+                        {
+                          "key": "pan_number",
+                          "value": "DZKPS6589A1",
+                          "type": "text"
+                        },
+                        {
+                          "key": "aadhar_number",
+                          "value": "9684155225511",
+                          "type": "text"
+                        },
+                        {
+                          "key": "pan_data",
+                          "type": "file",
+                          "src": "/D:/Projects/Reactjs/conekt-admin-ui-layer/public/avatars/8.jpg",
+                          "disabled": true
+                        },
+                        {
+                          "key": "aadhar_data",
+                          "type": "file",
+                          "src": "/D:/Projects/Reactjs/conekt-admin-ui-layer/public/avatars/5.jpg",
+                          "disabled": true
+                        }
+                      ]
+                    },
+                    "url": {
+                      "raw": "{{TB_BASE_URL}}{{TB_API_TARGET}}investment/set-account-kyc",
+                      "host": ["{{TB_BASE_URL}}{{TB_API_TARGET}}investment"],
+                      "path": ["set-account-kyc"]
+                    }
+                  },
+                  "status": "Unprocessable Content",
+                  "code": 422,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Dec 2021 19:27:06 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Dec 2021 19:27:06 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/7.4.10"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "60"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "56"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"message\": \"The given data was invalid.\",\n    \"errors\": {\n        \"pan_number\": [\n            \"The Pan Number format is invalid.\"\n        ],\n        \"aadhar_number\": [\n            \"The Aadhar Number format is invalid.\"\n        ],\n        \"pan_data\": [\n            \"The Pan Card field is required.\"\n        ],\n        \"aadhar_data\": [\n            \"The Aadhar Card field is required.\"\n        ]\n    }\n}"
+                },
+                {
+                  "name": "Set/Update Kyc Details Pan and Aadhar File type validation",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "formdata",
+                      "formdata": [
+                        {
+                          "key": "id",
+                          "value": "1",
+                          "type": "text"
+                        },
+                        {
+                          "key": "pan_number",
+                          "value": "DZKPS6589A",
+                          "type": "text"
+                        },
+                        {
+                          "key": "aadhar_number",
+                          "value": "968415522551",
+                          "type": "text"
+                        },
+                        {
+                          "key": "pan_data",
+                          "type": "file",
+                          "src": "/D:/Projects/Reactjs/conekt-admin-ui-layer/public/avatars/Conekt-Logo.svg"
+                        },
+                        {
+                          "key": "aadhar_data",
+                          "type": "file",
+                          "src": "/D:/Projects/Reactjs/conekt-admin-ui-layer/public/avatars/Conekt-Logo.svg"
+                        }
+                      ]
+                    },
+                    "url": {
+                      "raw": "{{TB_BASE_URL}}{{TB_API_TARGET}}investment/set-account-kyc",
+                      "host": ["{{TB_BASE_URL}}{{TB_API_TARGET}}investment"],
+                      "path": ["set-account-kyc"]
+                    }
+                  },
+                  "status": "Unprocessable Content",
+                  "code": 422,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Dec 2021 19:28:48 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Dec 2021 19:28:48 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/7.4.10"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "60"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "58"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"message\": \"The given data was invalid.\",\n    \"errors\": {\n        \"pan_data\": [\n            \"The Pan Card must be a file of type: jpg, bmp, png.\"\n        ],\n        \"aadhar_data\": [\n            \"The Aadhar Card must be a file of type: jpg, bmp, png.\"\n        ]\n    }\n}"
+                },
+                {
+                  "name": "Set/Update Kyc Details Pan and Aadhar File size Validation",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "formdata",
+                      "formdata": [
+                        {
+                          "key": "id",
+                          "value": "1",
+                          "type": "text"
+                        },
+                        {
+                          "key": "pan_number",
+                          "value": "DZKPS6589A",
+                          "type": "text"
+                        },
+                        {
+                          "key": "aadhar_number",
+                          "value": "968415522551",
+                          "type": "text"
+                        },
+                        {
+                          "key": "pan_data",
+                          "type": "file",
+                          "src": "/C:/Users/user/Downloads/dsc00531.jpg"
+                        },
+                        {
+                          "key": "aadhar_data",
+                          "type": "file",
+                          "src": "/C:/Users/user/Downloads/dsc00531.jpg"
+                        }
+                      ]
+                    },
+                    "url": {
+                      "raw": "{{TB_BASE_URL}}{{TB_API_TARGET}}investment/set-account-kyc",
+                      "host": ["{{TB_BASE_URL}}{{TB_API_TARGET}}investment"],
+                      "path": ["set-account-kyc"]
+                    }
+                  },
+                  "status": "Unprocessable Content",
+                  "code": 422,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Dec 2021 19:31:17 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Dec 2021 19:31:17 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/7.4.10"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "60"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "58"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"message\": \"The given data was invalid.\",\n    \"errors\": {\n        \"pan_data\": [\n            \"The Pan Card must not be greater than 2000 kilobytes.\"\n        ],\n        \"aadhar_data\": [\n            \"The Aadhar Card must not be greater than 2000 kilobytes.\"\n        ]\n    }\n}"
+                }
+              ]
+            },
+            {
+              "name": "Set/Update Bank Details",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{TB_APP_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"id\": 2,\r\n    \"account_number\": \"12312312312\",\r\n    \"account_number_confirmation\": \"12312312312\",\r\n    \"ifsc_code\": \"HDFC0000968\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{TB_BASE_URL}}{{TB_API_TARGET}}investment/set-bank-accounts",
+                  "host": ["{{TB_BASE_URL}}{{TB_API_TARGET}}investment"],
+                  "path": ["set-bank-accounts"]
+                }
+              },
+              "response": [
+                {
+                  "name": "Set/Update Bank Details",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"id\": 1,\r\n    \"account_number\": \"12312312312\",\r\n    \"account_number_confirmation\": \"12312312312\",\r\n    \"ifsc_code\": \"HDFC0000968\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{TB_BASE_URL}}{{TB_API_TARGET}}investment/set-bank-accounts",
+                      "host": ["{{TB_BASE_URL}}{{TB_API_TARGET}}investment"],
+                      "path": ["set-bank-accounts"]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 06 Dec 2021 13:48:48 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 06 Dec 2021 13:48:48 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/7.4.10"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "60"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "57"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"status\": true,\n    \"responseData\": {\n        \"id\": 1,\n        \"username\": \"8019333198\",\n        \"login_status\": 0,\n        \"last_login\": null,\n        \"created_at\": \"2021-12-01T20:16:34.000000Z\",\n        \"updated_at\": \"2021-12-01T20:16:53.000000Z\",\n        \"login_pin\": \"4851\",\n        \"first_name\": \"Shaik Fujale Ahmed\",\n        \"father_name\": \"Mastan Vali Shaik\",\n        \"email\": \"shaikfujale@gmail.com\",\n        \"address\": \"Provident Kenworth, Hyderabad, TS 500030\",\n        \"pan_number\": \"DZKPS6589A\",\n        \"aadhar_number\": \"968415522551\",\n        \"pan_data\": \"http://localhost/storage/account-kyc/GrzSG55GECoHIJwrb8e9QZADholS7IOFE98hOOQL.jpg\",\n        \"aadhar_data\": \"http://localhost/storage/account-kyc/9TLbd4zVw09mXg6r70kl1mfnetSvaB7xY4xPip8H.jpg\",\n        \"account_number\": \"12312312312\",\n        \"ifsc_code\": \"HDFC0000968\",\n        \"bank\": \"HDFC Bank\",\n        \"branch\": \"GACHIBOWLI\",\n        \"bank_address\": \"PLOT NO.79, GROUND AND FIRST FLOOR, DIAMOND PARK, VINAYAK NAGAR, GACHIBOWLI, HYDERABAD A P 500032\",\n        \"bank_city\": \"HYDERABAD\",\n        \"bank_state\": \"ANDHRA PRADESH\",\n        \"account_status\": {\n            \"hasPassword\": true,\n            \"hasLoginPin\": true,\n            \"hasTxPin\": false,\n            \"hasPersonalDetails\": true,\n            \"hasKyc\": true,\n            \"hasKycVerified\": false,\n            \"hasBank\": false\n        }\n    },\n    \"message\": \"Bank Details was successfully update\"\n}"
+                },
+                {
+                  "name": "Set/Update Bank Details Validation",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{TB_BASE_URL}}{{TB_API_TARGET}}investment/set-bank-accounts",
+                      "host": ["{{TB_BASE_URL}}{{TB_API_TARGET}}investment"],
+                      "path": ["set-bank-accounts"]
+                    }
+                  },
+                  "status": "Unprocessable Content",
+                  "code": 422,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Dec 2021 19:33:38 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Dec 2021 19:33:38 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/7.4.10"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "60"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "58"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"message\": \"The given data was invalid.\",\n    \"errors\": {\n        \"id\": [\n            \"The User ID field is required.\"\n        ],\n        \"account_number\": [\n            \"The Account Number field is required.\"\n        ],\n        \"ifsc_code\": [\n            \"The Ifsc Code field is required.\"\n        ]\n    }\n}"
+                },
+                {
+                  "name": "Set/Update Bank Details Bank account confirmation",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"id\": 1,\r\n    \"account_number\": \"123123123121\",\r\n    \"account_number_confirmation\": \"12312312312\",\r\n    \"ifsc_code\": \"HDFC0000968\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{TB_BASE_URL}}{{TB_API_TARGET}}investment/set-bank-accounts",
+                      "host": ["{{TB_BASE_URL}}{{TB_API_TARGET}}investment"],
+                      "path": ["set-bank-accounts"]
+                    }
+                  },
+                  "status": "Unprocessable Content",
+                  "code": 422,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Dec 2021 19:34:29 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Dec 2021 19:34:29 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/7.4.10"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "60"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "58"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"message\": \"The given data was invalid.\",\n    \"errors\": {\n        \"account_number\": [\n            \"The account number confirmation does not match.\"\n        ]\n    }\n}"
+                },
+                {
+                  "name": "Set/Update Bank Details IFSC code format validation",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"id\": 1,\r\n    \"account_number\": \"12312312312\",\r\n    \"account_number_confirmation\": \"12312312312\",\r\n    \"ifsc_code\": \"HDFC00009681\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{TB_BASE_URL}}{{TB_API_TARGET}}investment/set-bank-accounts",
+                      "host": ["{{TB_BASE_URL}}{{TB_API_TARGET}}investment"],
+                      "path": ["set-bank-accounts"]
+                    }
+                  },
+                  "status": "Unprocessable Content",
+                  "code": 422,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Dec 2021 19:35:01 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Dec 2021 19:35:01 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/7.4.10"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "60"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "56"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"message\": \"The given data was invalid.\",\n    \"errors\": {\n        \"ifsc_code\": [\n            \"The ifsc code format is invalid.\"\n        ]\n    }\n}"
+                },
+                {
+                  "name": "Set/Update Bank Details Invalid IFSC code validation",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"id\": 1,\r\n    \"account_number\": \"12312312312\",\r\n    \"account_number_confirmation\": \"12312312312\",\r\n    \"ifsc_code\": \"HDFC0100968\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{TB_BASE_URL}}{{TB_API_TARGET}}investment/set-bank-accounts",
+                      "host": ["{{TB_BASE_URL}}{{TB_API_TARGET}}investment"],
+                      "path": ["set-bank-accounts"]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Dec 2021 19:36:16 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Dec 2021 19:36:16 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/7.4.10"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "60"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "58"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"status\": false,\n    \"message\": \"Invalid IFSC code\"\n}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
