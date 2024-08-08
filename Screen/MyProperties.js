@@ -12,6 +12,7 @@ import {NavigationActions, StackActions} from 'react-navigation';
 import TextBox from '../Components/textBox';
 import Header from '../Components/Header';
 import {
+  deleteMyProperty,
   getInvestmentEarings,
   getTelecallerProfile,
   myRealestateProjects,
@@ -32,6 +33,8 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import Loader from '../Components/loader';
 
 import MyPropertiesItem from './MyPropertiesItem';
+import ConfirmationDialog from '../Components/confirmationDialog';
+import {Toast} from 'react-native-toast-message/lib/src/Toast';
 
 const realestateProperty = [
   {
@@ -82,6 +85,7 @@ export default function MyProperties(props) {
   const [loadingPacks, setLoadingPacks] = useState(false);
   const [uploadPopup, setUploadPopup] = useState(false);
   const [selectedItem, setSelectedItem] = useState();
+  const [showPropertyDialog, setShowPropertyDialog] = useState(false);
 
   useEffect(() => {
     getData();
@@ -96,7 +100,7 @@ export default function MyProperties(props) {
           // let Projects = data.responseData?.Projects || [];
           // let reProjects = data.responseData?.Real_Estate_Project || [];
           setData(data.responseData);
-          console.log('getTelecallingProjects', data);
+          console.log('myRealestateProjects', data);
           // setFilterList([...Projects, ...reProjects]);
         }
       })
@@ -108,20 +112,6 @@ export default function MyProperties(props) {
         setLoading(false);
       });
   };
-
-  function onPressProject() {
-    props.navigation.navigate('MyProjects');
-  }
-
-  function onProjectsPress() {
-    props.navigation.navigate('Projects');
-    // props.navigation.dispatch(
-    //   StackActions.reset({
-    //     index: 0,
-    //     actions: [NavigationActions.navigate({routeName: 'Projects'})],
-    //   }),
-    // );
-  }
 
   function onPressNavigation(screenName) {
     props.navigation.navigate(screenName);
@@ -153,6 +143,38 @@ export default function MyProperties(props) {
       })
       .finally(() => {
         console.log('Projects finally bllock');
+        setLoading(false);
+      });
+  };
+
+  const onEditProperty = () => {
+    setShowPropertyDialog(false);
+    let screen = data[data?.length - 1]?.property_type;
+    props.navigation.navigate(screen, {projectId: data[data?.length - 1]?.id});
+  };
+
+  const deleteProperties = () => {
+    setLoading(true);
+    console.log('data are ', phone, mpin, filterList);
+    deleteMyProperty(phone, mpin, data[data?.length - 1]?.id)
+      .then(data => {
+        if (data.status === true) {
+          Toast.show({
+            type: 'success',
+            text1: 'Property Deleted successfully ',
+          });
+          setShowPropertyDialog(false);
+          getData();
+        }
+      })
+      .catch(er => {
+        Toast.show({
+          type: 'error',
+          text1: 'Failed To delete property',
+        });
+        console.log(er);
+      })
+      .finally(() => {
         setLoading(false);
       });
   };
@@ -207,7 +229,11 @@ export default function MyProperties(props) {
                 paddingVertical: 5,
                 paddingHorizontal: spacing(15),
               }}
-              onPress={() => onPressNavigation('AddProperty')}>
+              onPress={() =>
+                data.length > 0 && !data[data?.length - 1]?.image1
+                  ? setShowPropertyDialog(true)
+                  : onPressNavigation('AddProperty')
+              }>
               <Text style={styles.realstateText}>+</Text>
             </TouchableOpacity>
           </View>
@@ -227,11 +253,25 @@ export default function MyProperties(props) {
                   propertyId={data[index]?.id}
                   phone={phone}
                   mpin={mpin}
+                  callInit={() => getData()}
                 />
               </>
             ))}
           </View>
         </ScrollView>
+        <ConfirmationDialog
+          visible={showPropertyDialog}
+          confirmText="Complete"
+          cancelText="Delete"
+          onRequestClose={() => setShowPropertyDialog(false)}
+          title="One property pending. complete that or delete to add new one"
+          onCancel={() => {
+            deleteProperties();
+          }}
+          onConfirm={() => {
+            onEditProperty();
+          }}
+        />
       </View>
     </>
   );
@@ -284,7 +324,7 @@ const styles = StyleSheet.create({
   },
   uploadContactsText: {
     fontSize: 14,
-    color: colors.gold,
+    color: colors.primary,
 
     fontWeight: '400',
     textAlign: 'center',

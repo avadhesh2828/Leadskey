@@ -1,0 +1,10 @@
+{
+  "android": {
+    "Staging": "4obPis0AtrNtgvRaaUht1tfPbEf_JG6KTosP7",
+    "Production": "zZXbq-UB2WP1i1uBMDuEgwZjgHTPQ8U0EpWMd"
+  },
+  "ios": {
+    "Staging": "4obPis0AtrNtgvRaaUht1tfPbEf_JG6KTosP7",
+    "Production": "zZXbq-UB2WP1i1uBMDuEgwZjgHTPQ8U0EpWMd"
+  }
+}

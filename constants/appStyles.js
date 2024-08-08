@@ -40,8 +40,8 @@ export const packsColor = [
 ];
 
 export const colors = {
-  primary: '#F3950D',
-  primaryLight: '#F1A91B',
+  primary: 'skyblue',
+  primaryLight: 'skyblue',
   white: '#fff',
   black: '#000',
   gray: '#b0b0b0',
@@ -70,6 +70,7 @@ export const colors = {
   transparentBlack: 'rgba(0, 0, 0, 0.3)',
   lavender: '#E6E6FA',
   lightGreen: '#50BFA5',
+  skyblue: 'skyblue',
 };
 
 export const fonts = {};

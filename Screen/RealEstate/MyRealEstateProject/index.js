@@ -114,7 +114,7 @@ export default function MyRealEstateProject(props) {
                 flex: 1,
               }}>
               <TextBox style={{fontSize: 16, color: colors.white}}>
-                Data not available
+                {data?.length > 0 ? 'Fetching Data...' : 'Data not available'}
               </TextBox>
             </View>
           )}

@@ -19,6 +19,7 @@ import {sendMobileOTP} from '../Services/RequestService';
 import {colors, spacing, statusColor} from '../constants/appStyles';
 import LinearGradient from 'react-native-linear-gradient';
 import {
+  deleteMyProperty,
   getProjectSubscriptionPacks,
   getRealestatePropertySubscriptionPacks,
   projectsPriceList,
@@ -44,9 +45,19 @@ export default function MyPropertiesItem(props) {
   const [loadingPacks, setLoadingPacks] = useState(false);
   const [uploadPopup, setUploadPopup] = useState(false);
   const [packsPublisher, setPacksPublisher] = useState([]);
+  const [visibleConfirmDelete, setVisibleConfirmDelete] = useState(false);
   //   const [item, setSelectedItem] = useState();
 
-  const {item, navigation, filterList, index, phone, mpin, propertyId} = props;
+  const {
+    item,
+    navigation,
+    filterList,
+    index,
+    phone,
+    mpin,
+    propertyId,
+    callInit,
+  } = props;
   {
     console.log('filterList,,,,,,,,,,,', item);
   }
@@ -224,18 +235,36 @@ export default function MyPropertiesItem(props) {
   };
 
   function editProperty(item, screen, data, filterListData) {
-    console.log(
-      'onItemPress',
-      item,
-      screen,
-      data,
-      props.navigation,
-      filterListData,
-    );
-    navigation.navigate(screen, {projectId: item});
+    console.log('onItemPress', item, screen, data);
+    props.navigation.navigate(screen, {projectId: item});
   }
 
-  console.log('packsPublisher', packsPublisher);
+  const deleteProperties = () => {
+    setLoadingPacks(true);
+    console.log('data are ', phone, mpin, filterList);
+    deleteMyProperty(phone, mpin, item?.id)
+      .then(data => {
+        if (data.status === true) {
+          Toast.show({
+            type: 'success',
+            text1: 'Property Deleted successfully ',
+          });
+          setVisibleConfirmDelete(false);
+          callInit();
+        }
+      })
+      .catch(er => {
+        Toast.show({
+          type: 'error',
+          text1: 'Failed To delete property',
+        });
+        console.log(er);
+      })
+      .finally(() => {
+        setLoadingPacks(false);
+      });
+  };
+
   return (
     <View
       style={{
@@ -310,9 +339,14 @@ export default function MyPropertiesItem(props) {
             style={{
               fontSize: spacing(18),
               fontWeight: 'bold',
-              color: item.status === 9 ? '#f00' : statusColor[item?.status],
+              color:
+                item.status === 9 || !item?.image1
+                  ? '#f00'
+                  : statusColor[item?.status],
             }}>
-            {item.status === 0
+            {!item?.image1
+              ? 'Incomplete'
+              : item.status === 0
               ? 'Under Verification'
               : item.status === 1
               ? 'Published'
@@ -328,7 +362,7 @@ export default function MyPropertiesItem(props) {
           </TextBox>
         </TouchableOpacity>
         {/* <MaterialCommunityIcons
-          color={colors.gold}
+          color={colors.primary}
           name="share-variant"
           size={30}
         /> */}
@@ -353,23 +387,78 @@ export default function MyPropertiesItem(props) {
             </TouchableOpacity>
           </View>
         ) : null}
-        {item.status !== 9 ? (
-          <TouchableOpacity
-            onPress={() => {
-              props.navigation.navigate('MyPropertiesSetting', {
-                item: item,
-                index: index,
-                navigation: props.navigation,
-                filterList: filterList[index],
-                propertyId: propertyId,
-                phone: phone,
-                mpin: mpin,
-              });
+        {item?.image1 ? (
+          item.status !== 9 ? (
+            <TouchableOpacity
+              onPress={() => {
+                props.navigation.navigate('MyPropertiesSetting', {
+                  item: item,
+                  index: index,
+                  navigation: props.navigation,
+                  filterList: filterList[index],
+                  propertyId: propertyId,
+                  phone: phone,
+                  mpin: mpin,
+                });
+              }}>
+              <Ionicons
+                name="settings-outline"
+                size={30}
+                color={colors.white}
+              />
+            </TouchableOpacity>
+          ) : null
+        ) : null}
+        {!item?.image1 ? (
+          <View
+            style={{
+              flexDirection: 'row',
+              justifyContent: 'flex-end',
+              alignItems: 'flex-end',
             }}>
-            <Ionicons name="settings-outline" size={30} color={colors.white} />
-          </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() =>
+                editProperty(item?.id, item?.property_type, item, filterList)
+              }>
+              <Image
+                style={{
+                  width: spacing(35),
+                  height: spacing(35),
+                  marginRight: spacing(20),
+                  // borderRadius: 25,
+                }}
+                resizeMode="contain"
+                source={require('../assets/icon_images/pencil.png')}
+              />
+            </TouchableOpacity>
+            <TouchableOpacity onPress={() => setVisibleConfirmDelete(true)}>
+              <Image
+                style={{
+                  width: spacing(35),
+                  height: spacing(35),
+                  marginRight: spacing(10),
+                  // borderRadius: 25,
+                }}
+                resizeMode="contain"
+                source={require('../assets/icon_images/delete.png')}
+              />
+            </TouchableOpacity>
+          </View>
         ) : null}
       </View>
+      <ConfirmationDialog
+        visible={visibleConfirmDelete}
+        confirmText={'Yes'}
+        cancelText={'No'}
+        // hideCancel={true}
+        onRequestClose={() => setVisibleConfirmDelete(false)}
+        title={'Do you want to delete this property'}
+        // "Are you sure to reject this telecaller "
+        onConfirm={() => {
+          deleteProperties();
+        }}
+        onCancel={() => setVisibleConfirmDelete(false)}
+      />
       <PacksDialog
         visible={showDialog}
         onRequestClose={() => setShowDialog(false)}
@@ -440,7 +529,7 @@ const styles = StyleSheet.create({
   },
   uploadContactsText: {
     fontSize: 14,
-    color: colors.gold,
+    color: colors.primary,
 
     fontWeight: '400',
     textAlign: 'center',

@@ -4,10 +4,11 @@ import {View, Text, TouchableOpacity, Image} from 'react-native';
 import {colors, SCREEN_WIDTH, spacing} from '../constants/appStyles';
 import DocumentPicker from 'react-native-document-picker';
 export const AddImage = props => {
-  const {title, onPress} = props;
+  const {title, onPress, isDisable = false} = props;
 
   return (
     <TouchableOpacity
+      disabled={isDisable}
       style={{
         paddingHorizontal: 20,
 
@@ -21,7 +22,7 @@ export const AddImage = props => {
         marginVertical: spacing(10),
         marginHorizontal: spacing(5),
         width: '30%',
-        height: spacing(180),
+        height: spacing(150),
       }}
       onPress={() => onPress()}>
       <Image

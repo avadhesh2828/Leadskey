@@ -5,18 +5,20 @@ import {
   getPopularProjects,
   realEstateList,
   getOrgainLeadsRequests,
+  getAdvertisementByPage,
 } from '../../api/auth';
 import {NavigationActions, StackActions} from 'react-navigation';
 import TabBar from '../../Components/TabBar';
 import TextBox from '../../Components/textBox';
 import {useUserInfo} from '../../contexts/userInfo';
-import {colors, SCREEN_HEIGHT} from '../../constants/appStyles';
+import {colors, SCREEN_HEIGHT, spacing} from '../../constants/appStyles';
 import Loader from '../../Components/loader';
 import ProjectComponent from '../../Components/ProjectComponent';
 import ProjectComponent2 from '../../Components/ProjectComponent2';
 import SearchInput from '../../Components/SearchInput';
 import RealEstateProjectItem from './RealEstateProjectItem';
 import onPressTabNavigation from '../../util/navigation';
+import MyCarouselImage from '../../Components/ParallaxImageSlider/imageSlider';
 
 export default function RealEstates(props) {
   // console.log('Real Estate Progects');
@@ -32,6 +34,31 @@ export default function RealEstates(props) {
   const [dataPopular, setDataPopular] = useState([]);
   const [iDs, setIDs] = useState([]);
   const [noData, setNoData] = useState(true);
+  const [adsList, setAdsList] = useState([]);
+
+  useEffect(() => {
+    setLoading(true);
+    getAdvertisementByPage({
+      page_id: 7,
+    })
+      .then(data => {
+        if (data?.status) {
+          setAdsList(data?.responseData);
+          // setFatherName(data.responseData.father_name);
+          // setEmail(data.responseData.email);
+          // setAddress(data.responseData.address);
+          console.log('Youtube Video of user ', data);
+        }
+      })
+      .catch(er => {
+        console.log('Error', er);
+      })
+      .finally(() => {
+        console.log('Youtube Video finally bllock');
+        setLoading(false);
+      });
+  }, []);
+
   useEffect(() => {
     getData();
     // getPopularData();
@@ -127,7 +154,7 @@ export default function RealEstates(props) {
     <View style={{flex: 1, width: '100%', backgroundColor: colors.background}}>
       <ScrollView style={{flex: 1, width: '100%'}}>
         <SearchInput value={search} onChangeText={text => setSearch(text)} />
-        <View style={{height: 10}}></View>
+
         <View
           style={{
             flexDirection: 'row',
@@ -148,6 +175,11 @@ export default function RealEstates(props) {
           ) : filterList.length ? (
             filterList.map((item, index) => (
               <View>
+                {index == 1 ? (
+                  <View style={{marginVertical: spacing(10)}}>
+                    {isLoading ? <MyCarouselImage adsList={adsList} /> : null}
+                  </View>
+                ) : null}
                 <RealEstateProjectItem
                   onPress={() => onItemPress(item)}
                   item={item}
@@ -170,7 +202,9 @@ export default function RealEstates(props) {
                 flex: 1,
               }}>
               <TextBox style={{fontSize: 16, color: colors.white}}>
-                Data not available
+                {filterList?.length > 0
+                  ? 'Fetching Data...'
+                  : 'Data not available'}
               </TextBox>
             </View>
           )}
@@ -194,9 +228,7 @@ export default function RealEstates(props) {
           onhelpPress={() =>
             onPressTabNavigation(props.navigation, 'Dashboard')
           }
-          onAddPropertyPress={() =>
-            onPressTabNavigation(props.navigation, 'AddProperty')
-          }
+          onAddPropertyPress={props.navigation}
         />
       </View>
     </View>

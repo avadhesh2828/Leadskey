@@ -284,7 +284,7 @@ const styles = StyleSheet.create({
   },
   uploadContactsText: {
     fontSize: 14,
-    color: colors.gold,
+    color: colors.primary,
 
     fontWeight: '400',
     textAlign: 'center',

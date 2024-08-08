@@ -34,6 +34,7 @@ import {TextArea} from '../../../Components/TextArea';
 import {
   deleteHighlights,
   deleteVillas,
+  getAllPropertyDetailsData,
   getAmenitiesData,
   getAmenitiesList,
   getCityList,
@@ -77,6 +78,57 @@ export default function Villas(props) {
   const [selected, setSelected] = useState(1);
 
   const projectId = props?.navigation?.state?.params?.projectId;
+  const [propertyData, setPropertyData] = useState();
+
+  const phone = user?.mobile;
+  const mpin = user?.mpin;
+
+  useEffect(() => {
+    getData();
+  }, []);
+
+  const getData = async () => {
+    setLoading(true);
+    getAllPropertyDetailsData(phone, mpin, projectId)
+      .then(async data => {
+        console.log('Projects Data  ', data);
+        if (data.status) {
+          let res = data?.responseData;
+          setPropertyData(res);
+          onSelectTab(res);
+        }
+      })
+      .catch(er => {
+        console.log(er);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  };
+
+  const onSelectTab = data => {
+    // let filterData = data?.property_type.filter(
+    //   (item, index) => !item.bhk || !item.area || !item.qty || !item.price,
+    // );
+    // console.log('filterData', filterData);
+    if (!data?.property_type.length > 0) {
+      setSelected(1);
+      return false;
+    } else if (!data?.amenities?.length > 0) {
+      setSelected(2);
+      return false;
+    } else if (!data?.property_main?.pincode) {
+      setSelected(3);
+      return false;
+    } else if (!data?.property_main?.image1) {
+      setSelected(4);
+      return false;
+    } else {
+      setSelected(1);
+      return false;
+    }
+  };
+
   function updateProperties() {
     props.navigation.dispatch(
       StackActions.reset({
@@ -94,6 +146,7 @@ export default function Villas(props) {
         marginTop: -30,
       }}>
       <HeaderProperty {...props} title="My Property" isHome={true} />
+      {loading && <Loader />}
       <KeyboardAvoidingView
         style={{
           // alignItems: 'center',
@@ -119,24 +172,32 @@ export default function Villas(props) {
         {selected === 1 ? (
           <PropertyDetailsVillas
             setSelected={value => setSelected(value)}
+            setLoading={value => setLoading(value)}
+            loading={loading}
             selected={selected}
             projectId={projectId}
           />
         ) : selected === 2 ? (
           <PropertyAmenitiesVillas
             setSelected={value => setSelected(value)}
+            setLoading={value => setLoading(value)}
+            loading={loading}
             selected={selected}
             projectId={projectId}
           />
         ) : selected === 3 ? (
           <PropertyLocationVillas
             setSelected={value => setSelected(value)}
+            setLoading={value => setLoading(value)}
+            loading={loading}
             selected={selected}
             projectId={projectId}
           />
         ) : selected === 4 ? (
           <PropertyMediaVillas
             setSelected={value => setSelected(value)}
+            setLoading={value => setLoading(value)}
+            loading={loading}
             updateProperties={() => updateProperties()}
             selected={selected}
             projectId={projectId}
@@ -144,6 +205,8 @@ export default function Villas(props) {
         ) : (
           <PropertyDetailsVillas
             setSelected={value => setSelected(value)}
+            setLoading={value => setLoading(value)}
+            loading={loading}
             selected={selected}
             projectId={projectId}
           />
@@ -154,11 +217,10 @@ export default function Villas(props) {
 }
 
 export function PropertyDetailsVillas(props) {
-  const {selected, setSelected, projectId} = props;
+  const {selected, setSelected, projectId, loading, setLoading} = props;
 
   const [reraId, setReraId] = useState('');
 
-  const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(false);
   const [error, setError] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
@@ -553,27 +615,20 @@ export function PropertyDetailsVillas(props) {
             alignContent: 'center',
             justifyContent: 'center',
           }}>
-          {loading ? (
-            <ActivityIndicator
-              size={'large'}
-              color={colors.primary}></ActivityIndicator>
-          ) : (
-            <TouchableOpacity
-              style={{
-                width: 'auto',
-                // borderRadius: 5,
+          <TouchableOpacity
+            style={{
+              width: 'auto',
+              // borderRadius: 5,
 
-                alignItems: 'center',
-                justifyContent: 'center',
-                // backgroundColor: colors.primary,
-              }}
-              onPress={() => onPressNext()}>
-              <TextBox
-                style={{color: '#fff', fontWeight: 'bold', fontSize: 14}}>
-                Next
-              </TextBox>
-            </TouchableOpacity>
-          )}
+              alignItems: 'center',
+              justifyContent: 'center',
+              // backgroundColor: colors.primary,
+            }}
+            onPress={() => onPressNext()}>
+            <TextBox style={{color: '#fff', fontWeight: 'bold', fontSize: 14}}>
+              Next
+            </TextBox>
+          </TouchableOpacity>
         </LinearGradient>
       </View>
     </View>
@@ -581,7 +636,14 @@ export function PropertyDetailsVillas(props) {
 }
 
 export function PropertyLocationVillas(props) {
-  const {selected, setSelected, updateProperties, projectId} = props;
+  const {
+    selected,
+    setSelected,
+    updateProperties,
+    projectId,
+    loading,
+    setLoading,
+  } = props;
 
   const {onLogin, fcmToken, user} = useUserInfo();
   const mobile = user?.mobile;
@@ -604,7 +666,6 @@ export function PropertyLocationVillas(props) {
   const onChangeInput = (key, value) => {
     setpropertyLocation({...propertyLocation, [key]: value});
   };
-  const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [document, setDocument] = useState(null);
@@ -871,9 +932,9 @@ export function PropertyLocationVillas(props) {
         }}
         itemTextStyle={{color: colors.background3}}
         activeColor={colors.background3}
-        placeholderStyle={styles.placeholderStyle}
-        selectedTextStyle={styles.selectedTextStyle}
-        inputSearchStyle={styles.inputSearchStyle}
+        placeholderStyle={{color: colors.background}}
+        selectedTextStyle={{color: colors.background}}
+        inputSearchStyle={{color: colors.background}}
         iconStyle={styles.iconStyle}
         // search
         labelField="label"
@@ -896,9 +957,9 @@ export function PropertyLocationVillas(props) {
         }}
         itemTextStyle={{color: colors.background3}}
         activeColor={colors.background3}
-        placeholderStyle={styles.placeholderStyle}
-        selectedTextStyle={styles.selectedTextStyle}
-        inputSearchStyle={styles.inputSearchStyle}
+        placeholderStyle={{color: colors.background}}
+        selectedTextStyle={{color: colors.background}}
+        inputSearchStyle={{color: colors.background}}
         iconStyle={styles.iconStyle}
         // search
 
@@ -986,27 +1047,20 @@ export function PropertyLocationVillas(props) {
             alignContent: 'center',
             justifyContent: 'center',
           }}>
-          {loading ? (
-            <ActivityIndicator
-              size={'large'}
-              color={colors.primary}></ActivityIndicator>
-          ) : (
-            <TouchableOpacity
-              style={{
-                width: 'auto',
-                // borderRadius: 5,
+          <TouchableOpacity
+            style={{
+              width: 'auto',
+              // borderRadius: 5,
 
-                alignItems: 'center',
-                justifyContent: 'center',
-                // backgroundColor: colors.primary,
-              }}
-              onPress={() => onPressNext()}>
-              <TextBox
-                style={{color: '#fff', fontWeight: 'bold', fontSize: 14}}>
-                Next
-              </TextBox>
-            </TouchableOpacity>
-          )}
+              alignItems: 'center',
+              justifyContent: 'center',
+              // backgroundColor: colors.primary,
+            }}
+            onPress={() => onPressNext()}>
+            <TextBox style={{color: '#fff', fontWeight: 'bold', fontSize: 14}}>
+              Next
+            </TextBox>
+          </TouchableOpacity>
         </LinearGradient>
       </View>
     </View>
@@ -1014,12 +1068,18 @@ export function PropertyLocationVillas(props) {
 }
 
 export function PropertyMediaVillas(props) {
-  const {selected, setSelected, updateProperties, projectId} = props;
+  const {
+    selected,
+    setSelected,
+    updateProperties,
+    projectId,
+    loading,
+    setLoading,
+  } = props;
   const {onLogin, fcmToken, user} = useUserInfo();
   const mobile = user?.mobile;
   const mpin = user?.mpin;
   const [document, setDocument] = useState(null);
-  const [loading, setLoading] = useState(false);
   const [uploadMediaList, setUploadMediaList] = useState([
     {
       uri: '',
@@ -1108,35 +1168,35 @@ export function PropertyMediaVillas(props) {
     const {website, youtube, socialMedia} = media;
     if (uploadMediaList.length <= 0) {
       setError(true);
-      setErrorMsg('Please upload all six images');
+      setErrorMsg('Please upload atleast one images');
       return false;
     }
 
-    if (!website) {
-      setError(true);
-      setErrorMsg('Please enter website link');
-      return false;
-    }
-    if (!socialMedia) {
-      setError(true);
-      setErrorMsg('Please enter social media link');
-      return false;
-    }
-    if (!youtube) {
-      setError(true);
-      setErrorMsg('Please enter youtube link');
-      return false;
-    }
-    if (!brochure) {
-      setError(true);
-      setErrorMsg('Please upload brochure');
-      return false;
-    }
-    if (!layout) {
-      setError(true);
-      setErrorMsg('Please upload layout');
-      return false;
-    }
+    // if (!website) {
+    //   setError(true);
+    //   setErrorMsg('Please enter website link');
+    //   return false;
+    // }
+    // if (!socialMedia) {
+    //   setError(true);
+    //   setErrorMsg('Please enter social media link');
+    //   return false;
+    // }
+    // if (!youtube) {
+    //   setError(true);
+    //   setErrorMsg('Please enter youtube link');
+    //   return false;
+    // }
+    // if (!brochure) {
+    //   setError(true);
+    //   setErrorMsg('Please upload brochure');
+    //   return false;
+    // }
+    // if (!layout) {
+    //   setError(true);
+    //   setErrorMsg('Please upload layout');
+    //   return false;
+    // }
     setError(false);
     return true;
   };
@@ -1162,30 +1222,30 @@ export function PropertyMediaVillas(props) {
       youtube_link: youtube,
       social_media_link: socialMedia,
     };
-    // if(checkValidation()){
-    setLoading(true);
-    updateProjectsMedia(body, imageData?._parts?.length > 0 ? imageData : '')
-      .then(data => {
-        console.log('Projects Data  ', data);
-        if (data.status) {
-          updateProperties();
-          // setProjectId(data?.responseData);
+    if (checkValidation()) {
+      setLoading(true);
+      updateProjectsMedia(body, imageData?._parts?.length > 0 ? imageData : '')
+        .then(data => {
           console.log('Projects Data  ', data);
-          // props.navigation.navigate(selected, {
-          //   projectId: data?.responseData?.property_id,
-          // });
-        }
-      })
-      .catch(er => {
-        setError(true);
-        setErrorMsg('Something went wrong  ....');
-        console.log(er);
-      })
-      .finally(() => {
-        setLoading(false);
-        setLoadingProject(false);
-      });
-    // }
+          if (data.status) {
+            updateProperties();
+            // setProjectId(data?.responseData);
+            console.log('Projects Data  ', data);
+            // props.navigation.navigate(selected, {
+            //   projectId: data?.responseData?.property_id,
+            // });
+          }
+        })
+        .catch(er => {
+          setError(true);
+          setErrorMsg('Something went wrong  ....');
+          console.log(er);
+        })
+        .finally(() => {
+          setLoading(false);
+          setLoadingProject(false);
+        });
+    }
   }
 
   const getData = async () => {
@@ -1350,7 +1410,10 @@ export function PropertyMediaVillas(props) {
                 />
               </TouchableOpacity>
             ) : (
-              <AddImage onPress={() => onUpload(index)} />
+              <AddImage
+                onPress={() => onUpload(index)}
+                isDisable={index > 0 && !uploadMediaList[0]?.uri}
+              />
             ),
           )}
       </View>
@@ -1563,27 +1626,20 @@ export function PropertyMediaVillas(props) {
             alignContent: 'center',
             justifyContent: 'center',
           }}>
-          {loading ? (
-            <ActivityIndicator
-              size={'large'}
-              color={colors.primary}></ActivityIndicator>
-          ) : (
-            <TouchableOpacity
-              style={{
-                width: 'auto',
-                // borderRadius: 5,
+          <TouchableOpacity
+            style={{
+              width: 'auto',
+              // borderRadius: 5,
 
-                alignItems: 'center',
-                justifyContent: 'center',
-                // backgroundColor: colors.primary,
-              }}
-              onPress={() => onPressNext()}>
-              <TextBox
-                style={{color: '#fff', fontWeight: 'bold', fontSize: 14}}>
-                Update
-              </TextBox>
-            </TouchableOpacity>
-          )}
+              alignItems: 'center',
+              justifyContent: 'center',
+              // backgroundColor: colors.primary,
+            }}
+            onPress={() => onPressNext()}>
+            <TextBox style={{color: '#fff', fontWeight: 'bold', fontSize: 14}}>
+              Update
+            </TextBox>
+          </TouchableOpacity>
         </LinearGradient>
       </View>
       <PopupView
@@ -1627,9 +1683,8 @@ export function PropertyMediaVillas(props) {
 }
 
 export function PropertyAmenitiesVillas(props) {
-  const {selected, setSelected, projectId} = props;
+  const {selected, setSelected, projectId, loading, setLoading} = props;
   const [discription, setDiscription] = useState('');
-  const [loading, setLoading] = useState(false);
   const [selectedRadio, setSelectedRadio] = useState([]);
   const [optionsAmenities, setOptionsAmenities] = useState([]);
   const {onLogin, fcmToken, user} = useUserInfo();
@@ -1766,19 +1821,19 @@ export function PropertyAmenitiesVillas(props) {
       return false;
     }
 
-    let filterHighlights = highlights.filter((item, index) => !item);
-    console.log('filterData', filterHighlights);
-    if (filterHighlights.length > 0) {
-      setError(true);
-      setErrorMsg('Please enter  all highlights  details ');
-      return false;
-    }
+    // let filterHighlights = highlights.filter((item, index) => !item);
+    // console.log('filterData', filterHighlights);
+    // if (filterHighlights.length > 0) {
+    //   setError(true);
+    //   setErrorMsg('Please enter  all highlights  details ');
+    //   return false;
+    // }
 
-    if (!discription) {
-      setError(true);
-      setErrorMsg('Please enter discription');
-      return false;
-    }
+    // if (!discription) {
+    //   setError(true);
+    //   setErrorMsg('Please enter discription');
+    //   return false;
+    // }
     setError(false);
     return true;
   };
@@ -1796,39 +1851,39 @@ export function PropertyAmenitiesVillas(props) {
       description: discription,
       highlights: highlights.filter((item, index) => item !== ''),
     };
-    // if(checkValidation(filterData)){
-    deleteHighlights(phone, mpin, projectId)
-      .then(res => {
-        setLoading(true);
-        if (res.status) {
-          updateProjectsAmenities(body)
-            .then(data => {
-              if (data.status) {
-                setSelected(3);
-                // setProjectId(data?.responseData);
+    if (checkValidation(filterData)) {
+      deleteHighlights(phone, mpin, projectId)
+        .then(res => {
+          setLoading(true);
+          if (res.status) {
+            updateProjectsAmenities(body)
+              .then(data => {
+                if (data.status) {
+                  setSelected(3);
+                  // setProjectId(data?.responseData);
 
-                // props.navigation.navigate(selected, {
-                //   projectId: data?.responseData?.property_id,
-                // });
-              }
-            })
-            .catch(er => {
-              console.log(er);
-            })
-            .finally(() => {
-              setLoading(false);
-            });
-        }
-      })
-      .catch(er => {
-        setError(true);
-        setErrorMsg('Something went wrong  ....');
-        console.log(er);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
-    // }
+                  // props.navigation.navigate(selected, {
+                  //   projectId: data?.responseData?.property_id,
+                  // });
+                }
+              })
+              .catch(er => {
+                console.log(er);
+              })
+              .finally(() => {
+                setLoading(false);
+              });
+          }
+        })
+        .catch(er => {
+          setError(true);
+          setErrorMsg('Something went wrong  ....');
+          console.log(er);
+        })
+        .finally(() => {
+          setLoading(false);
+        });
+    }
   }
 
   return (

@@ -1,6 +1,7 @@
 import React from 'react';
 import {View, Text, TouchableOpacity, Image} from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
+import Octicons from 'react-native-vector-icons/Octicons';
 import {NavigationActions, StackActions} from 'react-navigation';
 import {colors, spacing} from '../constants/appStyles';
 export default function Header(props) {
@@ -9,7 +10,7 @@ export default function Header(props) {
     props.navigation.navigate({routeName: 'Profile'});
   }
   function onNotificationPress() {
-    props.navigation.navigate({routeName: 'Notification'});
+    props.navigation.navigate({routeName: 'Help'});
   }
   return (
     <View
@@ -44,6 +45,22 @@ export default function Header(props) {
         </Text>
       </View>
 
+      {/* <View
+        style={{
+          flexDirection: 'row',
+          justifyContent: 'space-around',
+          alignItems: 'center',
+          width: '20%',
+        }}>
+       
+        <TouchableOpacity onPress={onNotificationPress}>
+          <Ionicons
+            name="notifications"
+            size={24}
+            color={colors.primaryLight}
+          />
+        </TouchableOpacity>
+      </View> */}
       <View
         style={{
           flexDirection: 'row',
@@ -58,15 +75,18 @@ export default function Header(props) {
             justifyContent: 'center',
             alignItems: 'center',
           }}> */}
-          <TouchableOpacity onPress={onNotificationPress}>
-            <Ionicons
-              name="notifications"
-              size={24}
-              color={colors.primaryLight}
-            />
-          </TouchableOpacity>
-        </View>
-        {/* <View
+        <TouchableOpacity onPress={onNotificationPress}>
+          {/* <Ionicons
+            name="notifications"
+            size={24}
+            color={colors.primaryLight}
+          /> */}
+        </TouchableOpacity>
+        <TouchableOpacity onPress={onNotificationPress}>
+          <Octicons name="question" size={24} color={'cyan'} />
+        </TouchableOpacity>
+      </View>
+      {/* <View
           style={{
             // height: "100%",
             // width: '10%',

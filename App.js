@@ -11,6 +11,8 @@ import {Node} from 'react';
 import {
   Alert,
   Linking,
+  PermissionsAndroid,
+  Platform,
   StatusBar,
   // SafeAreaView,
   // StatusBar,
@@ -30,12 +32,44 @@ import {decode, encode} from 'base-64';
 import {colors} from './constants/appStyles';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import VersionCheck from 'react-native-version-check';
+import {
+  checkNotifications,
+  requestNotifications,
+} from 'react-native-permissions';
+import CodePush from 'react-native-code-push';
+import getAppConfig from './config/appconfig';
+
+const codePushOptions = {
+  checkFrequency: CodePush.CheckFrequency.ON_APP_RESUME,
+  installMode: CodePush.InstallMode.IMMEDIATE,
+  // deploymentKey: getAppConfig().codePushKey,
+};
 
 const App: () => Node = () => {
   useEffect(() => {
     SplashScreen.hide();
     getLatestVersion();
     // AsyncStorage.clear();
+    checkNotifications().then(({status, settings}) => {
+      console.log('checkNotifications<<<<', status, settings);
+      requestNotifications(['alert', 'sound']).then(({status, settings}) => {
+        console.log('requestNotifications<<<<', status, settings);
+        // …
+      });
+      // …
+    });
+  }, []);
+
+  useEffect(() => {
+    // Prevent CodePush updates from triggering a restart while the app is mounted
+    CodePush.disallowRestart();
+
+    // Optional: Log the current CodePush deployment key for debugging purposes
+    CodePush.getUpdateMetadata().then(update => {
+      if (update) {
+        console.log('Current CodePush deployment key:', update.label);
+      }
+    });
   }, []);
   // const isDarkMode = useColorScheme() === 'dark';
 
@@ -101,4 +135,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default App;
+export default CodePush(codePushOptions)(App);

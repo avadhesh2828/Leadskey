@@ -23,12 +23,18 @@ import {Toast} from 'react-native-toast-message/lib/src/Toast';
 import PopupView from '../../../Components/popup';
 
 export function PropertyMediaFlats(props) {
-  const {selected, setSelected, updateProperties, projectId} = props;
+  const {
+    selected,
+    setSelected,
+    updateProperties,
+    projectId,
+    setLoading,
+    loading,
+  } = props;
   const {onLogin, fcmToken, user} = useUserInfo();
   const mobile = user?.mobile;
   const mpin = user?.mpin;
   const [document, setDocument] = useState(null);
-  const [loading, setLoading] = useState(false);
   const [uploadMediaList, setUploadMediaList] = useState([
     {
       uri: '',
@@ -115,43 +121,47 @@ export function PropertyMediaFlats(props) {
 
   const checkValidation = filterData => {
     const {website, youtube, socialMedia} = media;
-    if (uploadMediaList.length <= 0) {
+    console.log(
+      "uploadMediaList.length <= 0 && uploadMediaList[0]?.uri !== ''",
+      !uploadMediaList[0]?.uri,
+    );
+    if (!uploadMediaList[0]?.uri) {
       setError(true);
-      setErrorMsg('Please upload all six images');
+      setErrorMsg('Please upload atleast one images');
       return false;
     }
 
-    if (!website) {
-      setError(true);
-      setErrorMsg('Please enter website link');
-      return false;
-    }
-    if (!socialMedia) {
-      setError(true);
-      setErrorMsg('Please enter social media link');
-      return false;
-    }
-    if (!youtube) {
-      setError(true);
-      setErrorMsg('Please enter youtube link');
-      return false;
-    }
-    if (!brochure) {
-      setError(true);
-      setErrorMsg('Please upload brochure');
-      return false;
-    }
-    if (!layout) {
-      setError(true);
-      setErrorMsg('Please upload layout');
-      return false;
-    }
+    // if (!website) {
+    //   setError(true);
+    //   setErrorMsg('Please enter website link');
+    //   return false;
+    // }
+    // if (!socialMedia) {
+    //   setError(true);
+    //   setErrorMsg('Please enter social media link');
+    //   return false;
+    // }
+    // if (!youtube) {
+    //   setError(true);
+    //   setErrorMsg('Please enter youtube link');
+    //   return false;
+    // }
+    // if (!brochure) {
+    //   setError(true);
+    //   setErrorMsg('Please upload brochure');
+    //   return false;
+    // }
+    // if (!layout) {
+    //   setError(true);
+    //   setErrorMsg('Please upload layout');
+    //   return false;
+    // }
     setError(false);
     return true;
   };
 
   function onPressNext() {
-    setLoadingProject(true);
+    // setLoadingProject(true);
     const {website, youtube, socialMedia} = media;
     const imageData = new FormData();
     brochure && imageData.append('brochure', brochure);
@@ -171,30 +181,30 @@ export function PropertyMediaFlats(props) {
       youtube_link: youtube,
       social_media_link: socialMedia,
     };
-    // if(checkValidation()){
-    setLoading(true);
-    updateProjectsMedia(body, imageData?._parts?.length > 0 ? imageData : '')
-      .then(data => {
-        console.log('Projects Data  ', data);
-        if (data.status) {
-          updateProperties();
-          // setProjectId(data?.responseData);
+    if (checkValidation()) {
+      setLoading(true);
+      updateProjectsMedia(body, imageData?._parts?.length > 0 ? imageData : '')
+        .then(data => {
           console.log('Projects Data  ', data);
-          // props.navigation.navigate(selected, {
-          //   projectId: data?.responseData?.property_id,
-          // });
-        }
-      })
-      .catch(er => {
-        setError(true);
-        setErrorMsg('Something went wrong  ....');
-        console.log(er);
-      })
-      .finally(() => {
-        setLoading(false);
-        setLoadingProject(false);
-      });
-    // }
+          if (data.status) {
+            updateProperties();
+            // setProjectId(data?.responseData);
+            console.log('Projects Data  ', data);
+            // props.navigation.navigate(selected, {
+            //   projectId: data?.responseData?.property_id,
+            // });
+          }
+        })
+        .catch(er => {
+          setError(true);
+          setErrorMsg('Something went wrong  ....');
+          console.log(er);
+        })
+        .finally(() => {
+          setLoading(false);
+          setLoadingProject(false);
+        });
+    }
   }
 
   const getData = async () => {
@@ -347,7 +357,7 @@ export function PropertyMediaFlats(props) {
                   marginVertical: spacing(10),
                   marginHorizontal: spacing(5),
                   width: '30%',
-                  height: spacing(180),
+                  height: spacing(150),
                 }}>
                 <Image
                   key={index}
@@ -359,7 +369,10 @@ export function PropertyMediaFlats(props) {
                 />
               </TouchableOpacity>
             ) : (
-              <AddImage onPress={() => onUpload(index)} />
+              <AddImage
+                onPress={() => onUpload(index)}
+                isDisable={index > 0 && !uploadMediaList[0]?.uri}
+              />
             ),
           )}
       </View>
@@ -403,7 +416,7 @@ export function PropertyMediaFlats(props) {
                 type: [DocumentPicker.types.images],
                 copyTo: 'documentDirectory',
               });
-              console.log('file', file);
+              console.log('file', file);ƒ
               // const imageData = new FormData();
 
               // imageData.append('brochure', {
@@ -572,27 +585,20 @@ export function PropertyMediaFlats(props) {
             alignContent: 'center',
             justifyContent: 'center',
           }}>
-          {loading ? (
-            <ActivityIndicator
-              size={'large'}
-              color={colors.primary}></ActivityIndicator>
-          ) : (
-            <TouchableOpacity
-              style={{
-                width: 'auto',
-                // borderRadius: 5,
+          <TouchableOpacity
+            style={{
+              width: 'auto',
+              // borderRadius: 5,
 
-                alignItems: 'center',
-                justifyContent: 'center',
-                // backgroundColor: colors.primary,
-              }}
-              onPress={() => onPressNext()}>
-              <TextBox
-                style={{color: '#fff', fontWeight: 'bold', fontSize: 14}}>
-                Update
-              </TextBox>
-            </TouchableOpacity>
-          )}
+              alignItems: 'center',
+              justifyContent: 'center',
+              // backgroundColor: colors.primary,
+            }}
+            onPress={() => onPressNext()}>
+            <TextBox style={{color: '#fff', fontWeight: 'bold', fontSize: 14}}>
+              Update
+            </TextBox>
+          </TouchableOpacity>
         </LinearGradient>
       </View>
       <PopupView

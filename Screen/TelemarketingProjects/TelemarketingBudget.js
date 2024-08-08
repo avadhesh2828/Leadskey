@@ -120,7 +120,7 @@ export default function TelemarketingBudget(props) {
               }>
               <TextBox
                 style={{
-                  color: colors.goldLight,
+                  color: colors.primary,
                   fontWeight: 'bold',
                   marginVertical: spacing(10),
                   fontSize: fontSize(18),
@@ -186,7 +186,7 @@ export default function TelemarketingBudget(props) {
               }}>
               <TextBox
                 style={{
-                  color: colors.goldLight,
+                  color: colors.primary,
                   fontWeight: 'bold',
                   marginVertical: spacing(10),
                   fontSize: fontSize(18),
@@ -232,7 +232,7 @@ export default function TelemarketingBudget(props) {
                 {isStoring ? (
                   <Loader />
                 ) : (
-                  <Text style={{color: colors.goldLight, fontWeight: 'bold'}}>
+                  <Text style={{color: colors.primary, fontWeight: 'bold'}}>
                     {' '}
                     Proceed
                   </Text>

@@ -1,7 +1,12 @@
 import React, {useState, useEffect} from 'react';
 import {KeyboardAvoidingView, TouchableOpacity, View} from 'react-native';
 import {NavigationActions, StackActions} from 'react-navigation';
-import {getKycDetails} from '../api/auth';
+import {
+  agentsSubscriptionFee,
+  checkAgentsSubscription,
+  getKycDetails,
+  getProfileAgentStatus,
+} from '../api/auth';
 import Loader from '../Components/loader';
 import {useUserInfo} from '../contexts/userInfo';
 
@@ -10,6 +15,7 @@ import {colors, spacing} from '../constants/appStyles';
 
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import LinearGradient from 'react-native-linear-gradient';
+import PacksDialog from '../Components/packsDialog';
 
 export default function AgentBankDetails(props) {
   const {logout, user} = useUserInfo();
@@ -19,9 +25,14 @@ export default function AgentBankDetails(props) {
   const [loading, setLoading] = useState(false);
 
   const [verifyDetails, setVerifyDetails] = useState();
+  const [showDialogPack, setShowDialogPack] = useState(false);
+  const [pay_type, setPay_type] = useState(1);
+  const [packs, setPacks] = useState([]);
+  const [loadingPacks, setLoadingPacks] = useState(false);
 
   useEffect(() => {
     getKycData();
+    onGetPacks();
   }, []);
 
   const getKycData = () => {
@@ -48,6 +59,72 @@ export default function AgentBankDetails(props) {
       getKycData: () => getKycData(),
     });
   };
+
+  const onGetPacks = () => {
+    setLoadingPacks(true);
+    agentsSubscriptionFee(phone, mpin)
+      .then(data => {
+        if (data.status === true) {
+          console.log('packs value is ', data);
+          setPacks(data.responseData);
+        }
+      })
+      .catch(er => {
+        console.log(er);
+      })
+      .finally(() => {
+        setLoadingPacks(false);
+      });
+  };
+
+  const onPressAgent = () => {
+    setLoading(true);
+    getProfileAgentStatus(phone, mpin)
+      .then(data => {
+        console.log('profile', data);
+        if (data.status) {
+          if (data.responseData?.auth_agent_profile_done === 1) {
+            checkAgentsSubscriptionDetails(true);
+          } else {
+            props.navigation.navigate('AgentProfile');
+            console.log('Please pay fees ', data.responseData);
+          }
+        }
+      })
+      .catch(er => {
+        // props.navigation.navigate('AddTelecallerProfile');
+        console.log(er);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  };
+
+  const checkAgentsSubscriptionDetails = (onclick = false) => {
+    setLoading(true);
+    checkAgentsSubscription(phone, mpin)
+      .then(data => {
+        console.log('data', data);
+        if (data?.responseData?.status === 9) {
+          renewSubscriptionOfAgent();
+        } else {
+          props.navigation.navigate('AgentLandingScreen');
+        }
+      })
+      .catch(er => {
+        // props.navigation.navigate('AddTelecallerProfile');
+        console.log(er);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  };
+
+  const renewSubscriptionOfAgent = () => {
+    setPay_type(9);
+    setShowDialogPack(true);
+  };
+
   return (
     <>
       {loading ? (
@@ -126,15 +203,32 @@ export default function AgentBankDetails(props) {
                   !verifyDetails?.pan_no ||
                   !verifyDetails?.bank_ac_no
                 }
-                onPress={() =>
-                  props.navigation.navigate('AgentsSubscriptionFee')
-                }>
+                onPress={() => onPressAgent()}>
                 <TextBox
                   style={{color: '#fff', fontWeight: 'bold', fontSize: 14}}>
                   Next
                 </TextBox>
               </TouchableOpacity>
             </LinearGradient>
+            <PacksDialog
+              visible={showDialogPack}
+              onRequestClose={() => setShowDialogPack(false)}
+              confirmText="Close"
+              hideCancel={true}
+              title={'Select Package'}
+              // refetchData={item}
+              // pr_id={item?.id}
+              // cat_id={item?.category_id}
+              loadingPacks={loadingPacks}
+              packs={packs}
+              pay_type={pay_type}
+              isAgents={true}
+              // setShowDialog={setShowDialog}
+              onConfirm={() => {
+                setShowDialogPack(false);
+              }}
+              navigation={props.navigation}
+            />
           </KeyboardAvoidingView>
         </View>
       )}

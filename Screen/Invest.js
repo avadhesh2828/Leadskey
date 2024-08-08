@@ -10,22 +10,29 @@ import {
 } from 'react-native';
 import TextBox from '../Components/textBox';
 import {useUserInfo} from '../contexts/userInfo';
-import {addInvestment, saveInvestment,getCategories,getProjectCategories,investHistory,getInvestmentEarings} from '../api/auth';
+import {
+  addInvestment,
+  saveInvestment,
+  getCategories,
+  getProjectCategories,
+  investHistory,
+  getInvestmentEarings,
+} from '../api/auth';
 import Loader from '../Components/loader';
 import Toast from 'react-native-toast-message';
 import ConfirmationDialog from '../Components/confirmationDialog';
 import {Dropdown} from 'react-native-element-dropdown';
 import Card from '../Components/card';
-import { colors } from '../constants/appStyles';
+import {colors} from '../constants/appStyles';
 import LinearGradient from 'react-native-linear-gradient';
 
 export default function Invest(props) {
   const item = props.navigation.getParam('item');
-  console.log("Props in Invest ",item);
+  console.log('Props in Invest ', item);
   // const project_id = item.id;
-  const [project_id,setProject_id]=useState(null);
-  const category_name = item?.category_name||"null";
-  const project_name = item?.project_name||"null";
+  const [project_id, setProject_id] = useState(null);
+  const category_name = item?.category_name || 'null';
+  const project_name = item?.project_name || 'null';
   const {user} = useUserInfo();
 
   const phone = user?.mobile;
@@ -67,7 +74,6 @@ export default function Invest(props) {
           // const reversed = new Map([...map1].reverse());
           setDataI(data.responseData);
           console.log('Projects Data  ', data);
-          
         }
       })
       .catch(er => {
@@ -83,14 +89,12 @@ export default function Invest(props) {
     getIData();
   }, []);
 
-
-  
-  const [CategoryData,setCategoryData]=useState([]);
+  const [CategoryData, setCategoryData] = useState([]);
   const [cat_id, setCat_id] = useState(null);
-  const [ProjectCategoryData,setProjectCategoryData]=useState([]);
+  const [ProjectCategoryData, setProjectCategoryData] = useState([]);
   const [value, setValue] = useState(null);
   const [isFocus, setIsFocus] = useState(false);
-  console.log("cat_id is ",cat_id);
+  console.log('cat_id is ', cat_id);
   const [isError, setError] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [isInvest, setIsInvest] = useState(false);
@@ -145,8 +149,6 @@ export default function Invest(props) {
     }
   }
 
-  
-
   const getData = () => {
     setLoading(true);
     addInvestment(phone, mpin, project_id)
@@ -167,7 +169,6 @@ export default function Invest(props) {
   };
 
   const getCategory = () => {
-    
     setLoading(true);
     getCategories(phone, mpin)
       .then(data => {
@@ -188,15 +189,14 @@ export default function Invest(props) {
 
   const getProjectByCategory = () => {
     setLoading(true);
-    getProjectCategories(phone, mpin,cat_id)
+    getProjectCategories(phone, mpin, cat_id)
       .then(data => {
         if (data.status) {
           // const reversed = new Map([...map1].reverse());
-          let sortdata=[];
-          data.responseData.map((item)=>{
-            if(item.status == 1)
-            sortdata.push(item);
-          })
+          let sortdata = [];
+          data.responseData.map(item => {
+            if (item.status == 1) sortdata.push(item);
+          });
           setProjectCategoryData(sortdata);
           console.log('ProjectCategories data is ', data.responseData);
         }
@@ -211,29 +211,24 @@ export default function Invest(props) {
   };
 
   useEffect(() => {
-    if(item?.id)
-    {
-    setProject_id(item.id);
-    getData();
-    }
-    else
-    {
-    getCategory();
+    if (item?.id) {
+      setProject_id(item.id);
+      getData();
+    } else {
+      getCategory();
     }
   }, []);
-useEffect(()=>{
-  if(cat_id)
-  {
-getProjectByCategory();
-  }
-},[cat_id]);
+  useEffect(() => {
+    if (cat_id) {
+      getProjectByCategory();
+    }
+  }, [cat_id]);
 
-useEffect(()=>{
-  if(project_id)
-  {
-  getData();
-  }
-},[project_id])
+  useEffect(() => {
+    if (project_id) {
+      getData();
+    }
+  }, [project_id]);
   return (
     <>
       {isLoading2 ? (
@@ -242,7 +237,7 @@ useEffect(()=>{
             flex: 1,
             width: '100%',
             alignItems: 'center',
-            backgroundColor:colors.background,
+            backgroundColor: colors.background,
             justifyContent: 'center',
           }}>
           <Loader large />
@@ -253,142 +248,160 @@ useEffect(()=>{
             flex: 1,
             width: '100%',
             // alignItems: 'center',
-            backgroundColor:colors.background,
+            backgroundColor: colors.background,
           }}>
-            <View style={{alignItems: 'center',width:"100%"}}>
-          <View style={{alignItems: 'center', marginTop: 30}}>
-            <View style={{flexDirection: 'row', alignItems: 'center'}}>
-              <TextBox style={styles.priceText}>₹</TextBox>
-              {!isLoadingI && <TextBox style={styles.priceText}> {dataI?.total_investents}</TextBox>}
+          <View style={{alignItems: 'center', width: '100%'}}>
+            <View style={{alignItems: 'center', marginTop: 30}}>
+              <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                <TextBox style={styles.priceText}>₹</TextBox>
+                {!isLoadingI && (
+                  <TextBox style={styles.priceText}>
+                    {' '}
+                    {dataI?.total_investents}
+                  </TextBox>
+                )}
+              </View>
+              <TextBox style={{fontSize: 12, color: colors.primary}}>
+                INVESTED AMMOUNT
+              </TextBox>
             </View>
-            <TextBox style={{fontSize: 12, color:colors.primary}}>
-              INVESTED AMMOUNT
-            </TextBox>
-          </View>
-          <View style={{width: '80%', marginTop: 20}}>
-            <View
-              style={{
-                flexDirection: 'row',
-                justifyContent: 'center',
-                alignItems: 'center',
-                marginBottom: 10,
-              }}>
-              <View style={{flex: 1}}>
-                <TextBox style={{color:colors.primary}}>Category</TextBox>
-              </View>
-              <View style={{flex: 2}}>
-                
-
-               {item ? (<TextInput
-              selectionColor={colors.primary}
-              placeholder="Select"
-              placeholderTextColor={'#666'}
-              value={category_name}
-              editable={false}
-              style={{
-                paddingHorizontal: 20,
-                borderRadius: 5,
-                backgroundColor:colors.background2,
-                borderWidth: 1,
-                fontSize: 14,
-                borderColor:colors.primary,
-                textAlign: "center",
-                color:colors.white,
-              }}
-            />): (<Dropdown
-                  style={[styles.dropdown, isFocus && {borderColor: 'black'}]}
-                  placeholderStyle={styles.placeholderStyle}
-                  selectedTextStyle={styles.selectedTextStyle}
-                  inputSearchStyle={styles.inputSearchStyle}
-                  iconStyle={styles.iconStyle}
-                  data={CategoryData}
-                  search
-                  maxHeight={300}
-                  labelField="category_name"
-                  valueField="id"
-                  placeholder={!isFocus ? 'Select Category' : '...'}
-                  searchPlaceholder="Search..."
-                  // value={cat_id}
-                  onFocus={() => setIsFocus(true)}
-                  onBlur={() => setIsFocus(false)}
-                  onChange={item => {
-                    setCat_id(item.id);
-                    setIsFocus(false);
-                  }}
-                />)}
-              </View>
-            </View>
-            <View
-              style={{
-                flexDirection: 'row',
-                justifyContent: 'center',
-                alignItems: 'center',
-              }}>
-              <View style={{flex: 1}}>
-                <Text style={{color:colors.primary}}>Project</Text>
-              </View>
-              <View style={{flex: 2}}>
-              
-               {item ?( <TextInput
-                  selectionColor={colors.primary}
-                  placeholder="Select"
-                  placeholderTextColor={'#666'}
-                  value={project_name}
-                  editable={false}
-                  style={{
-                    paddingHorizontal: 20,
-                    borderRadius: 5,
-                    backgroundColor: colors.background2,
-                    borderWidth: 1,
-                    fontSize: 14,
-                    borderColor: colors.primary,
-                    textAlign: 'center',
-                    color:colors.white,
-                  }}
-                />):(<Dropdown
-                  style={[styles.dropdown, isFocus && {borderColor: 'blue'}]}
-                  placeholderStyle={styles.placeholderStyle}
-                  selectedTextStyle={styles.selectedTextStyle}
-                  inputSearchStyle={styles.inputSearchStyle}
-                  iconStyle={styles.iconStyle}
-                  data={ProjectCategoryData}
-                  search
-                  maxHeight={300}
-                  labelField="project_name"
-                  valueField="id"
-                  placeholder={!isFocus ? 'Select Project' : '...'}
-                  searchPlaceholder="Search..."
-                  value={project_id}
-                  onFocus={() => setIsFocus(true)}
-                  onBlur={() => setIsFocus(false)}
-                  onChange={item => {
-                    setProject_id(item.id);
-                    setIsFocus(false);
-                  }}
-                />)}
-              </View>
-            </View>
-            <View
-              style={{
-                flexDirection: 'row',
-                justifyContent: 'flex-end',
-                alignItems: 'flex-end',
-                marginTop: 5,
-              }}>
-              <Text
+            <View style={{width: '80%', marginTop: 20}}>
+              <View
                 style={{
-                  color:colors.white,
-                  fontSize: 16,
-                  textDecorationStyle: 'solid',
-                  textDecorationLine: 'underline',
+                  flexDirection: 'row',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  marginBottom: 10,
                 }}>
-                Min. Investment :
-                <Text style={{color:colors.primary, fontSize: 16}}>
-                  {data.min_investment_range}
+                <View style={{flex: 1}}>
+                  <TextBox style={{color: colors.primary}}>Category</TextBox>
+                </View>
+                <View style={{flex: 2}}>
+                  {item ? (
+                    <TextInput
+                      selectionColor={colors.primary}
+                      placeholder="Select"
+                      placeholderTextColor={'#666'}
+                      value={category_name}
+                      editable={false}
+                      style={{
+                        paddingHorizontal: 20,
+                        borderRadius: 5,
+                        backgroundColor: colors.background2,
+                        borderWidth: 1,
+                        fontSize: 14,
+                        borderColor: colors.primary,
+                        textAlign: 'center',
+                        color: colors.white,
+                      }}
+                    />
+                  ) : (
+                    <Dropdown
+                      style={[
+                        styles.dropdown,
+                        isFocus && {borderColor: 'black'},
+                      ]}
+                      placeholderStyle={{color: colors.background}}
+                      selectedTextStyle={{color: colors.background}}
+                      inputSearchStyle={{color: colors.background}}
+                      itemTextStyle={{color: colors.background}}
+                      iconStyle={styles.iconStyle}
+                      data={CategoryData}
+                      search
+                      maxHeight={300}
+                      labelField="category_name"
+                      valueField="id"
+                      placeholder={!isFocus ? 'Select Category' : '...'}
+                      searchPlaceholder="Search..."
+                      // value={cat_id}
+                      onFocus={() => setIsFocus(true)}
+                      onBlur={() => setIsFocus(false)}
+                      onChange={item => {
+                        setCat_id(item.id);
+                        setIsFocus(false);
+                      }}
+                    />
+                  )}
+                </View>
+              </View>
+              <View
+                style={{
+                  flexDirection: 'row',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                }}>
+                <View style={{flex: 1}}>
+                  <Text style={{color: colors.primary}}>Project</Text>
+                </View>
+                <View style={{flex: 2}}>
+                  {item ? (
+                    <TextInput
+                      selectionColor={colors.primary}
+                      placeholder="Select"
+                      placeholderTextColor={'#666'}
+                      value={project_name}
+                      editable={false}
+                      style={{
+                        paddingHorizontal: 20,
+                        borderRadius: 5,
+                        backgroundColor: colors.background2,
+                        borderWidth: 1,
+                        fontSize: 14,
+                        borderColor: colors.primary,
+                        textAlign: 'center',
+                        color: colors.white,
+                      }}
+                    />
+                  ) : (
+                    <Dropdown
+                      style={[
+                        styles.dropdown,
+                        isFocus && {borderColor: 'blue'},
+                      ]}
+                      placeholderStyle={{color: colors.background}}
+                      selectedTextStyle={{color: colors.background}}
+                      inputSearchStyle={{color: colors.background}}
+                      itemTextStyle={{color: colors.background}}
+                      iconStyle={styles.iconStyle}
+                      data={ProjectCategoryData}
+                      search
+                      maxHeight={300}
+                      labelField="project_name"
+                      valueField="id"
+                      placeholder={!isFocus ? 'Select Project' : '...'}
+                      searchPlaceholder="Search..."
+                      value={project_id}
+                      onFocus={() => setIsFocus(true)}
+                      onBlur={() => setIsFocus(false)}
+                      onChange={item => {
+                        setProject_id(item.id);
+                        setIsFocus(false);
+                      }}
+                    />
+                  )}
+                </View>
+              </View>
+              <View
+                style={{
+                  flexDirection: 'row',
+                  justifyContent: 'flex-end',
+                  alignItems: 'flex-end',
+                  marginTop: 5,
+                }}>
+                <Text
+                  style={{
+                    color: colors.white,
+                    fontSize: 16,
+                    textDecorationStyle: 'solid',
+                    textDecorationLine: 'underline',
+                  }}>
+                  Min. Investment :
+                  <Text style={{color: colors.primary, fontSize: 16}}>
+                    {data.min_investment_range}
+                  </Text>
                 </Text>
-              </Text>
-            </View>
-            {/* <View
+              </View>
+              {/* <View
               style={{
                 flexDirection: 'row',
                 justifyContent: 'flex-end',
@@ -408,71 +421,86 @@ useEffect(()=>{
                 </Text>
               </Text>
             </View> */}
-          </View>
-          <View style={{width: '80%'}}>
-            <TextInput
-              selectionColor={colors.primary}
-              placeholder="Amount"
-              placeholderTextColor={'#666'}
-              keyboardType="number-pad"
-              value={amount}
-              style={{
-                marginTop: 20,
-                paddingVertical: 5,
-                paddingHorizontal: 20,
-                borderRadius: 5,
-                fontSize: 16,
-                borderWidth: 1,
-                borderColor: colors.primary,
-                color:colors.white,
-              }}
-              onChangeText={text => setAmount(text)}
-            />
-          </View>
-          
-            <View
-            style={{
-              width: '100%',
-              justifyContent: 'center',
-              alignItems: 'center',
-            }}>
-            <LinearGradient
-              start={{x: 0, y: 0}}
-              end={{x: 0, y: 1}}
-              colors={['#96939e', '#2b263e']}
-              style={{marginTop: 30, borderRadius: 20,width:'50%',height: 40,alignContent:'center',justifyContent:'center'}}>
-              {isInvest?(<ActivityIndicator size={'large'} color={colors.primary}></ActivityIndicator>):(  
-              <TouchableOpacity
+            </View>
+            <View style={{width: '80%'}}>
+              <TextInput
+                selectionColor={colors.primary}
+                placeholder="Amount"
+                placeholderTextColor={'#666'}
+                keyboardType="number-pad"
+                value={amount}
                 style={{
-                  width: 'auto',
-                  // borderRadius: 5,
-                  
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  // backgroundColor: colors.primary,
+                  marginTop: 20,
+                  paddingVertical: 5,
+                  paddingHorizontal: 20,
+                  borderRadius: 5,
+                  fontSize: 16,
+                  borderWidth: 1,
+                  borderColor: colors.primary,
+                  color: colors.white,
                 }}
-                onPress={() => setShowDialog(true)}>
-                <TextBox
-                  style={{color: '#fff', fontWeight: 'bold', fontSize: 14}}>
-                  INVEST
-                </TextBox>
-              </TouchableOpacity>)}
-              </LinearGradient>
-          </View>
-          
+                onChangeText={text => setAmount(text)}
+              />
+            </View>
 
-          <View style={{alignItems: 'center', margin: 10}}>
-            <TextBox style={{color:colors.white, fontSize: 12}}>
-              Witdraw investment
-            </TextBox>
-            <TextBox
-              onPress={() => {
-                props.navigation.goBack();
-              }}
-              style={{color: colors.primaryLight, fontWeight: 'bold', fontSize: 14}}>
-              Click here
-            </TextBox>
-          </View>
+            <View
+              style={{
+                width: '100%',
+                justifyContent: 'center',
+                alignItems: 'center',
+              }}>
+              <LinearGradient
+                start={{x: 0, y: 0}}
+                end={{x: 0, y: 1}}
+                colors={['#96939e', '#2b263e']}
+                style={{
+                  marginTop: 30,
+                  borderRadius: 20,
+                  width: '50%',
+                  height: 40,
+                  alignContent: 'center',
+                  justifyContent: 'center',
+                }}>
+                {isInvest ? (
+                  <ActivityIndicator
+                    size={'large'}
+                    color={colors.primary}></ActivityIndicator>
+                ) : (
+                  <TouchableOpacity
+                    style={{
+                      width: 'auto',
+                      // borderRadius: 5,
+
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      // backgroundColor: colors.primary,
+                    }}
+                    onPress={() => setShowDialog(true)}>
+                    <TextBox
+                      style={{color: '#fff', fontWeight: 'bold', fontSize: 14}}>
+                      INVEST
+                    </TextBox>
+                  </TouchableOpacity>
+                )}
+              </LinearGradient>
+            </View>
+
+            <View style={{alignItems: 'center', margin: 10}}>
+              <TextBox style={{color: colors.white, fontSize: 12}}>
+                Witdraw investment
+              </TextBox>
+              <TextBox
+                onPress={() => {
+                  props.navigation.goBack();
+                }}
+                style={{
+                  color: colors.primaryLight,
+                  fontWeight: 'bold',
+                  fontSize: 14,
+                }}>
+                Click here
+              </TextBox>
+            </View>
           </View>
           <View style={{width: '100%'}}>
             <TextBox style={{fontSize: 20, fontWeight: 'bold', margin: 20}}>
@@ -487,7 +515,7 @@ useEffect(()=>{
                     marginTop: 25,
                     height: 90,
                     marginBottom: 50,
-                    backgroundColor:colors.background,
+                    backgroundColor: colors.background,
                   },
                 ]}>
                 <Loader large />
@@ -509,16 +537,21 @@ useEffect(()=>{
                         flexDirection: 'column',
                         alignItems: 'flex-start',
                       }}>
-                      <TextBox style={{fontSize: 12, paddingRight: 15,color:colors.white}}>
+                      <TextBox
+                        style={{
+                          fontSize: 12,
+                          paddingRight: 15,
+                          color: colors.white,
+                        }}>
                         {item.created_date}
                       </TextBox>
-                      <TextBox style={{fontSize: 14,color:colors.white}}>{item.project_name}</TextBox>
+                      <TextBox style={{fontSize: 14, color: colors.white}}>
+                        {item.project_name}
+                      </TextBox>
                     </View>
                     <View
                       style={{flexDirection: 'column', alignItems: 'center'}}>
-                      <TextBox
-                        bold
-                        style={{fontSize: 16, color: 'green'}}>
+                      <TextBox bold style={{fontSize: 16, color: 'green'}}>
                         ₹ {item.amount}
                       </TextBox>
                     </View>
@@ -556,15 +589,15 @@ const styles = StyleSheet.create({
   priceText: {
     fontSize: 28,
     fontWeight: 'bold',
-    color:colors.white
+    color: colors.white,
   },
   container: {
-    backgroundColor:colors.white,
+    backgroundColor: colors.white,
     padding: 16,
   },
   dropdown: {
     height: 50,
-    borderColor:colors.primary,
+    borderColor: colors.primary,
     borderWidth: 1,
     borderRadius: 8,
     paddingHorizontal: 8,
@@ -574,7 +607,7 @@ const styles = StyleSheet.create({
   },
   label: {
     position: 'absolute',
-    backgroundColor:colors.white,
+    backgroundColor: colors.white,
     left: 22,
     top: 8,
     zIndex: 999,
@@ -583,11 +616,11 @@ const styles = StyleSheet.create({
   },
   placeholderStyle: {
     fontSize: 16,
-    color:colors.white,
+    color: colors.white,
   },
   selectedTextStyle: {
     fontSize: 16,
-    color:colors.white,
+    color: colors.white,
   },
   iconStyle: {
     width: 20,

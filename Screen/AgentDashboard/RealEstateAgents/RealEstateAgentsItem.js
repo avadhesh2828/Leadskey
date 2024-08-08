@@ -1,23 +1,8 @@
-import React, {useState, useEffect, useRef} from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  TouchableOpacity,
-  Image,
-  Linking,
-} from 'react-native';
+import React, {useState} from 'react';
+import {View, Text, StyleSheet, TouchableOpacity, Image} from 'react-native';
 
-import TextBox from '../../../Components/textBox';
+import {SCREEN_HEIGHT, colors, spacing} from '../../../constants/appStyles';
 
-import {
-  SCREEN_HEIGHT,
-  colors,
-  spacing,
-  statusColor,
-} from '../../../constants/appStyles';
-
-import Ionicons from 'react-native-vector-icons/Ionicons';
 import Loader from '../../../Components/loader';
 
 export default function RealEstateAgentsItem(props) {
@@ -38,7 +23,16 @@ export default function RealEstateAgentsItem(props) {
       <Loader large />
     </View>
   ) : (
-    <View
+    <TouchableOpacity
+      onPress={() => {
+        props.navigation.navigate('AgentsDetails', {
+          item: item,
+          index: index,
+          navigation: props.navigation,
+          phone: phone,
+          mpin: mpin,
+        });
+      }}
       style={{
         flex: 1,
         paddingVertical: 10,
@@ -58,13 +52,13 @@ export default function RealEstateAgentsItem(props) {
         }}>
         <Image
           style={{
-            flex: 1,
-            width: '25%',
-            height: 120,
-            borderRadius: 25,
+            // flex: 1,
+            width: spacing(100),
+            height: spacing(100),
+            borderRadius: 150,
             backgroundColor: colors.white,
           }}
-          resizeMode="cover"
+          resizeMode="contain"
           source={
             item?.auth_agent_photo
               ? {
@@ -109,79 +103,7 @@ export default function RealEstateAgentsItem(props) {
           />
         </TouchableOpacity> */}
       </View>
-
-      <View
-        style={{
-          flex: 1,
-          marginTop: 10,
-          flexDirection: 'row',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-        }}>
-        <TouchableOpacity
-          disabled={item?.status !== 2}
-          onPress={() => publishProject(filterList)}>
-          <TextBox
-            style={{
-              fontSize: spacing(18),
-              fontWeight: 'bold',
-              color: statusColor[item?.status],
-            }}>
-            {item.status === 0
-              ? 'Request Pending'
-              : item.status === 1
-              ? 'Accepted'
-              : item.status === 2
-              ? 'Declined'
-              : null}
-          </TextBox>
-        </TouchableOpacity>
-        {/* <MaterialCommunityIcons
-          color={colors.gold}
-          name="share-variant"
-          size={30}
-        /> */}
-        <View
-          style={{
-            flexDirection: 'row',
-            justifyContent: 'space-between',
-            width: '20%',
-          }}>
-          {item.status === 1 ? (
-            <TouchableOpacity
-              onPress={() => {
-                props.navigation.navigate('MyPropertiesAgentsSetting', {
-                  item: item,
-                  index: index,
-                  navigation: props.navigation,
-                  // filterList: filterList[index],
-                  propertyId: propertyId,
-                  phone: phone,
-                  mpin: mpin,
-                });
-              }}>
-              <Ionicons
-                name="settings-outline"
-                size={30}
-                color={colors.white}
-              />
-            </TouchableOpacity>
-          ) : null}
-          <TouchableOpacity
-            onPress={() => {
-              props.navigation.navigate('AgentsDetails', {
-                item: item,
-                index: index,
-                navigation: props.navigation,
-                phone: phone,
-                mpin: mpin,
-              });
-            }}>
-            <Ionicons name="eye" size={30} color={colors.white} />
-          </TouchableOpacity>
-        </View>
-      </View>
-    </View>
+    </TouchableOpacity>
   );
 }
 
@@ -232,7 +154,7 @@ const styles = StyleSheet.create({
   },
   uploadContactsText: {
     fontSize: 14,
-    color: colors.gold,
+    color: colors.primary,
 
     fontWeight: '400',
     textAlign: 'center',

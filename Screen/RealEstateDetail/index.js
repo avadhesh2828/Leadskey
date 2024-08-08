@@ -33,6 +33,7 @@ import ConfirmationDialog from '../../Components/confirmationDialog';
 import WhatsAppButton from '../../Components/button/whatsAppButton';
 import Share from 'react-native-share';
 import RNFetchBlob from 'rn-fetch-blob';
+import CarouselImage from '../../Components/ParallaxImageSlider/CarouselImage';
 
 const images = ['image1', 'image2', 'image3', 'image4', 'image5', 'image6'];
 
@@ -70,21 +71,24 @@ export default function RealEstateDetail(props) {
   const highlight = data.highlights ? data.highlights : undefined;
   const propdetails = data.propdetails ? data?.propdetails : undefined;
   const contactNumber = data.project ? data?.project.mobile : undefined;
-  const imagesList = [];
-  if (data.project) {
-    images.map(image => {
-      if (data?.project[image]) {
-        imagesList.push({
-          path: {
-            uri: `${siteBaseUrl}/public/${image}/${data?.project[image]}`,
-          },
-        });
-      }
-    });
-  }
-  const [message, setMessage] = useState('Please call me back');
 
-  console.log('imagesList is', imagesList);
+  const [message, setMessage] = useState('Please call me back');
+  const [imagesList, setImagesList] = useState([]);
+  useEffect(() => {
+    const imagesList = [];
+    if (data.project) {
+      images.map(image => {
+        if (data?.project[image]) {
+          imagesList.push({
+            path: {
+              uri: `${siteBaseUrl}/public/${image}/${data?.project[image]}`,
+            },
+          });
+        }
+      });
+    }
+    setImagesList(imagesList);
+  }, []);
 
   useEffect(() => {
     getData();
@@ -256,7 +260,7 @@ export default function RealEstateDetail(props) {
             }}>
             <View style={{width: '100%'}}>
               {imagesList.length ? (
-                <MyCarouselImage images={imagesList} />
+                <CarouselImage images={imagesList} />
               ) : (
                 <View
                   style={{

@@ -72,7 +72,7 @@ export default function CallsListItem(props) {
           {item?.feedback ? (
             <TextBox
               style={{
-                color: colors.goldLight,
+                color: colors.primary,
                 fontSize: spacing(14),
                 marginVertical: 3,
               }}>

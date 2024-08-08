@@ -12,6 +12,7 @@ import {NavigationActions, StackActions} from 'react-navigation';
 import TextBox from '../../../Components/textBox';
 import Header from '../../../Components/Header';
 import {
+  getAdvertisementByPage,
   getAgentsSearchProperty,
   getAllListAgentProperties,
   getAllRealEstateAgentsList,
@@ -37,6 +38,7 @@ import RealEstateAgentsItem from './RealEstateAgentsItem';
 import SearchInput from '../../../Components/SearchInput';
 import {Dropdown} from 'react-native-element-dropdown';
 import LinearGradient from 'react-native-linear-gradient';
+import MyCarouselImage from '../../../Components/ParallaxImageSlider/imageSlider';
 
 export default function RealEstateAgents(props) {
   const {user} = useUserInfo();
@@ -69,6 +71,30 @@ export default function RealEstateAgents(props) {
     state: {},
     city: {},
   });
+  const [adsList, setAdsList] = useState([]);
+
+  useEffect(() => {
+    setLoading(true);
+    getAdvertisementByPage({
+      page_id: 8,
+    })
+      .then(data => {
+        if (data?.status) {
+          setAdsList(data?.responseData);
+          // setFatherName(data.responseData.father_name);
+          // setEmail(data.responseData.email);
+          // setAddress(data.responseData.address);
+          console.log('Youtube Video of user ', data);
+        }
+      })
+      .catch(er => {
+        console.log('Error', er);
+      })
+      .finally(() => {
+        console.log('Youtube Video finally bllock');
+        setLoading(false);
+      });
+  }, []);
 
   useEffect(() => {
     getData();
@@ -222,6 +248,7 @@ export default function RealEstateAgents(props) {
               <Text style={styles.realstateText}>+</Text>
             </TouchableOpacity> */}
           </View>
+
           <View
             style={{
               width: '100%',
@@ -236,9 +263,9 @@ export default function RealEstateAgents(props) {
               }}
               itemTextStyle={{color: colors.background3}}
               activeColor={colors.background3}
-              placeholderStyle={styles.placeholderStyle}
-              selectedTextStyle={styles.selectedTextStyle}
-              inputSearchStyle={styles.inputSearchStyle}
+              placeholderStyle={{color: colors.background}}
+              selectedTextStyle={{color: colors.background}}
+              inputSearchStyle={{color: colors.background}}
               iconStyle={styles.iconStyle}
               // search
               labelField="label"
@@ -261,9 +288,9 @@ export default function RealEstateAgents(props) {
               }}
               itemTextStyle={{color: colors.background3}}
               activeColor={colors.background3}
-              placeholderStyle={styles.placeholderStyle}
-              selectedTextStyle={styles.selectedTextStyle}
-              inputSearchStyle={styles.inputSearchStyle}
+              placeholderStyle={{color: colors.background}}
+              selectedTextStyle={{color: colors.background}}
+              inputSearchStyle={{color: colors.background}}
               iconStyle={styles.iconStyle}
               // search
 
@@ -361,6 +388,13 @@ export default function RealEstateAgents(props) {
             {data && data?.length > 0 ? (
               data.map((item, index) => (
                 <>
+                  {index === 2 ? (
+                    <View style={{marginVertical: spacing(10)}}>
+                      {!isLoading ? (
+                        <MyCarouselImage adsList={adsList} />
+                      ) : null}
+                    </View>
+                  ) : null}
                   <RealEstateAgentsItem
                     item={item}
                     index={index}
@@ -444,7 +478,7 @@ const styles = StyleSheet.create({
   },
   uploadContactsText: {
     fontSize: 14,
-    color: colors.gold,
+    color: colors.primary,
 
     fontWeight: '400',
     textAlign: 'center',

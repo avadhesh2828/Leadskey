@@ -95,6 +95,7 @@ export default function AddTelecallerProfile(props) {
   const [name, setName] = useState('');
   const [experience, setExperience] = useState('');
   const [date, setDate] = useState('');
+
   const [open, setOpen] = useState(false);
   const [qualification, setQualification] = useState({});
   const QualificationList = [
@@ -621,11 +622,10 @@ export default function AddTelecallerProfile(props) {
                     containerStyle={{
                       backgroundColor: colors.background3,
                     }}
-                    itemTextStyle={{color: colors.white}}
-                    activeColor={colors.gray}
-                    placeholderStyle={styles.placeholderStyle}
-                    selectedTextStyle={styles.selectedTextStyle}
-                    inputSearchStyle={styles.inputSearchStyle}
+                    itemTextStyle={{color: colors.background}}
+                    placeholderStyle={{color: colors.background}}
+                    selectedTextStyle={{color: colors.background}}
+                    inputSearchStyle={{color: colors.background}}
                     iconStyle={styles.iconStyle}
                     data={QualificationList}
                     search

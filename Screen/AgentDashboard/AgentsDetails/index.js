@@ -387,7 +387,7 @@ export default function AgentsDetails(props) {
               <TextBox style={{}} color={colors.background3} bold type="body1">
                 Previous Organizations/Projects Worked
               </TextBox>
-              {item?.previous_companies.split(',').map((item, index) => (
+              {item?.previous_companies?.split(',').map((item, index) => (
                 <View
                   style={{
                     // paddingHorizontal: 20,

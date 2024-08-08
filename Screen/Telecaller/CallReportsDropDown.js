@@ -125,11 +125,11 @@ export default function CallReportsDropDown(props) {
             containerStyle={{
               backgroundColor: colors.background3,
             }}
-            itemTextStyle={{color: colors.white}}
+            itemTextStyle={{color: colors.background}}
             activeColor={colors.gray}
-            placeholderStyle={styles.placeholderStyle}
-            selectedTextStyle={styles.selectedTextStyle}
-            inputSearchStyle={styles.inputSearchStyle}
+            placeholderStyle={{color: colors.background}}
+            selectedTextStyle={{color: colors.background}}
+            inputSearchStyle={{color: colors.background}}
             iconStyle={styles.iconStyle}
             data={CallList}
             // search

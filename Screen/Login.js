@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {
   KeyboardAvoidingView,
   StyleSheet,
@@ -14,8 +14,10 @@ import {processLogin} from '../Services/RequestService';
 import {useUserInfo} from '../contexts/userInfo';
 // import { ActivityIndicator } from "react-native-paper";
 import TextBox from '../Components/textBox';
-import {colors} from '../constants/appStyles';
+import {colors, spacing} from '../constants/appStyles';
 import LinearGradient from 'react-native-linear-gradient';
+import MyCarouselImage from '../Components/ParallaxImageSlider/imageSlider';
+import {getAdvertisementByPage} from '../api/auth';
 
 export default function Login(props) {
   const [mobile, setMobile] = useState('');
@@ -24,6 +26,31 @@ export default function Login(props) {
   const {onLogin, fcmToken, user} = useUserInfo();
   const [error, setError] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+  const [adsList, setAdsList] = useState([]);
+
+  useEffect(() => {
+    setLoading(true);
+    getAdvertisementByPage({
+      page_id: 2,
+    })
+      .then(data => {
+        if (data?.status) {
+          setAdsList(data?.responseData);
+          // setFatherName(data.responseData.father_name);
+          // setEmail(data.responseData.email);
+          // setAddress(data.responseData.address);
+          console.log('Youtube Video of user ', data);
+        }
+      })
+      .catch(er => {
+        console.log('Error', er);
+      })
+      .finally(() => {
+        console.log('Youtube Video finally bllock');
+        setLoading(false);
+      });
+  }, []);
+
   function onPressLogin() {
     setError(false);
     setErrorMsg('');
@@ -253,6 +280,9 @@ export default function Login(props) {
           }}>
           REGISTER NOW !
         </TextBox>
+      </View>
+      <View style={{marginTop: spacing(30)}}>
+        {!loading ? <MyCarouselImage adsList={adsList} /> : null}
       </View>
     </ScrollView>
   );

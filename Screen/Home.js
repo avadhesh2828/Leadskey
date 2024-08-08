@@ -6,20 +6,27 @@ import {
   Image,
   ScrollView,
   TouchableOpacity,
+  Alert,
 } from 'react-native';
 import TabBar from '../Components/TabBar';
 import {NavigationActions, StackActions} from 'react-navigation';
 import TextBox from '../Components/textBox';
 import Header from '../Components/Header';
 import {
+  agentsSubscriptionFee,
   checkAgentsSubscription,
   checkPublisherStatus,
+  getAdvertisementByPage,
   getAllRealEstateAgentsList,
+  getAllRealEstateProductsList,
   getInvestmentEarings,
   getPopularRealestateProjects,
   getProfileAgentStatus,
   getPropertyPrice,
   getTelecallerProfile,
+  getYoutubeVideoList,
+  realEstateList,
+  realEstateServicesList,
 } from '../api/auth';
 import {useUserInfo} from '../contexts/userInfo';
 import {
@@ -42,6 +49,11 @@ import onPressTabNavigation from '../util/navigation';
 import RealEstateItem from '../Components/RealEstateItem';
 import RealEstateAgenstItem from '../Components/RealEstateAgenstItem';
 import PacksDialog from '../Components/packsDialog';
+import MyCarouselImage from '../Components/ParallaxImageSlider/imageSlider';
+import RealEstateServicesItem from '../Components/RealEstateServicesItem';
+import {ActivityIndicator} from 'react-native-paper';
+import RealEstateProductsItem from '../Components/RealEstateProductsItem';
+import ImagePopup from '../Components/ImagePopup';
 
 export default function Home(props) {
   const {user} = useUserInfo();
@@ -63,16 +75,111 @@ export default function Home(props) {
   const [profile, setProfile] = useState({});
   const [realestateData, setRealestateData] = useState([]);
   const [realEstateAgentsData, setRealEstateAgentsData] = useState([]);
-  const [realestatePriceData, setRealestatePriceData] = useState([]);
+  const [realestateServicesData, setRealestateServicesData] = useState([]);
+  const [realestateProductsData, setRealestateProductsData] = useState([]);
+
   const [showDialogPack, setShowDialogPack] = useState(false);
   const [pay_type, setPay_type] = useState(1);
   const [packs, setPacks] = useState([]);
   const [loadingPacks, setLoadingPacks] = useState(false);
+  const [adsList, setAdsList] = useState([]);
+  const [adsList2, setAdsList2] = useState([]);
+  const [videoList, setVideoList] = useState([]);
+  const [showAgentProfilePopup, setShowAgentProfilePopup] = useState(false);
+
+  useEffect(() => {
+    setLoading(true);
+    getAdvertisementByPage({
+      page_id: 6,
+    })
+      .then(data => {
+        if (data?.status) {
+          setAdsList(data?.responseData);
+          // setFatherName(data.responseData.father_name);
+          // setEmail(data.responseData.email);
+          // setAddress(data.responseData.address);
+          console.log('Youtube Video of user ', data);
+        }
+      })
+      .catch(er => {
+        console.log('Error', er);
+      })
+      .finally(() => {
+        console.log('Youtube Video finally bllock');
+        setLoading(false);
+      });
+  }, []);
+
+  useEffect(() => {
+    setLoading(true);
+    getAdvertisementByPage({
+      page_id: 5,
+    })
+      .then(data => {
+        if (data?.status) {
+          setAdsList2(data?.responseData);
+          // setFatherName(data.responseData.father_name);
+          // setEmail(data.responseData.email);
+          // setAddress(data.responseData.address);
+          console.log('Youtube Video of user ', data);
+        }
+      })
+      .catch(er => {
+        console.log('Error', er);
+      })
+      .finally(() => {
+        console.log('Youtube Video finally bllock');
+        setLoading(false);
+      });
+  }, []);
 
   useEffect(() => {
     getDataRealState();
     getAgentsData();
+    getProductsData();
+    getDataRealStateServices();
+    onGetPacks();
+    checkAgentProfileStatus();
   }, []);
+
+  useEffect(() => {
+    console.log('Youtube Video ', 'mn');
+    setLoading(true);
+    getYoutubeVideoList('mn')
+      .then(data => {
+        if (data.status) {
+          setVideoList(data?.responseData);
+          // setFatherName(data.responseData.father_name);
+          // setEmail(data.responseData.email);
+          // setAddress(data.responseData.address);
+          console.log('Youtube Video of user ', data);
+        }
+      })
+      .catch(er => {
+        console.log(er);
+      })
+      .finally(() => {
+        console.log('Youtube Video finally bllock');
+        setLoading(false);
+      });
+  }, []);
+
+  const onGetPacks = () => {
+    setLoadingPacks(true);
+    agentsSubscriptionFee(phone, mpin)
+      .then(data => {
+        if (data.status === true) {
+          console.log('packs value is ', data);
+          setPacks(data.responseData);
+        }
+      })
+      .catch(er => {
+        console.log(er);
+      })
+      .finally(() => {
+        setLoadingPacks(false);
+      });
+  };
 
   const getData = () => {
     setLoadingProject(true);
@@ -135,6 +242,26 @@ export default function Home(props) {
       });
   };
 
+  const checkAgentProfileStatus = () => {
+    setLoading(true);
+    getProfileAgentStatus(phone, mpin)
+      .then(data => {
+        console.log('profile', data);
+        if (data.status) {
+          if (data.responseData?.auth_agent_profile_done === 0) {
+            setShowAgentProfilePopup(true);
+          }
+        }
+      })
+      .catch(er => {
+        // props.navigation.navigate('AddTelecallerProfile');
+        console.log(er);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  };
+
   const renewSubscriptionOfAgent = () => {
     setPay_type(9);
     setShowDialogPack(true);
@@ -142,10 +269,38 @@ export default function Home(props) {
 
   const getDataRealState = () => {
     setLoadingProject(true);
-    getPopularRealestateProjects(phone, mpin)
+    realEstateList(phone, mpin)
       .then(async data => {
         if (data.status) {
-          setRealestateData(data.responseData);
+          let tempData = data?.responseData?.filter((item, index) => index < 4);
+
+          setRealestateData(tempData);
+
+          // getPriceData(data.responseData)
+          // setRealestatePriceData(filterPrice)
+          // if(priceArray.length ===  data.responseData.length)
+          // {
+          //   console.log("priceArray",priceArray)
+          // setRealestatePriceData(priceArray)
+          // }
+        }
+      })
+      .catch(er => {
+        console.log(er);
+      })
+      .finally(() => {
+        setLoadingProject(false);
+      });
+  };
+
+  const getDataRealStateServices = () => {
+    setLoadingProject(true);
+    realEstateServicesList(phone, mpin)
+      .then(async data => {
+        if (data.status) {
+          let tempData = data?.responseData?.filter((item, index) => index < 4);
+
+          setRealestateServicesData(tempData);
 
           // getPriceData(data.responseData)
           // setRealestatePriceData(filterPrice)
@@ -205,11 +360,35 @@ export default function Home(props) {
     getData();
   }, []);
 
+  const getProductsData = () => {
+    setLoading(true);
+    getAllRealEstateProductsList(phone, mpin)
+      .then(data => {
+        if (data.status) {
+          // let Projects = data.responseData?.Projects || [];
+          // let reProjects = data.responseData?.Real_Estate_Project || [];
+          let tempData = data?.responseData?.products?.filter(
+            (item, index) => index < 4,
+          );
+          setRealestateProductsData(tempData);
+          console.log('getAuthAgentMyProperties', tempData);
+          // setFilterList([...Projects, ...reProjects]);
+        }
+      })
+      .catch(er => {
+        console.log(er);
+      })
+      .finally(() => {
+        console.log('Projects finally bllock');
+        setLoading(false);
+      });
+  };
+
   const onPressNavigation = screenName => {
     props.navigation.navigate(screenName);
   };
 
-  const onPressPublisher = () => {
+  const onPressPublisher = screenName => {
     setLoading(true);
     checkPublisherStatus(phone, mpin)
       .then(data => {
@@ -251,7 +430,8 @@ export default function Home(props) {
           if (data.responseData?.auth_agent_profile_done === 1) {
             props.navigation.navigate('AgentLandingScreen');
           } else {
-            checkAgentsSubscriptionDetails();
+            props.navigation.navigate('AgentProfile');
+            console.log('Please pay fees ', data.responseData);
           }
         }
       })
@@ -270,7 +450,7 @@ export default function Home(props) {
         style={{
           flex: 1,
           width: '100%',
-          backgroundColor: colors.background,
+          backgroundColor: colors.homeBackground,
           marginTop: isAndroid ? -30 : 0,
         }}>
         <Header {...props} title="Leads Key" />
@@ -278,223 +458,166 @@ export default function Home(props) {
           <View
             style={{
               backgroundColor: colors.background3,
-              elevation: 8,
-              width: '100%',
 
               paddingHorizontal: 10,
               paddingVertical: spacing(25),
-              // justifyContent: 'flex-start',
-              // alignItems: 'center',
+              justifyContent: 'space-between',
+              alignItems: 'center',
               flexDirection: 'row',
-              marginVertical: 5,
+              marginTop: 5,
             }}
             // onPress={() => onPressNavigation(item?.action)}
           >
-            <View style={{flex: 1}}>
+            <TouchableOpacity
+              onPress={() => onPressPublisher()}
+              style={styles.tabButton}>
               <Image
-                style={{
-                  width: 50,
-                  height: 50,
-                  alignSelf: 'center',
-                  tintColor: colors.gold,
-                }}
-                source={require('../assets/icon_images/properties.png')}
-              />
-            </View>
-            <View
-              style={{
-                flexDirection: 'column',
-                flex: 3,
-                width: '100%',
-
-                justifyContent: 'space-between',
-              }}>
-              <Text style={styles.telecallerText} numberOfLines={3}>
-                Publisher Dashboard
-              </Text>
-              <Text
-                style={[styles.telecallerText, {fontSize: 16}]}
-                numberOfLines={3}>
-                List Properties & Products
-              </Text>
-              <TouchableOpacity
-                style={{
-                  flexDirection: 'row',
-                  justifyContent: 'flex-end',
-                  alignItems: 'flex-end',
-                  width: '90%',
-                  marginTop: 10,
-                }}
-                onPress={() => onPressPublisher()}>
-                <View style={styles.languageTab}>
-                  <Text
-                    style={[
-                      styles.tochLabel,
-                      {
-                        borderColor: colors.homeBackground,
-                        paddingHorizontal: spacing(30),
-                      },
-                    ]}>
-                    Go
-                  </Text>
-                </View>
-              </TouchableOpacity>
-            </View>
-          </View>
-          <View
-            style={{
-              backgroundColor: colors.background,
-              elevation: 8,
-              width: '100%',
-
-              paddingHorizontal: 10,
-              paddingVertical: spacing(25),
-              // justifyContent: 'flex-start',
-              // alignItems: 'center',
-              flexDirection: 'row',
-            }}
-            // onPress={() => onPressNavigation(item?.action)}
-          >
-            <View style={{flex: 1}}>
-              <Image
-                style={{
-                  width: 50,
-                  height: 50,
-                  alignSelf: 'center',
-                }}
+                style={styles.tabIcon}
+                source={require('../assets/icon_images/publisherHome.png')}
                 resizeMode="contain"
-                source={require('../assets/icon_images/telecaller.png')}
               />
-            </View>
-            <View
-              style={{
-                flexDirection: 'column',
-                flex: 3,
-                width: '100%',
-
-                justifyContent: 'space-between',
-              }}>
               <Text style={styles.telecallerText} numberOfLines={3}>
-                Tele Caller Dashboard
+                Owner/Seller Dashboard
               </Text>
-              <Text
-                style={[styles.telecallerText, {fontSize: 16}]}
-                numberOfLines={3}>
-                Telemarketing & Lead Generation
-              </Text>
-              <TouchableOpacity
-                style={{
-                  flexDirection: 'row',
-                  justifyContent: 'flex-end',
-                  alignItems: 'flex-end',
-                  width: '90%',
-                  marginTop: 10,
-                }}
-                onPress={() => onPressSelectProject()}>
-                <View style={styles.languageTab}>
-                  <Text style={styles.tochLabel}>Start Calling</Text>
-                </View>
-              </TouchableOpacity>
-            </View>
-          </View>
-
-          <View
-            style={{
-              backgroundColor: colors.background3,
-              elevation: 8,
-              width: '100%',
-
-              paddingHorizontal: 10,
-              paddingVertical: spacing(25),
-              // justifyContent: 'flex-start',
-              // alignItems: 'center',
-              flexDirection: 'row',
-              marginVertical: spacing(10),
-            }}
-            // onPress={() => onPressNavigation(item?.action)}
-          >
-            <View style={{flex: 1}}>
+            </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => onPressAgent()}
+              style={styles.tabButton}>
               <Image
-                style={{
-                  width: spacing(50),
-                  height: spacing(50),
-                  alignSelf: 'center',
-                  tintColor: colors.gold,
-                  resizeMode: 'cover',
-                }}
-                source={require('../assets/icon_images/commission.png')}
+                style={styles.tabIcon}
+                source={require('../assets/icon_images/agentHome.png')}
               />
-            </View>
-            <View
-              style={{
-                flexDirection: 'column',
-                flex: 3,
-                width: '100%',
-
-                justifyContent: 'space-between',
-              }}>
               <Text style={styles.telecallerText} numberOfLines={3}>
                 Agents Dashboard
               </Text>
-              <Text
-                style={[styles.telecallerText, {fontSize: 16}]}
-                numberOfLines={3}>
-                Get Leads and Sell Properties
+            </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => onPressSelectProject()}
+              style={styles.tabButton}>
+              <Image
+                style={styles.tabIcon}
+                source={require('../assets/icon_images/telecallerHome.png')}
+              />
+              <Text style={styles.telecallerText} numberOfLines={3}>
+                Telecaller Dashboard
               </Text>
-              <TouchableOpacity
-                style={{
-                  flexDirection: 'row',
-                  justifyContent: 'flex-end',
-                  alignItems: 'flex-end',
-                  width: '90%',
-                  marginTop: 10,
-                }}
-                onPress={() => onPressAgent()}>
-                <View style={styles.languageTab}>
-                  <Text
-                    style={[
-                      styles.tochLabel,
-                      {
-                        borderColor: colors.homeBackground,
-                        paddingHorizontal: spacing(30),
-                      },
-                    ]}>
-                    Go
-                  </Text>
-                </View>
-              </TouchableOpacity>
-            </View>
+            </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() =>
+                onPressTabNavigation(props.navigation, 'ShareAndEarnUser')
+              }
+              style={styles.tabButton}>
+              <Image
+                style={styles.tabIcon}
+                source={require('../assets/icon_images/share&earnHome.png')}
+              />
+              <Text style={styles.telecallerText} numberOfLines={3}>
+                Share & Earn
+              </Text>
+            </TouchableOpacity>
           </View>
+          <View
+            style={{
+              backgroundColor: colors.background3,
 
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              flexDirection: 'row',
+              marginBottom: 10,
+              paddingBottom: 10,
+            }}
+            // onPress={() => onPressNavigation(item?.action)}
+          >
+            <TouchableOpacity
+              onPress={() =>
+                onPressTabNavigation(props.navigation, 'RealEstates')
+              }
+              style={styles.tabButton}>
+              <Image
+                style={[styles.tabIcon, {tintColor: colors.gray}]}
+                source={require('../assets/icon_images/property.png')}
+              />
+              <Text style={styles.telecallerText} numberOfLines={3}>
+                Realestate Properties
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => onPressNavigation('RealEstateAgents')}
+              style={styles.tabButton}>
+              <Image
+                style={[styles.tabIcon, {tintColor: colors.gray}]}
+                source={require('../assets/icon_images/real-estate-agent.png')}
+              />
+              <Text style={styles.telecallerText} numberOfLines={3}>
+                Realestate Agents
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() =>
+                onPressTabNavigation(props.navigation, 'ProductsShowCase')
+              }
+              style={styles.tabButton}>
+              <Image
+                style={[styles.tabIcon, {tintColor: colors.gray}]}
+                source={require('../assets/icon_images/box.png')}
+              />
+              <Text style={styles.telecallerText} numberOfLines={3}>
+                Products & Dealerships
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => onPressTabNavigation(props.navigation, 'Services')}
+              style={styles.tabButton}>
+              <Image
+                style={[styles.tabIcon, {tintColor: colors.gray}]}
+                source={require('../assets/icon_images/appointment.png')}
+              />
+              <Text style={styles.telecallerText} numberOfLines={3}>
+                Services & Appointments
+              </Text>
+            </TouchableOpacity>
+          </View>
           <View
             style={{
               flexDirection: 'column',
               backgroundColor: colors.homeBackground,
-              paddingVertical: 10,
+              marginVertical: 10,
             }}>
+            {!isLoading ? <MyCarouselImage adsList={adsList} /> : null}
+            {/* {!isLoading ?
+              
+              <MyCarousel videoList={videoList} /> : null} */}
             <View
               style={{
                 flexDirection: 'row',
                 justifyContent: 'space-between',
                 paddingHorizontal: 20,
+                marginTop: spacing(30),
               }}>
-              <View>
-                <Text style={styles.realstateText}>Realestate Properties</Text>
-                <Text style={styles.hurryText}>
+              {realestateData?.length > 0 ? (
+                <>
+                  <View>
+                    <Text style={styles.realstateText}>
+                      Realestate Properties
+                    </Text>
+
+                    {/* <Text style={styles.hurryText}>
                   Hurry! Only a few units left
-                </Text>
-              </View>
-              <TouchableOpacity
-                onPress={() => onPressNavigation('RealEstates')}>
-                <Text style={[styles.hurryText, {fontWeight: '500'}]}>
-                  See all
-                </Text>
-              </TouchableOpacity>
+                </Text> */}
+                  </View>
+                  <TouchableOpacity
+                    onPress={() => onPressNavigation('RealEstates')}>
+                    <Text style={[styles.hurryText, {fontWeight: '500'}]}>
+                      See all
+                    </Text>
+                  </TouchableOpacity>
+                </>
+              ) : null}
             </View>
             {loadingProject ? (
-              <View style={{flex: 1, justifyContent: 'center'}}>
-                <Loader large />
-              </View>
+              <ActivityIndicator
+                size={'large'}
+                color={colors.primary}></ActivityIndicator>
             ) : (
               <ScrollView horizontal showsHorizontalScrollIndicator={false}>
                 <View
@@ -523,7 +646,7 @@ export default function Home(props) {
               flexDirection: 'column',
               backgroundColor: colors.homeBackground,
               paddingVertical: 10,
-              marginTop: spacing(16),
+              // marginTop: spacing(16),
             }}>
             <View
               style={{
@@ -531,23 +654,28 @@ export default function Home(props) {
                 justifyContent: 'space-between',
                 paddingHorizontal: 20,
               }}>
-              <View>
-                <Text style={styles.realstateText}>Realestate Agents</Text>
-                {/* <Text style={styles.hurryText}>
+              {realEstateAgentsData?.length > 0 ? (
+                <>
+                  <View>
+                    <Text style={styles.realstateText}>Realestate Agents</Text>
+
+                    {/* <Text style={styles.hurryText}>
                   Hurry! Only a few units left
                 </Text> */}
-              </View>
-              <TouchableOpacity
-                onPress={() => onPressNavigation('RealEstateAgents')}>
-                <Text style={[styles.hurryText, {fontWeight: '500'}]}>
-                  See all
-                </Text>
-              </TouchableOpacity>
+                  </View>
+                  <TouchableOpacity
+                    onPress={() => onPressNavigation('RealEstateAgents')}>
+                    <Text style={[styles.hurryText, {fontWeight: '700'}]}>
+                      See all
+                    </Text>
+                  </TouchableOpacity>
+                </>
+              ) : null}
             </View>
             {loadingProject ? (
-              <View style={{flex: 1, justifyContent: 'center'}}>
-                <Loader large />
-              </View>
+              <ActivityIndicator
+                size={'large'}
+                color={colors.primary}></ActivityIndicator>
             ) : (
               <ScrollView horizontal showsHorizontalScrollIndicator={false}>
                 <View
@@ -561,6 +689,129 @@ export default function Home(props) {
                   }}>
                   {realEstateAgentsData.map((item, index) => (
                     <RealEstateAgenstItem
+                      item={item}
+                      phone={phone}
+                      mpin={mpin}
+                      navigation={props.navigation}
+                    />
+                  ))}
+                </View>
+              </ScrollView>
+            )}
+          </View>
+          <View
+            style={{
+              flexDirection: 'column',
+              backgroundColor: colors.homeBackground,
+            }}>
+            {!isLoading ? <MyCarouselImage adsList={adsList2} /> : null}
+            {/* {!isLoading ?
+              
+              <MyCarousel videoList={videoList} /> : null} */}
+            <View
+              style={{
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                paddingHorizontal: 20,
+                marginTop: spacing(30),
+              }}>
+              {realestateServicesData?.length > 0 ? (
+                <>
+                  <View>
+                    <Text style={styles.realstateText}>Services</Text>
+
+                    {/* <Text style={styles.hurryText}>
+                  Hurry! Only a few units left
+                </Text> */}
+                  </View>
+                  <TouchableOpacity
+                    onPress={() => onPressNavigation('Services')}>
+                    <Text style={[styles.hurryText, {fontWeight: '500'}]}>
+                      See all
+                    </Text>
+                  </TouchableOpacity>
+                </>
+              ) : null}
+            </View>
+            {loadingProject ? (
+              <ActivityIndicator
+                size={'large'}
+                color={colors.primary}></ActivityIndicator>
+            ) : (
+              <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+                <View
+                  style={{
+                    flexDirection: 'row',
+
+                    marginHorizontal: isIos ? 20 : 5,
+                    marginTop: 20,
+                    paddingLeft: 5,
+                    // paddingRight: spacing(120),
+                  }}>
+                  {realestateServicesData.map((item, index) => (
+                    <RealEstateServicesItem
+                      item={item}
+                      phone={phone}
+                      mpin={mpin}
+                      navigation={props.navigation}
+                    />
+                  ))}
+                </View>
+              </ScrollView>
+            )}
+          </View>
+          <View
+            style={{
+              flexDirection: 'column',
+              backgroundColor: colors.homeBackground,
+            }}>
+            {/* {!isLoading ?
+              
+              <MyCarousel videoList={videoList} /> : null} */}
+            <View
+              style={{
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                paddingHorizontal: 20,
+                marginTop: spacing(30),
+              }}>
+              {realestateProductsData?.length > 0 ? (
+                <>
+                  <View>
+                    <Text style={styles.realstateText}>Products</Text>
+
+                    {/* <Text style={styles.hurryText}>
+                  Hurry! Only a few units left
+                </Text> */}
+                  </View>
+                  <TouchableOpacity
+                    onPress={() => onPressNavigation('ProductsShowCase')}>
+                    <Text style={[styles.hurryText, {fontWeight: '500'}]}>
+                      See all
+                    </Text>
+                  </TouchableOpacity>
+                </>
+              ) : null}
+            </View>
+
+            {loadingProject ? (
+              <ActivityIndicator
+                size={'large'}
+                color={colors.primary}></ActivityIndicator>
+            ) : (
+              <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+                <View
+                  style={{
+                    flexDirection: 'row',
+
+                    marginHorizontal: isIos ? 20 : 5,
+                    marginTop: 20,
+                    paddingLeft: 5,
+                    paddingBottom: spacing(30),
+                    // paddingRight: spacing(120),
+                  }}>
+                  {realestateProductsData?.map((item, index) => (
+                    <RealEstateProductsItem
                       item={item}
                       phone={phone}
                       mpin={mpin}
@@ -592,9 +843,7 @@ export default function Home(props) {
             onhelpPress={() =>
               onPressTabNavigation(props.navigation, 'Dashboard')
             }
-            onAddPropertyPress={() =>
-              onPressTabNavigation(props.navigation, 'AddProperty')
-            }
+            onAddPropertyPress={props.navigation}
           />
         </View>
         <ConfirmationDialog
@@ -606,6 +855,14 @@ export default function Home(props) {
           onConfirm={() => {
             props.navigation.navigate('AddTelecallerProfile');
             setShowDialog(false);
+          }}
+        />
+        <ImagePopup
+          visible={showAgentProfilePopup}
+          onRequestClose={() => setShowAgentProfilePopup(false)}
+          onConfirm={() => {
+            setShowAgentProfilePopup(false);
+            props.navigation.navigate('AgentProfile');
           }}
         />
         <SelectionDialog
@@ -685,12 +942,10 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   telecallerText: {
-    fontSize: 18,
-    color: colors.primaryLight,
-
+    fontSize: 12,
+    color: colors.lightGray,
     fontWeight: '400',
-    width: '90%',
-    paddingLeft: 10,
+    textAlign: 'center',
   },
   languageTab: {
     backgroundColor: colors.background,
@@ -708,15 +963,27 @@ const styles = StyleSheet.create({
     shadowRadius: 3,
   },
   realstateText: {
-    fontSize: 18,
+    fontSize: 14,
     color: colors.black,
 
-    fontWeight: '500',
+    fontWeight: '700',
   },
   hurryText: {
-    fontSize: 14,
+    fontSize: 12,
     color: colors.background3,
 
     fontWeight: '400',
+  },
+  tabIcon: {
+    width: spacing(45),
+    height: spacing(35),
+    resizeMode: 'contain',
+  },
+  tabButton: {
+    width: '25%',
+    flexDirection: 'column',
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingVertical: spacing(5),
   },
 });

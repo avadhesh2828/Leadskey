@@ -656,6 +656,19 @@ export const realEstateDetails = async project_id => {
     });
 };
 
+export const realEstateServicesList = async (phone, mpin) => {
+  return axios
+    .post(`/api/v1/show-all-services`, {mobile: phone, mpin: mpin})
+    .then(res => {
+      return res.data;
+    });
+};
+export const realEstateServicesDetails = async body => {
+  return axios.post(`/api/v1/show-service-details`, body).then(res => {
+    return res.data;
+  });
+};
+
 export const callBackRequests = async (
   project_id,
   publisher_id,
@@ -1564,6 +1577,17 @@ export const getPropertyDetailsData = async (phone, mpin, property_id) => {
   return result.data;
 };
 
+export const getAllPropertyDetailsData = async (phone, mpin, property_id) => {
+  const body = {
+    mobile: phone,
+    mpin: mpin,
+    property_id: property_id,
+  };
+  const result = await axios.post(`/api/v1/get-all-property-details`, body);
+  console.log(result.data);
+  return result.data;
+};
+
 export const getAmenitiesData = async (phone, mpin, property_id) => {
   const body = {
     mobile: phone,
@@ -2225,6 +2249,14 @@ export const myOrgainLeadsRequests = async (phone, mpin) => {
     });
 };
 
+export const myRequestsBookNowList = async (phone, mpin) => {
+  return axios
+    .post(`/api/v1/get-request-booknow-details?mobile=${phone}&mpin=${mpin}`)
+    .then(res => {
+      return res.data;
+    });
+};
+
 export const deleteMyProperty = async (phone, mpin, propertyId) => {
   return axios
     .post(
@@ -2284,6 +2316,7 @@ export const agentsSubsciptionPayment = async (
   pak_id,
   payment_id,
   order_id,
+  payType,
 ) => {
   const body = {
     mobile: phone,
@@ -2293,10 +2326,411 @@ export const agentsSubsciptionPayment = async (
     amount: amount,
     rzp_paymentid: payment_id,
     rzp_orderid: order_id,
+    paytype: payType,
   };
   return axios
     .post(`/api/v1/add-auth-agent-subscription-fee`, body)
     .then(res => {
       return res.data;
     });
+};
+
+export const getAdvertisementByPage = async body => {
+  return axios.post(`/api/v1/get-ads`, body).then(res => {
+    return res.data;
+  });
+};
+
+export const updateRequestBookNowDetails = async body => {
+  return axios
+    .post(`/api/v1/update-request-booknow-details`, body)
+    .then(res => {
+      return res.data;
+    });
+};
+
+export const updateShareAndEarn = async body => {
+  return axios
+    .post(`/api/v1/share-and-earn-link-properties`, body)
+    .then(res => {
+      console.log('updateShareAndEarn', res);
+      return res;
+    });
+};
+
+export const addServicesDetails = async body => {
+  const result = await axios.post(`/api/v1/add-service-publisher`, body);
+
+  // let response = JSON.parse(JSON.stringify(result?.data));
+  console.log('response', result);
+  return result;
+};
+
+export const getServicesCategories = async body => {
+  const result = await axios.post(
+    `/api/v1/get-service-categories-publisher`,
+    body,
+  );
+
+  // let response = JSON.parse(JSON.stringify(result?.data));
+  console.log('response', result);
+  return result;
+};
+
+export const updateServicesContactDetails = async body => {
+  const result = await axios.post(
+    `/api/v1/update-service-contact-details-publisher`,
+    body,
+  );
+
+  // let response = JSON.parse(JSON.stringify(result?.data));
+  console.log('response', result);
+  return result;
+};
+
+export const updateServicesHighlights = async body => {
+  const result = await axios.post(
+    `/api/v1/update-services-and-highlights-publisher`,
+    body,
+  );
+
+  // let response = JSON.parse(JSON.stringify(result?.data));
+  console.log('response', result);
+  return result;
+};
+
+export const getServicesDetails = async body => {
+  const result = await axios.post(`/api/v1/get-publisher-services`, body);
+
+  // let response = JSON.parse(JSON.stringify(result?.data));
+  console.log('response', result);
+  return result;
+};
+
+export const updateServicesImages = async (body, imageData) => {
+  try {
+    const result = await axios.post(
+      `/api/v1/update-service-images-publisher?mobile=${body.mobile}&mpin=${body.mpin}&service_id=${body.service_id}&website=${body.website}&social_media_link=${body.social_media_link}&youtube_link=${body.youtube_link}`,
+      imageData,
+      {
+        headers: {
+          'Content-Type': 'multipart/form-data', // Ensure correct Content-Type
+        },
+      },
+    );
+    // let response = JSON.parse(JSON.stringify(result?.data));
+    console.log('response', result);
+    return result;
+  } catch (error) {
+    console.log('error', error);
+  }
+};
+
+export const getServicesDetailsById = async body => {
+  const result = await axios.post(
+    `/api/v1/get-service-details-publisher`,
+    body,
+  );
+
+  // let response = JSON.parse(JSON.stringify(result?.data));
+  console.log('response', result);
+  return result;
+};
+
+export const updateServicesDetails = async body => {
+  const result = await axios.post(`/api/v1/update-service-publisher`, body);
+
+  // let response = JSON.parse(JSON.stringify(result?.data));
+  console.log('response', result);
+  return result;
+};
+
+export const getServicesPackagesList = async body => {
+  const result = await axios.post(
+    `/api/v1/get-service-subscription-packs-publisher`,
+    body,
+  );
+
+  // let response = JSON.parse(JSON.stringify(result?.data));
+  console.log('response', result);
+  return result;
+};
+
+export const servicesPaymentInit = async body => {
+  const result = await axios.post(
+    `/api/v1/service-subscription-payment-init-publisher`,
+    body,
+  );
+
+  // let response = JSON.parse(JSON.stringify(result?.data));
+  console.log('response', result);
+  return result;
+};
+
+export const updateServicesPayment = async body => {
+  const result = await axios.post(
+    `/api/v1/service-subscription-payment-publisher`,
+    body,
+  );
+
+  // let response = JSON.parse(JSON.stringify(result?.data));
+  console.log('response', result);
+  return result;
+};
+
+export const getUsersList = async body => {
+  const result = await axios.post(`/api/v1/get_executive_users_list`, body);
+
+  // let response = JSON.parse(JSON.stringify(result?.data));
+  console.log('response', result);
+  return result;
+};
+
+export const getShareAndEarnDetails = async body => {
+  const result = await axios.post(`/api/v1/get-se-budget-bidding`, body);
+
+  // let response = JSON.parse(JSON.stringify(result?.data));
+  console.log('response', result);
+  return result;
+};
+
+export const getAllRealEstateProductsList = async (phone, mpin) => {
+  const body = {
+    mobile: phone,
+    mpin: mpin,
+  };
+  const result = await axios.post(`/api/v1/product-showcase`, body);
+  console.log(result.data);
+  return result.data;
+};
+
+export const updateShareAndEarnBudgetProperties = async body => {
+  return axios.post(`/api/v1/update-share-and-earn-budget`, body).then(res => {
+    return res.data;
+  });
+};
+
+export const updateShareAndEarnBudgetServices = async body => {
+  return axios.post(`/api/v1/update-service-se-budget`, body).then(res => {
+    return res.data;
+  });
+};
+export const updateShareAndEarnBudgetProducts = async body => {
+  return axios.post(`/api/v1/update-product-se-budget`, body).then(res => {
+    return res.data;
+  });
+};
+
+export const getShareAndEarnBudgetProperties = async body => {
+  return axios.post(`/api/v1/get-se-budget-bidding`, body).then(res => {
+    return res.data;
+  });
+};
+
+export const getShareAndEarnBudgetServices = async body => {
+  return axios.post(`/api/v1/get-service-se-budget-bidding`, body).then(res => {
+    return res.data;
+  });
+};
+export const getShareAndEarnBudgetProducts = async body => {
+  return axios.post(`/api/v1/get-product-se-budget-bidding`, body).then(res => {
+    return res.data;
+  });
+};
+
+export const updateShareAndEarnProducts = async body => {
+  return axios.post(`/api/v1/share-and-earn-link-products`, body).then(res => {
+    console.log('updateShareAndEarnProducts', res);
+    return res;
+  });
+};
+export const updateShareAndEarnServices = async body => {
+  return axios.post(`/api/v1/share-and-earn-link-services`, body).then(res => {
+    return res;
+  });
+};
+
+export const getShareAndEarnUserSharingsReport = async body => {
+  return axios
+    .post(`/api/v1/share-and-earn-item-wise-report-user`, body)
+    .then(res => {
+      return res.data;
+    });
+};
+
+export const getShareAndEarnUserReportProperty = async body => {
+  return axios
+    .post(`/api/v1/share-and-earn-user-report-property`, body)
+    .then(res => {
+      return res.data;
+    });
+};
+
+export const getShareAndEarnUserReportProducts = async body => {
+  return axios
+    .post(`/api/v1/share-and-earn-user-report-product`, body)
+    .then(res => {
+      return res.data;
+    });
+};
+
+export const getShareAndEarnUserReportServices = async body => {
+  return axios
+    .post(`/api/v1/share-and-earn-user-report-service`, body)
+    .then(res => {
+      return res.data;
+    });
+};
+
+export const getTotalEarningsWalletBalance = async body => {
+  return axios
+    .post(`/api/v1/get-total-earnings-walletbalance`, body)
+    .then(res => {
+      return res.data;
+    });
+};
+
+export const getShareAndEarnPublisherReportProducts = async body => {
+  return axios
+    .post(`/api/v1/share-and-earn-publisher-report-product`, body)
+    .then(res => {
+      return res.data;
+    });
+};
+export const getShareAndEarnPublisherReportServices = async body => {
+  return axios
+    .post(`/api/v1/share-and-earn-publisher-report-service`, body)
+    .then(res => {
+      return res.data;
+    });
+};
+
+export const getShareAndEarnPublisherReportProperty = async body => {
+  return axios
+    .post(`/api/v1/share-and-earn-publisher-report-property`, body)
+    .then(res => {
+      return res.data;
+    });
+};
+
+export const getShareAndEarnPublisherLatest25 = async body => {
+  return axios
+    .post(`/api/v1/share-and-earn-report-publisher-latest-25`, body)
+    .then(res => {
+      return res;
+    });
+};
+export const getShareAndEarnUserReportLatest25 = async body => {
+  return axios
+    .post(`/api/v1/share-and-earn-report-user-latest-25`, body)
+    .then(res => {
+      return res;
+    });
+};
+
+export const requestProduct = async body => {
+  return axios.post(`/api/v1/product-requests`, body).then(res => {
+    return res;
+  });
+};
+
+export const shareAndEarnUserSummeryReport = async body => {
+  return axios
+    .post(`/api/v1/share-and-earn-user-summery-report`, body)
+    .then(res => {
+      return res;
+    });
+};
+
+export const shareAndEarnPublisherSummeryReport = async body => {
+  return axios
+    .post(`/api/v1/share-and-earn-publisher-summery-report`, body)
+    .then(res => {
+      return res;
+    });
+};
+
+export const shareAndEarnUserDateReport = async body => {
+  return axios
+    .post(`/api/v1/share-and-earn-user-date-report`, body)
+    .then(res => {
+      return res;
+    });
+};
+
+export const shareAndEarnPublisherDateReport = async body => {
+  return axios
+    .post(`/api/v1/share-and-earn-publisher-date-report`, body)
+    .then(res => {
+      return res;
+    });
+};
+
+export const shareAndEarnTotalUserDateReport = async body => {
+  return axios
+    .post(`/api/v1/share-and-earn-date-report-user`, body)
+    .then(res => {
+      return res;
+    });
+};
+
+export const shareAndEarnTotalPublisherDateReport = async body => {
+  return axios
+    .post(`/api/v1/share-and-earn-date-report-publisher`, body)
+    .then(res => {
+      return res;
+    });
+};
+
+export const shareAndEarnTotalUserSummeryReport = async body => {
+  return axios
+    .post(`/api/v1/share-and-earn-item-wise-report-user`, body)
+    .then(res => {
+      return res;
+    });
+};
+
+export const shareAndEarnTotalPublisherSummeryReport = async body => {
+  return axios
+    .post(`/api/v1/share-and-earn-date-report-publisher`, body)
+    .then(res => {
+      return res;
+    });
+};
+
+export const productShowcaseShareEarn = async body => {
+  return axios.post(`/api/v1/product-showcase-share-earn`, body).then(res => {
+    return res;
+  });
+};
+
+export const getRealestateProjectsShareEarn = async body => {
+  return axios
+    .post(`/api/v1/get-realestate-projects-share-earn`, body)
+    .then(res => {
+      return res;
+    });
+};
+
+export const showAllServicesShareEarn = async body => {
+  return axios.post(`/api/v1/show-all-services-share-earn`, body).then(res => {
+    return res;
+  });
+};
+
+export const updateShareAndEarnBiddingProperties = async body => {
+  return axios.post(`/api/v1/update-share-and-earn-bidding`, body).then(res => {
+    return res.data;
+  });
+};
+
+export const updateShareAndEarnBiddingServices = async body => {
+  return axios.post(`/api/v1/update-service-se-bidding`, body).then(res => {
+    return res.data;
+  });
+};
+export const updateShareAndEarnBiddingProducts = async body => {
+  return axios.post(`/api/v1/update-product-se-bidding`, body).then(res => {
+    return res.data;
+  });
 };

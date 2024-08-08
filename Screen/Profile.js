@@ -233,9 +233,7 @@ export default function Profile(props) {
           onhelpPress={() =>
             onPressTabNavigation(props.navigation, 'Dashboard')
           }
-          onAddPropertyPress={() =>
-            onPressTabNavigation(props.navigation, 'AddProperty')
-          }
+          onAddPropertyPress={props.navigation}
         />
       </View>
     </View>

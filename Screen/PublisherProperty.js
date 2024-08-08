@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React from 'react';
 import {
   View,
   Text,
@@ -9,42 +9,20 @@ import {
 
 import {NavigationActions, StackActions} from 'react-navigation';
 
-import Header from '../Components/Header';
-
-import {useUserInfo} from '../contexts/userInfo';
-import {colors, SCREEN_WIDTH, spacing} from '../constants/appStyles';
+import {colors, spacing} from '../constants/appStyles';
 import HeaderProperty from '../Components/HeaderProperty';
-
-const realestateProperty = [
-  {
-    name: 'Vasavi Signature',
-    path: require('../assets/icon_images/property1.png'),
-    price: '₹ 1.4 Cr - 2.6 Cr',
-    propertyOwner: 'Vasavi Group',
-    address: 'Hitech City,Hyderabad',
-  },
-  {
-    name: 'Vasavi ',
-    path: require('../assets/icon_images/property3.png'),
-    price: '₹ 1.4 Cr - 2.6 Cr',
-    propertyOwner: 'Vasavi Group',
-    address: 'Hitech City,Hyderabad',
-  },
-  {
-    name: 'Vasavi Signature',
-    path: require('../assets/icon_images/property3.png'),
-    price: '₹ 1.4 Cr - 2.6 Cr',
-    propertyOwner: 'Vasavi Group',
-    address: 'Hitech City,Hyderabad',
-  },
-];
 
 export default function PublisherProperty(props) {
   function onPressNavigation(screenName) {
     props.navigation.dispatch(
       StackActions.reset({
         index: 0,
-        actions: [NavigationActions.navigate({routeName: screenName})],
+        actions: [
+          NavigationActions.navigate({
+            routeName: screenName,
+            params: {from: 'publisher'},
+          }),
+        ],
       }),
     );
   }
@@ -58,7 +36,7 @@ export default function PublisherProperty(props) {
           backgroundColor: colors.background,
           marginTop: -30,
         }}>
-        <HeaderProperty {...props} title={'Publisher'} isHome={true}/>
+        <HeaderProperty {...props} title={'Publisher'} isHome={true} />
         <ScrollView
           style={{
             flex: 1,
@@ -77,8 +55,8 @@ export default function PublisherProperty(props) {
               marginTop: '50%',
             }}>
             <Text style={[styles.realstateText, {width: '80%', fontSize: 20}]}>
-              To access publisher navigation screen list one property / product
-              atleast{' '}
+              To access the owner/seller dashboard, please list at least one of
+              the following{' '}
             </Text>
 
             <TouchableOpacity
@@ -104,9 +82,34 @@ export default function PublisherProperty(props) {
                 paddingHorizontal: spacing(15),
                 marginTop: spacing(20),
               }}
-              // onPress={() => onPressNavigation('AddProperty')}
-            >
+              onPress={() => onPressNavigation('AddProducts')}>
               <Text style={styles.realstateText}>List Product</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={{
+                width: '80%',
+                borderRadius: 10,
+                backgroundColor: colors.background3,
+                // borderWidth: 2,
+                paddingVertical: 10,
+                paddingHorizontal: spacing(15),
+                marginTop: spacing(20),
+              }}
+              onPress={() => onPressNavigation('AddServices')}>
+              <Text style={styles.realstateText}>List Services</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={{
+                width: '80%',
+                borderRadius: 10,
+                backgroundColor: colors.background3,
+                marginTop: spacing(10),
+                paddingVertical: 10,
+                paddingHorizontal: spacing(15),
+                marginTop: spacing(20),
+              }}
+              onPress={() => onPressNavigation('AdBannerPostingScreen')}>
+              <Text style={styles.realstateText}>Post an Advertisement</Text>
             </TouchableOpacity>
           </View>
         </ScrollView>

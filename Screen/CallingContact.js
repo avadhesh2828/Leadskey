@@ -336,7 +336,7 @@ export default function CallingContact(props) {
                 style={{
                   width: 24,
                   height: 24,
-                  tintColor: colors.gold,
+                  tintColor: colors.primary,
 
                   // alignSelf: 'flex-end'
                 }}
@@ -362,7 +362,7 @@ export default function CallingContact(props) {
                   style={{
                     width: 30,
                     height: 30,
-                    tintColor: colors.gold,
+                    tintColor: colors.primary,
               
                     alignSelf:'flex-start'
                    
@@ -482,7 +482,7 @@ export default function CallingContact(props) {
                   marginTop: spacing(50),
                   width: spacing(100),
                   height: spacing(100),
-                  // tintColor: colors.gold,
+                  // tintColor: colors.primary,
 
                   // alignSelf: 'flex-end'
                 }}

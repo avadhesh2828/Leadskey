@@ -16,7 +16,7 @@ import Invest from '../Screen/Invest';
 import Profile from '../Screen/Profile';
 import ProjectDetails from '../Screen/ProjectDetails';
 import Header from '../Components/Header';
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import BuyGoldCoins from '../Screen/GoldScreens/BuyGoldCoins';
 import BuyGoldCoin from '../Screen/GoldScreens/BuyGoldCoin';
 import SellGoldCoins from '../Screen/GoldScreens/SellGoldCoins';
@@ -34,8 +34,8 @@ import ForgetMpin from '../Screen/ForgetMpin';
 import VerifyMPINOtp from '../Screen/ForgetMpin/VerifyMPINOtp';
 import SetForgetMpin from '../Screen/ForgetMpin/SetForgetMpin';
 import Projects from '../Screen/Projects';
-import SaveEarn from '../Screen/SaveEarnScreens/Rewards';
-import SaveEarnMain from '../Screen/SaveEarnScreens/index';
+// import SaveEarn from '../Screen/SaveEarnScreens/Rewards';
+// import SaveEarnMain from '../Screen/SaveEarnScreens/index';
 import Bid from '../Screen/Bid';
 import PostProject from '../Screen/PostProject';
 import MyProjects from '../Screen/PostProject/MyProjects';
@@ -108,7 +108,29 @@ import EnquiriesAgentForm from '../Screen/EnquiriesAgentForm';
 import AuthAgentEnquiries from '../Screen/AgentDashboard/AuthAgentEnquiries';
 import RealEstateAgents from '../Screen/AgentDashboard/RealEstateAgents';
 import AgentsDetails from '../Screen/AgentDashboard/AgentsDetails';
+import Help from '../Screen/Help';
+import {deleteMyProperty, myRealestateProjects} from '../api/auth';
+import {Toast} from 'react-native-toast-message/lib/src/Toast';
+import Services from '../Screen/Services';
+import ServicesDetails from '../Screen/ServicesDetails';
+import ShareAndEarn from '../Screen/ShareAndEarn';
+import AddBudget from '../Screen/ShareAndEarn/AddBudget';
+import SharingsDetails from '../Screen/ShareAndEarn/SharingsDetails';
+import AddServices from '../Screen/AddServices';
+import ServicesListScreen from '../Screen/ServicesListScreen';
+import ShareAndEarnUser from '../Screen/ShareAndEarnUser';
+import AddProducts from '../Screen/Products';
 
+import ProductsListScreen from '../Screen/ProductsListScreen';
+import AdBannerPostingScreen from '../Screen/AdBannerPostingScreen';
+import AdvertisementListScreen from '../Screen/AdvertisementListScreen';
+import ProductsShowCase from '../Screen/Products/ProductsShowCase';
+import ProductsDetails from '../Screen/ProductsDetails';
+import SharingsDetailsUser from '../Screen/ShareAndEarnUser/SharingsDetails';
+import SharingsDetailsPublisher from '../Screen/ShareAndEarn/SharingsDetails';
+import TotalSharingsUser from '../Screen/ShareAndEarnUser/TotalSharingsUser';
+import TotalSharingsPublisher from '../Screen/ShareAndEarn/TotalSharingsPublisher';
+import AssignTelecaller from '../Screen/Publisher/AssignTelecaller';
 const Title = ({title, color}) => (
   <Text
     style={{fontSize: 20, fontWeight: 'bold', color: color || colors.white}}>
@@ -118,20 +140,67 @@ const Title = ({title, color}) => (
 
 const headerStyle = {
   backgroundColor: colors.background,
+  fontSize: 16,
 };
 
 const headerTintColor = '#fff';
 
 const RealEstateRightButton = props => {
+  const {user} = useUserInfo();
+
+  const phone = user?.mobile;
+  const mpin = user?.mpin;
   console.log('props', props);
   const [showDialog, setShowDialog] = useState(false);
   const siteBaseUrl = getAppConfig().siteBaseUrl;
+  const [propertyData, setPropertyData] = useState([]);
+  const [showPropertyDialog, setShowPropertyDialog] = useState(false);
 
+  useEffect(() => {
+    getPropertyData();
+  }, []);
+
+  const getPropertyData = () => {
+    // setLoading(true);
+    myRealestateProjects(phone, mpin)
+      .then(data => {
+        if (data.status) {
+          // let Projects = data.responseData?.Projects || [];
+          // let reProjects = data.responseData?.Real_Estate_Project || [];
+          setPropertyData(data.responseData);
+          console.log('myRealestateProjects', data);
+          // setFilterList([...Projects, ...reProjects]);
+        }
+      })
+      .catch(er => {
+        console.log(er);
+      })
+      .finally(() => {
+        console.log('Projects finally bllock');
+        // setLoading(false);
+      });
+  };
+
+  const deleteProperties = () => {
+    setShowPropertyDialog(false);
+    props?.navigation.navigate('MyProperties');
+  };
+
+  const onEditProperty = () => {
+    setShowPropertyDialog(false);
+    let screen = propertyData[propertyData?.length - 1]?.property_type;
+    props.navigation.navigate(screen, {
+      projectId: propertyData[propertyData?.length - 1]?.id,
+    });
+  };
   return (
     <View style={{justifyContent: 'center', alignItems: 'center'}}>
       <GradientButton
         onPress={() => {
-          props.navigation.navigate('AddProperty');
+          propertyData.length > 0 &&
+          !propertyData[propertyData?.length - 1]?.image1
+            ? setShowPropertyDialog(true)
+            : props.navigation.navigate('AddProperty');
         }}>
         <Ionicons name="add" size={spacing(24)} color="white" />
       </GradientButton>
@@ -144,6 +213,19 @@ const RealEstateRightButton = props => {
         onConfirm={() => {
           Linking.openURL(`${siteBaseUrl}/investor/post-real-estate-project`);
           setShowDialog(false);
+        }}
+      />
+      <ConfirmationDialog
+        visible={showPropertyDialog}
+        confirmText="Complete"
+        cancelText="Delete"
+        onRequestClose={() => setShowPropertyDialog(false)}
+        title="One property pending. complete that or delete to add new one"
+        onCancel={() => {
+          deleteProperties();
+        }}
+        onConfirm={() => {
+          onEditProperty();
         }}
       />
     </View>
@@ -169,8 +251,136 @@ const screens = {
     },
   },
 
+  AssignTelecaller: {
+    screen: AssignTelecaller,
+    navigationOptions: {
+      headerShown: false,
+    },
+  },
+
+  ProductsDetails: {
+    screen: ProductsDetails,
+    navigationOptions: ({navigation}) => {
+      return {
+        headerTitle: () => <Title title="Product Details" />,
+        headerStyle,
+        headerTintColor,
+        // headerRight: () => <RealEstateRightButton navigation={navigation} />,
+      };
+    },
+  },
+
+  ProductsShowCase: {
+    screen: ProductsShowCase,
+    navigationOptions: ({navigation}) => {
+      return {
+        headerTitle: () => <Title title="Products" />,
+        headerStyle,
+        headerTintColor,
+        // headerRight: () => <RealEstateRightButton navigation={navigation} />,
+      };
+    },
+  },
+
+  AdvertisementListScreen: {
+    screen: AdvertisementListScreen,
+    navigationOptions: {
+      headerShown: false,
+    },
+  },
+
+  AdBannerPostingScreen: {
+    screen: AdBannerPostingScreen,
+    navigationOptions: {
+      headerShown: false,
+    },
+  },
+
+  ProductsListScreen: {
+    screen: ProductsListScreen,
+    navigationOptions: {
+      headerShown: false,
+    },
+  },
+
+  AddProducts: {
+    screen: AddProducts,
+    navigationOptions: {
+      headerShown: false,
+    },
+  },
+
+  ShareAndEarnUser: {
+    screen: ShareAndEarnUser,
+    navigationOptions: {
+      headerShown: false,
+    },
+  },
+
+  ServicesListScreen: {
+    screen: ServicesListScreen,
+    navigationOptions: {
+      headerShown: false,
+    },
+  },
+
+  AddServices: {
+    screen: AddServices,
+    navigationOptions: {
+      headerShown: false,
+    },
+  },
+
   Home: {
     screen: Home,
+    navigationOptions: {
+      headerShown: false,
+    },
+  },
+
+  AddBudget: {
+    screen: AddBudget,
+    navigationOptions: {
+      headerShown: false,
+    },
+  },
+
+  SharingsDetailsUser: {
+    screen: SharingsDetailsUser,
+    navigationOptions: {
+      headerShown: false,
+    },
+  },
+
+  SharingsDetailsPublisher: {
+    screen: SharingsDetailsPublisher,
+    navigationOptions: {
+      headerShown: false,
+    },
+  },
+
+  TotalSharingsUser: {
+    screen: TotalSharingsUser,
+    navigationOptions: {
+      headerShown: false,
+    },
+  },
+
+  TotalSharingsPublisher: {
+    screen: TotalSharingsPublisher,
+    navigationOptions: {
+      headerShown: false,
+    },
+  },
+  ShareAndEarn: {
+    screen: ShareAndEarn,
+    navigationOptions: {
+      headerShown: false,
+    },
+  },
+
+  Help: {
+    screen: Help,
     navigationOptions: {
       headerShown: false,
     },
@@ -393,7 +603,7 @@ const screens = {
   PublisherTabs: {
     screen: PublisherTabs,
     navigationOptions: {
-      headerTitle: () => <Title title="Publisher" />,
+      headerTitle: () => <Title title="Owners / Sellers" />,
       headerStyle,
       headerTintColor,
     },
@@ -628,6 +838,27 @@ const screens = {
     },
   },
 
+  Services: {
+    screen: Services,
+    navigationOptions: ({navigation}) => {
+      return {
+        headerTitle: () => <Title title="Services" />,
+        headerStyle,
+        headerTintColor,
+        // headerRight: () => <RealEstateRightButton navigation={navigation} />,
+      };
+    },
+  },
+
+  ServicesDetails: {
+    screen: ServicesDetails,
+    navigationOptions: {
+      headerTitle: () => null,
+      headerStyle,
+      headerTintColor,
+    },
+  },
+
   MyCallbackRequests: {
     screen: MyCallbackRequests,
     navigationOptions: {
@@ -717,18 +948,18 @@ const screens = {
       headerTintColor,
     },
   },
-  SaveEarnMain: {
-    screen: SaveEarnMain,
-    navigationOptions: {
-      headerTitle: () => <Title title="Save & Earn" color="#000" />,
-    },
-  },
-  SaveEarn: {
-    screen: SaveEarn,
-    navigationOptions: {
-      headerTitle: () => <Title title="Rewards" color="#000" />,
-    },
-  },
+  // SaveEarnMain: {
+  //   screen: SaveEarnMain,
+  //   navigationOptions: {
+  //     headerTitle: () => <Title title="Save & Earn" color="#000" />,
+  //   },
+  // },
+  // SaveEarn: {
+  //   screen: SaveEarn,
+  //   navigationOptions: {
+  //     headerTitle: () => <Title title="Rewards" color="#000" />,
+  //   },
+  // },
   PersonalDetails: {
     screen: PersonalDetails,
     navigationOptions: {
@@ -1006,13 +1237,13 @@ const Loginstack = {
       headerTintColor,
     },
   },
-
   SetMPIN: {
     screen: SetMPIN,
     navigationOptions: {
       headerTitle: () => (
-        <Title title="Set Password and m-PIN" color="'#000'" />
+        <Title title="Set Password and m-PIN" color={colors.white} />
       ),
+      headerStyle: {backgroundColor: colors.background},
     },
   },
 

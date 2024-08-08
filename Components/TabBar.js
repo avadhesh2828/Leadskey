@@ -1,17 +1,65 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import {StyleSheet, Text, View, TouchableOpacity, Image} from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {colors, spacing} from '../constants/appStyles';
 import TextBox from './textBox';
 import McIcon from 'react-native-vector-icons/MaterialCommunityIcons';
+import onPressTabNavigation from '../util/navigation';
+import {deleteMyProperty, myRealestateProjects} from '../api/auth';
+import {useUserInfo} from '../contexts/userInfo';
+import ConfirmationDialog from './confirmationDialog';
 
 export default function TabBar(props) {
-  let homeColor = props.screen === 'home' ? colors.gold : '#999';
-  let walletColor = props.screen === 'wallet' ? colors.gold : '#999';
-  let helpColor = props.screen === 'help' ? colors.gold : '#999';
-  let profileColor = props.screen === 'profile' ? colors.gold : '#999';
+  let homeColor = props.screen === 'home' ? colors.primary : '#999';
+  let walletColor = props.screen === 'wallet' ? colors.primary : '#999';
+  let helpColor = props.screen === 'help' ? colors.primary : '#999';
+  let profileColor = props.screen === 'profile' ? colors.primary : '#999';
   let addPropertiesColor =
-    props.screen === 'addProperties' ? colors.gold : '#999';
+    props.screen === 'addProperties' ? colors.primary : '#999';
+
+  const [propertyData, setPropertyData] = useState([]);
+  const {user} = useUserInfo();
+  const phone = user?.mobile;
+  const mpin = user?.mpin;
+  const [showPropertyDialog, setShowPropertyDialog] = useState(false);
+
+  useEffect(() => {
+    getPropertyData();
+  }, []);
+
+  const getPropertyData = () => {
+    // setLoading(true);
+    myRealestateProjects(phone, mpin)
+      .then(data => {
+        if (data.status) {
+          // let Projects = data.responseData?.Projects || [];
+          // let reProjects = data.responseData?.Real_Estate_Project || [];
+          setPropertyData(data.responseData);
+          console.log('myRealestateProjects', data);
+          // setFilterList([...Projects, ...reProjects]);
+        }
+      })
+      .catch(er => {
+        console.log(er);
+      })
+      .finally(() => {
+        console.log('Projects finally bllock');
+        // setLoading(false);
+      });
+  };
+
+  const deleteProperties = () => {
+    setShowPropertyDialog(false);
+    props?.onAddPropertyPress.navigate('MyProperties');
+  };
+
+  const onEditProperty = () => {
+    setShowPropertyDialog(false);
+    let screen = propertyData[propertyData?.length - 1]?.property_type;
+    props?.onAddPropertyPress.navigate(screen, {
+      projectId: propertyData[propertyData?.length - 1]?.id,
+    });
+  };
 
   return (
     <View
@@ -89,7 +137,12 @@ export default function TabBar(props) {
             // borderColor: '#ddd',
             // borderWidth: 0,
           }}
-          onPress={props.onAddPropertyPress}>
+          onPress={() =>
+            propertyData.length > 0 &&
+            !propertyData[propertyData?.length - 1]?.image1
+              ? setShowPropertyDialog(true)
+              : onPressTabNavigation(props?.onAddPropertyPress, 'AddProperty')
+          }>
           <View
             style={{
               justifyContent: 'center',
@@ -163,6 +216,19 @@ export default function TabBar(props) {
           <Ionicons name="ios-person" size={24} color={profileColor} />
         </TouchableOpacity>
       </View>
+      <ConfirmationDialog
+        visible={showPropertyDialog}
+        confirmText="Complete"
+        cancelText="Delete"
+        onRequestClose={() => setShowPropertyDialog(false)}
+        title="One property pending. complete that or delete to add new one"
+        onCancel={() => {
+          deleteProperties();
+        }}
+        onConfirm={() => {
+          onEditProperty();
+        }}
+      />
     </View>
   );
 }

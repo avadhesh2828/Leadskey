@@ -61,6 +61,17 @@ export default function AgentLandingScreenItem(props) {
         shadowOpacity: 1,
         shadowRadius: 5,
       }}>
+      <Text style={[styles.hurryText, {fontSize: 14}]} numberOfLines={3}>
+        {`${item?.company_name}`}
+      </Text>
+      <Text
+        style={[
+          styles.hurryText,
+          {fontSize: 16, fontWeight: '500', marginBottom: spacing(5)},
+        ]}
+        numberOfLines={3}>
+        {`${item?.project_name} (${item?.property_type})`}
+      </Text>
       <View
         style={{
           flex: 1,
@@ -68,12 +79,12 @@ export default function AgentLandingScreenItem(props) {
         }}>
         <Image
           style={{
-            flex: 1,
-            width: '25%',
+            // flex: 1.2,
+            width: '55%',
             height: 120,
-            borderRadius: 25,
+            borderRadius: 15,
+            resizeMode: 'cover',
           }}
-          resizeMode="cover"
           source={
             item?.image1
               ? {
@@ -89,37 +100,79 @@ export default function AgentLandingScreenItem(props) {
 
             flexDirection: 'column',
           }}>
+          <Text style={[styles.hurryText]} numberOfLines={3}>
+            {item?.city_name + ',' + item?.state_name}
+          </Text>
+          <View
+            style={{
+              flexDirection: 'row',
+              justifyContent: 'flex-start',
+              alignItems: 'center',
+            }}>
+            <Text style={[styles.hurryText, {fontSize: 12}]} numberOfLines={3}>
+              {`₹`}
+            </Text>
+            <Text
+              style={[styles.hurryText, {fontSize: 16, fontWeight: '600'}]}
+              numberOfLines={3}>
+              {`${packs}`}
+            </Text>
+            <Text style={[styles.hurryText, {fontSize: 12}]} numberOfLines={3}>
+              {`(${item.property_type == 'Plots' ? 'sqyrd' : 'sqfts'})`}
+            </Text>
+          </View>
+          {/* <Text
+            style={[styles.hurryText, {fontSize: 12, fontWeight: '600'}]}
+            numberOfLines={3}>
+            {`Quantity:${item?.quantity}%`}
+          </Text> */}
+
+          <View
+            style={{
+              flexDirection: 'row',
+              justifyContent: 'flex-start',
+              alignItems: 'center',
+            }}>
+            <Text style={[styles.hurryText, {fontSize: 12, fontWeight: '600'}]}>
+              {`Commission:`}
+            </Text>
+            <Text style={[styles.hurryText, {fontSize: 16, fontWeight: '600'}]}>
+              {`${item?.broker_comm || 0}`}
+            </Text>
+            <Text style={[styles.hurryText, {fontSize: 12, fontWeight: '600'}]}>
+              {`%`}
+            </Text>
+          </View>
           <View
             style={{
               flex: 1,
-              flexDirection: 'row',
+              flexDirection: 'row-reverse',
               justifyContent: 'space-between',
               alignItems: 'center',
             }}>
-            <Text style={[styles.hurryText, {fontSize: 16}]} numberOfLines={3}>
-              {item?.project_name}
-            </Text>
-
             <TouchableOpacity
+              style={{
+                marginTop: spacing(5),
+                width: '60%',
+                borderWidth: 2,
+                borderColor: colors.gray,
+                paddingVertical: spacing(5),
+                borderRadius: spacing(10),
+                justifyContent: 'center',
+                alignItems: 'center',
+              }}
               onPress={() => {
                 props.navigation.navigate('AgentsPropertiesDetails', {
                   item: item,
                 });
               }}>
-              <Ionicons name="eye" size={30} color={colors.white} />
+              <Text
+                style={[styles.hurryText, {fontSize: 12, textAlign: 'center'}]}
+                numberOfLines={3}>
+                {'Add to sale'}
+              </Text>
             </TouchableOpacity>
           </View>
-          <Text style={[styles.hurryText, {fontSize: 14}]}>
-            {item?.property_type}
-          </Text>
-
-          <Text style={[styles.hurryText, {fontSize: 16}]} numberOfLines={3}>
-            {packs}
-          </Text>
-
-          <Text style={[styles.hurryText]} numberOfLines={3}>
-            {item?.address}
-          </Text>
         </View>
       </View>
     </View>
@@ -173,19 +226,19 @@ const styles = StyleSheet.create({
   },
   uploadContactsText: {
     fontSize: 14,
-    color: colors.gold,
+    color: colors.primary,
 
     fontWeight: '400',
     textAlign: 'center',
     alignSelf: 'center',
   },
   hurryText: {
-    fontSize: 16,
-    color: colors.white,
+    fontSize: 12,
+    color: colors.lightGray,
 
-    fontWeight: '500',
-    paddingVertical: 5,
-    width: '80%',
+    // fontWeight: '500',
+    // paddingVertical: 3,
+    // width: '80%',
   },
   cardStyle: {
     width: '85%',

@@ -134,7 +134,7 @@ const styles = StyleSheet.create({
     shadowRadius: 3,
   },
   realstateText: {
-    fontSize: 18,
+    fontSize: 16,
     color: colors.black,
 
     fontWeight: '500',

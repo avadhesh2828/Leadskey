@@ -13,7 +13,7 @@ import Toast from 'react-native-toast-message';
 import {getCategories} from '../../api/auth';
 import {Dropdown} from 'react-native-element-dropdown';
 import {colors, spacing, fontSizes} from '../../constants/appStyles';
-import ReachTextEditor from "../../Components/ReachTextEditor"
+import ReachTextEditor from '../../Components/ReachTextEditor';
 
 export default function PostProjectForm(props) {
   const {user} = useUserInfo();
@@ -118,19 +118,25 @@ export default function PostProjectForm(props) {
             <View
               style={{
                 // flexDirection: 'row',
-                justifyContent: "center",
-                alignItems: "flex-start",
+                justifyContent: 'center',
+                alignItems: 'flex-start',
                 marginBottom: spacing(20),
               }}>
-              <View style={{flex: 1,alignItems:"flex-start",marginBottom:spacing(5)}}>
+              <View
+                style={{
+                  flex: 1,
+                  alignItems: 'flex-start',
+                  marginBottom: spacing(5),
+                }}>
                 <TextBox>Category Name</TextBox>
               </View>
-              <View style={{flex: 1,width:"100%"}}>
+              <View style={{flex: 1, width: '100%'}}>
                 <Dropdown
                   style={[styles.dropdown, isFocus && {borderColor: 'black'}]}
-                  placeholderStyle={styles.placeholderStyle}
-                  selectedTextStyle={styles.selectedTextStyle}
-                  inputSearchStyle={styles.inputSearchStyle}
+                  placeholderStyle={{color: colors.background}}
+                  selectedTextStyle={{color: colors.background}}
+                  inputSearchStyle={{color: colors.background}}
+                  itemTextStyle={{color: colors.background}}
                   iconStyle={styles.iconStyle}
                   data={CategoryData}
                   search
@@ -155,10 +161,10 @@ export default function PostProjectForm(props) {
                 alignItems: 'flex-start',
                 marginBottom: spacing(20),
               }}>
-              <View style={{flex: 1,marginBottom:spacing(5)}}>
+              <View style={{flex: 1, marginBottom: spacing(5)}}>
                 <TextBox>Project Name</TextBox>
               </View>
-              <View style={{flex: 1,width:"100%"}}>
+              <View style={{flex: 1, width: '100%'}}>
                 <TextInput
                   selectionColor={colors.primary}
                   placeholder="Enter Project Name"
@@ -178,10 +184,10 @@ export default function PostProjectForm(props) {
                 alignItems: 'flex-start',
                 marginBottom: spacing(20),
               }}>
-              <View style={{flex: 1,marginBottom:spacing(5)}}>
+              <View style={{flex: 1, marginBottom: spacing(5)}}>
                 <TextBox>Company Name</TextBox>
               </View>
-              <View style={{flex: 1,width:"100%"}}>
+              <View style={{flex: 1, width: '100%'}}>
                 <TextInput
                   selectionColor={colors.primary}
                   placeholder="Enter Company Name"
@@ -201,10 +207,10 @@ export default function PostProjectForm(props) {
                 alignItems: 'flex-start',
                 marginBottom: spacing(20),
               }}>
-              <View style={{flex: 1,marginBottom:spacing(5)}}>
+              <View style={{flex: 1, marginBottom: spacing(5)}}>
                 <TextBox>Established Year</TextBox>
               </View>
-              <View style={{flex: 1,width:"100%"}}>
+              <View style={{flex: 1, width: '100%'}}>
                 <TextInput
                   selectionColor={colors.primary}
                   placeholder="Enter Established Year"
@@ -225,10 +231,10 @@ export default function PostProjectForm(props) {
                 alignItems: 'flex-start',
                 marginBottom: spacing(20),
               }}>
-              <View style={{flex: 1,marginBottom:spacing(5)}}>
+              <View style={{flex: 1, marginBottom: spacing(5)}}>
                 <TextBox>Website</TextBox>
               </View>
-              <View style={{flex: 1,width:"100%"}}>
+              <View style={{flex: 1, width: '100%'}}>
                 <TextInput
                   selectionColor={colors.primary}
                   placeholder="Enter Website Link"
@@ -249,10 +255,10 @@ export default function PostProjectForm(props) {
                 alignItems: 'flex-start',
                 marginBottom: spacing(20),
               }}>
-              <View style={{flex: 1,marginBottom:spacing(5)}}>
+              <View style={{flex: 1, marginBottom: spacing(5)}}>
                 <TextBox>Android App Link</TextBox>
               </View>
-              <View style={{flex: 1,width:"100%"}}>
+              <View style={{flex: 1, width: '100%'}}>
                 <TextInput
                   selectionColor={colors.primary}
                   placeholder="Enter Android App Link"
@@ -273,10 +279,10 @@ export default function PostProjectForm(props) {
                 alignItems: 'flex-start',
                 marginBottom: spacing(20),
               }}>
-              <View style={{flex: 1,marginBottom:spacing(5)}}>
+              <View style={{flex: 1, marginBottom: spacing(5)}}>
                 <TextBox>IOS App Link</TextBox>
               </View>
-              <View style={{flex: 1,width:"100%"}}>
+              <View style={{flex: 1, width: '100%'}}>
                 <TextInput
                   selectionColor={colors.primary}
                   placeholder="Enter IOS App Link"
@@ -297,10 +303,10 @@ export default function PostProjectForm(props) {
                 alignItems: 'flex-start',
                 marginBottom: spacing(20),
               }}>
-              <View style={{flex: 1,marginBottom:spacing(5)}}>
+              <View style={{flex: 1, marginBottom: spacing(5)}}>
                 <TextBox>Youtube Link</TextBox>
               </View>
-              <View style={{flex: 1,width:"100%"}}>
+              <View style={{flex: 1, width: '100%'}}>
                 <TextInput
                   selectionColor={colors.primary}
                   placeholder="Enter Youtube Link"
@@ -321,10 +327,10 @@ export default function PostProjectForm(props) {
                 alignItems: 'flex-start',
                 marginBottom: spacing(20),
               }}>
-              <View style={{flex: 1,marginBottom:spacing(5)}}>
+              <View style={{flex: 1, marginBottom: spacing(5)}}>
                 <TextBox>Facebook Link</TextBox>
               </View>
-              <View style={{flex: 1,width:"100%"}}>
+              <View style={{flex: 1, width: '100%'}}>
                 <TextInput
                   selectionColor={colors.primary}
                   placeholder="Enter Facebook Link"
@@ -345,10 +351,10 @@ export default function PostProjectForm(props) {
                 alignItems: 'flex-start',
                 marginBottom: spacing(20),
               }}>
-              <View style={{flex: 1,marginBottom:spacing(5)}}>
+              <View style={{flex: 1, marginBottom: spacing(5)}}>
                 <TextBox>Twitter Link</TextBox>
               </View>
-              <View style={{flex: 1,width:"100%"}}>
+              <View style={{flex: 1, width: '100%'}}>
                 <TextInput
                   selectionColor={colors.primary}
                   placeholder="Enter Twitter Link"
@@ -369,10 +375,10 @@ export default function PostProjectForm(props) {
                 alignItems: 'flex-start',
                 marginBottom: spacing(20),
               }}>
-              <View style={{flex: 1,marginBottom:spacing(5)}}>
+              <View style={{flex: 1, marginBottom: spacing(5)}}>
                 <TextBox>LinkedIn Link</TextBox>
               </View>
-              <View style={{flex: 1,width:"100%"}}>
+              <View style={{flex: 1, width: '100%'}}>
                 <TextInput
                   selectionColor={colors.primary}
                   placeholder="Enter LinkedIn Link"
@@ -393,10 +399,10 @@ export default function PostProjectForm(props) {
                 alignItems: 'flex-start',
                 marginBottom: spacing(20),
               }}>
-              <View style={{flex: 1,marginBottom:spacing(5)}}>
+              <View style={{flex: 1, marginBottom: spacing(5)}}>
                 <TextBox>Google Business Page</TextBox>
               </View>
-              <View style={{flex: 1,width:"100%"}}>
+              <View style={{flex: 1, width: '100%'}}>
                 <TextInput
                   selectionColor={colors.primary}
                   placeholder="Enter Google Business Page"
@@ -416,68 +422,72 @@ export default function PostProjectForm(props) {
                 alignItems: 'flex-start',
                 marginBottom: spacing(20),
               }}>
-              <View style={{flex: 1,marginBottom:spacing(5)}}>
+              <View style={{flex: 1, marginBottom: spacing(5)}}>
                 <TextBox>Description</TextBox>
               </View>
-              <View style={{flex: 1,width:"100%"}}>
-              <ReachTextEditor/>
+              <View style={{flex: 1, width: '100%'}}>
+                <ReachTextEditor />
               </View>
-              </View>
-            <View style={{justifyContent:"center",alignItems:"center"}}>
-            {isSubmit ? (
-        <View
-          style={{
-            justifyContent: 'center',
-            alignItems: 'center',
-            alignSelf: 'center',
-            backgroundColor: 'white',
-            borderColor: '#ddd',
-            // borderWidth: 1,
-            borderRadius: 25,
-            width: '90%',
-            height: 40,
-            marginVertical: 20,
-            marginTop: 20,
-            // position: 'absolute',
-            // bottom: 0,
-          }}>
-          <Loader large />
-        </View>
-      ) : (
-        <TouchableOpacity
-          style={{
-            backgroundColor: isSubmit ? colors.gray : colors.primary,
-            borderColor: '#ddd',
-            // borderWidth: 1,
-            borderRadius: 25,
-            width: '90%',
-            height: 40,
-            marginVertical: 20,
-            marginTop: 20,
-            // position: 'absolute',
-            // bottom: 0,
-          }}
-          onPress={() => onPressSubmit()}
-          disabled={isSubmit}>
-          <View
-            style={{
-              justifyContent: 'center',
-              alignItems: 'center',
-              alignSelf: 'center',
-              // borderWidth: 1,
-              flex: 1,
-            }}>
-            <TextBox style={{fontSize: 18, fontWeight: 'bold', color: colors.white}}>
-              Save
-            </TextBox>
-          </View>
-        </TouchableOpacity>
-      )}
+            </View>
+            <View style={{justifyContent: 'center', alignItems: 'center'}}>
+              {isSubmit ? (
+                <View
+                  style={{
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    alignSelf: 'center',
+                    backgroundColor: 'white',
+                    borderColor: '#ddd',
+                    // borderWidth: 1,
+                    borderRadius: 25,
+                    width: '90%',
+                    height: 40,
+                    marginVertical: 20,
+                    marginTop: 20,
+                    // position: 'absolute',
+                    // bottom: 0,
+                  }}>
+                  <Loader large />
+                </View>
+              ) : (
+                <TouchableOpacity
+                  style={{
+                    backgroundColor: isSubmit ? colors.gray : colors.primary,
+                    borderColor: '#ddd',
+                    // borderWidth: 1,
+                    borderRadius: 25,
+                    width: '90%',
+                    height: 40,
+                    marginVertical: 20,
+                    marginTop: 20,
+                    // position: 'absolute',
+                    // bottom: 0,
+                  }}
+                  onPress={() => onPressSubmit()}
+                  disabled={isSubmit}>
+                  <View
+                    style={{
+                      justifyContent: 'center',
+                      alignItems: 'center',
+                      alignSelf: 'center',
+                      // borderWidth: 1,
+                      flex: 1,
+                    }}>
+                    <TextBox
+                      style={{
+                        fontSize: 18,
+                        fontWeight: 'bold',
+                        color: colors.white,
+                      }}>
+                      Save
+                    </TextBox>
+                  </View>
+                </TouchableOpacity>
+              )}
             </View>
           </View>
         </ScrollView>
       )}
-      
     </View>
   );
 }
@@ -521,18 +531,18 @@ const styles = StyleSheet.create({
     height: 20,
   },
   inputSearchStyle: {
-    height:spacing(40),
+    height: spacing(40),
     fontSize: 16,
   },
   textInput: {
-    paddingHorizontal:spacing(20),
-    borderRadius:spacing(10),
+    paddingHorizontal: spacing(20),
+    borderRadius: spacing(10),
     backgroundColor: 'white',
-    borderWidth:spacing(2),
-    fontSize:fontSizes.body3,
+    borderWidth: spacing(2),
+    fontSize: fontSizes.body3,
     borderColor: '#E5E5E5',
-    textAlign: "left",
+    textAlign: 'left',
     color: colors.black,
-    padding:spacing(5),
+    padding: spacing(5),
   },
 });

@@ -40,53 +40,59 @@ export default function ProfileExpert(props) {
   const [about_me, setAbout_me] = useState('');
   const [image, setImage] = useState(null);
 
-
   const [isFocus, setIsFocus] = useState(false);
-  const [ProjectCategoryData,setProjectCategoryData]=useState([{project_name:'Playing chess',},{project_name:'listing songs',},]);
-  const [project_id,setProject_id]=useState(null);
+  const [ProjectCategoryData, setProjectCategoryData] = useState([
+    {project_name: 'Playing chess'},
+    {project_name: 'listing songs'},
+  ]);
+  const [project_id, setProject_id] = useState(null);
 
+  const items = [
+    {
+      id: '92iijs7yta',
+      name: 'Ondo',
+    },
+    {
+      id: 'a0s0a8ssbsd',
+      name: 'Ogun',
+    },
+    {
+      id: '16hbajsabsd',
+      name: 'Calabar',
+    },
+    {
+      id: 'nahs75a5sg',
+      name: 'Lagos',
+    },
+    {
+      id: '667atsas',
+      name: 'Maiduguri',
+    },
+    {
+      id: 'hsyasajs',
+      name: 'Anambra',
+    },
+    {
+      id: 'djsjudksjd',
+      name: 'Benue',
+    },
+    {
+      id: 'sdhyaysdj',
+      name: 'Kaduna',
+    },
+    {
+      id: 'suudydjsjd',
+      name: 'Abuja',
+    },
+  ];
 
+  const [selectedItems, setSelectedItems] = useState([]);
 
+  const onSelectedItemsChange = selectedItems => {
+    setSelectedItems(selectedItems);
+  };
 
-  const items = [{
-    id: '92iijs7yta',
-    name: 'Ondo'
-  }, {
-    id: 'a0s0a8ssbsd',
-    name: 'Ogun'
-  }, {
-    id: '16hbajsabsd',
-    name: 'Calabar'
-  }, {
-    id: 'nahs75a5sg',
-    name: 'Lagos'
-  }, {
-    id: '667atsas',
-    name: 'Maiduguri'
-  }, {
-    id: 'hsyasajs',
-    name: 'Anambra'
-  }, {
-    id: 'djsjudksjd',
-    name: 'Benue'
-  }, {
-    id: 'sdhyaysdj',
-    name: 'Kaduna'
-  }, {
-    id: 'suudydjsjd',
-    name: 'Abuja'
-    }
-];
-
-const [selectedItems,setSelectedItems]=useState([]);
-
-const  onSelectedItemsChange = selectedItems => {
-  setSelectedItems(selectedItems);
-};
-
-
-
-  const pickSingle = (cropit, circular = false,  mediaType) => {
+  const pickSingle = (cropit, circular = false, mediaType) => {
     ImagePicker.openPicker({
       width: 500,
       height: 500,
@@ -105,9 +111,8 @@ const  onSelectedItemsChange = selectedItems => {
     })
       .then(image => {
         console.log('received image', image);
-        
-          setImage(image);
-        
+
+        setImage(image);
       })
       .catch(e => {
         console.log(e);
@@ -139,32 +144,38 @@ const  onSelectedItemsChange = selectedItems => {
             // height: 100,
             // overflow: 'hidden',
           }}>
-            <View style={{borderRadius:10 ,borderWidth:1,borderColor:colors.primary,width:120,height:120,justifyContent:"center"}}>
-          <Image
+          <View
             style={{
-              width: 100,
-              height: 100,
-              resizeMode: 'center',
-              alignSelf: 'center',
-            }}
-            source={{uri: `${image?.path}`}}
-            // source={require('../../assets/logo.png')}
-          />
-          <TouchableOpacity  style={{position:"absolute",bottom:-15,right:-15}} onPress={() => {
+              borderRadius: 10,
+              borderWidth: 1,
+              borderColor: colors.primary,
+              width: 120,
+              height: 120,
+              justifyContent: 'center',
+            }}>
+            <Image
+              style={{
+                width: 100,
+                height: 100,
+                resizeMode: 'center',
+                alignSelf: 'center',
+              }}
+              source={{uri: `${image?.path}`}}
+              // source={require('../../assets/logo.png')}
+            />
+            <TouchableOpacity
+              style={{position: 'absolute', bottom: -15, right: -15}}
+              onPress={() => {
                 pickSingle(true, true, false);
-              }}><Ionicons name="camera" size={40} color={colors.primary} /></TouchableOpacity>
+              }}>
+              <Ionicons name="camera" size={40} color={colors.primary} />
+            </TouchableOpacity>
           </View>
         </View>
         <View style={styles.ViewStyle}>
-        {/* <View style={[styles.ViewStyle2,{width:SCREEN_WIDTH-100}]}> */}
-        
+          {/* <View style={[styles.ViewStyle2,{width:SCREEN_WIDTH-100}]}> */}
 
-
-        {/* </View> */}
-
-
-
-
+          {/* </View> */}
 
           <View style={styles.ViewStyle2}>
             <Text style={styles.TextStyle}>Name :</Text>
@@ -222,7 +233,7 @@ const  onSelectedItemsChange = selectedItems => {
               value={location}
             />
           </View>
-          
+
           <View style={styles.ViewStyle2}>
             <Text style={styles.TextStyle}>Qualification :</Text>
             <TextInput
@@ -401,38 +412,54 @@ const  onSelectedItemsChange = selectedItems => {
               Select Skills Below
             </Text>
             <MultiSelect
-          hideTags
-          items={items}
-          uniqueKey="id"
-          // ref={(component) => { this.multiSelect = component }}
-          onSelectedItemsChange={onSelectedItemsChange}
-          selectedItems={selectedItems}
-          // styleMainWrapper={{backgroundColor:colors.gold,width:SCREEN_WIDTH-60}}
-          styleDropdownMenu={{backgroundColor:colors.red,borderColor:colors.primary,width:SCREEN_WIDTH-60,marginLeft:19,borderWidth:1}}
-          styleDropdownMenuSubsection={{backgroundColor:colors.background2,borderColor:colors.primary,paddingHorizontal:2,width:SCREEN_WIDTH-160}}
-          
-          styleListContainer={{backgroundColor:colors.background2,height:150}}
-          selectText="Selected Skills"
-          searchInputPlaceholderText="Search Skills..."
-          onChangeInput={ (text)=> console.log(text)}
-          altFontFamily="ProximaNova-Light"
-          tagRemoveIconColor="#CCC"
-          tagBorderColor="#CCC"
-          fixedHeight={true}
-          tagTextColor="#CCC"
-          selectedItemTextColor={colors.primary}
-          selectedItemIconColor={colors.primary}
-          itemTextColor={colors.white}
-          
-          displayKey="name"
-          searchInputStyle={{ color:colors.black}}
-          submitButtonColor={colors.primary}
-          submitButtonText="Submit"
-          style={{backgroundColor:colors.background2}}
-        />
-            <View style={{width:'100%',justifyContent:'center',alignItems:'center'}}>
-              
-            {/* <Dropdown
+              hideTags
+              items={items}
+              uniqueKey="id"
+              // ref={(component) => { this.multiSelect = component }}
+              onSelectedItemsChange={onSelectedItemsChange}
+              selectedItems={selectedItems}
+              // styleMainWrapper={{backgroundColor:colors.primary,width:SCREEN_WIDTH-60}}
+              styleDropdownMenu={{
+                backgroundColor: colors.red,
+                borderColor: colors.primary,
+                width: SCREEN_WIDTH - 60,
+                marginLeft: 19,
+                borderWidth: 1,
+              }}
+              styleDropdownMenuSubsection={{
+                backgroundColor: colors.background2,
+                borderColor: colors.primary,
+                paddingHorizontal: 2,
+                width: SCREEN_WIDTH - 160,
+              }}
+              styleListContainer={{
+                backgroundColor: colors.background2,
+                height: 150,
+              }}
+              selectText="Selected Skills"
+              searchInputPlaceholderText="Search Skills..."
+              onChangeInput={text => console.log(text)}
+              altFontFamily="ProximaNova-Light"
+              tagRemoveIconColor="#CCC"
+              tagBorderColor="#CCC"
+              fixedHeight={true}
+              tagTextColor="#CCC"
+              selectedItemTextColor={colors.primary}
+              selectedItemIconColor={colors.primary}
+              itemTextColor={colors.white}
+              displayKey="name"
+              searchInputStyle={{color: colors.black}}
+              submitButtonColor={colors.primary}
+              submitButtonText="Submit"
+              style={{backgroundColor: colors.background2}}
+            />
+            <View
+              style={{
+                width: '100%',
+                justifyContent: 'center',
+                alignItems: 'center',
+              }}>
+              {/* <Dropdown
                   style={[styles.dropdown, isFocus && {borderColor: 'blue'}]}
                   placeholderStyle={styles.placeholderStyle}
                   selectedTextStyle={styles.selectedTextStyle}
@@ -453,7 +480,7 @@ const  onSelectedItemsChange = selectedItems => {
                     setIsFocus(false);
                   }}
                 /> */}
-                </View>
+            </View>
           </View>
           <View style={[styles.ViewStyle2, {flexDirection: 'column'}]}>
             <Text style={[styles.TextStyle, {width: SCREEN_WIDTH - 60}]}>
@@ -540,11 +567,11 @@ const styles = StyleSheet.create({
     paddingVertical: spacing(5),
     fontSize: 16,
     textAlign: 'left',
-    marginHorizontal:spacing(20),
+    marginHorizontal: spacing(20),
   },
   TextInputStyle: {
-    marginHorizontal:spacing(20),
-    marginVertical:spacing(3),
+    marginHorizontal: spacing(20),
+    marginVertical: spacing(3),
     paddingVertical: spacing(5),
     paddingHorizontal: spacing(20),
     borderRadius: spacing(5),
@@ -555,27 +582,26 @@ const styles = StyleSheet.create({
     width: (10 * SCREEN_WIDTH) / 10 - 60,
   },
   container: {
-    backgroundColor:colors.white,
+    backgroundColor: colors.white,
     // padding: 16,
-   
   },
   dropdown: {
     // height: 50,
-    borderColor:colors.primary,
+    borderColor: colors.primary,
     borderWidth: 1,
     borderRadius: 8,
     paddingHorizontal: 8,
-    width:SCREEN_WIDTH-60,
+    width: SCREEN_WIDTH - 60,
     // alignSelf:'center',
     // justifyContent:'center',
-    marginLeft:-20,
+    marginLeft: -20,
   },
   icon: {
     marginRight: 5,
   },
   label: {
     position: 'absolute',
-    backgroundColor:colors.white,
+    backgroundColor: colors.white,
     left: 22,
     top: 8,
     zIndex: 999,
@@ -584,11 +610,11 @@ const styles = StyleSheet.create({
   },
   placeholderStyle: {
     fontSize: 16,
-    color:colors.white,
+    color: colors.white,
   },
   selectedTextStyle: {
     fontSize: 16,
-    color:colors.white,
+    color: colors.white,
   },
   iconStyle: {
     width: 20,

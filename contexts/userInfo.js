@@ -58,7 +58,8 @@ const UserInfoProvider = props => {
       const parsedRecord = JSON.parse(recordData);
       setCallRecording(parsedRecord);
     }
-  };onLogin
+  };
+  onLogin;
 
   const onCall = data => {
     setIsRecording(true);

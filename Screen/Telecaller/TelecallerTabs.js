@@ -8,6 +8,7 @@ import {
   ScrollView,
   TouchableOpacity,
   Linking,
+  Pressable,
 } from 'react-native';
 import TabBar from '../../Components/TabBar';
 import {NavigationActions, StackActions} from 'react-navigation';
@@ -21,7 +22,7 @@ import {
 } from '../../constants/appStyles';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
-import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import MCIcon from 'react-native-vector-icons/MaterialIcons';
 import FeatherIcon from 'react-native-vector-icons/Feather';
 import {Shadow} from 'react-native-shadow-2';
 import ConfirmationDialog from '../../Components/confirmationDialog';
@@ -217,6 +218,14 @@ export default function TelecallerTabs(props) {
                           ? walletDetails?.wallet_balance
                           : '0'}
                       </TextBox>
+                      <Pressable
+                        onPress={() => props.navigation.navigate('Wallet')}>
+                        <MCIcon
+                          name="arrow-right"
+                          size={30}
+                          color={colors.green}
+                        />
+                      </Pressable>
                     </View>
                   </View>
                   <Image
@@ -235,7 +244,7 @@ export default function TelecallerTabs(props) {
                       justifyContent: 'center',
                       alignItems: 'center',
                     }}>
-                    <TextBox style={styles.lableText}>Earned</TextBox>
+                    <TextBox style={styles.lableText}>Total Earnings</TextBox>
                     <View style={{flexDirection: 'row', alignItems: 'center'}}>
                       <TextBox style={styles.priceText}>
                         ₹{' '}
@@ -243,6 +252,22 @@ export default function TelecallerTabs(props) {
                           ? walletDetails?.total_earnings?.earnings
                           : '0'}
                       </TextBox>
+
+                      <Pressable
+                        onPress={() =>
+                          props.navigation.navigate('TelecallerEarnings')
+                        }>
+                        <MCIcon
+                          name="arrow-right"
+                          size={30}
+                          color={colors.green}
+                        />
+                      </Pressable>
+                      <View
+                        style={{
+                          flexDirection: 'row',
+                          alignItems: 'center',
+                        }}></View>
                     </View>
                   </View>
                 </View>
@@ -300,9 +325,9 @@ export default function TelecallerTabs(props) {
                   style={{
                     width: spacing(40),
                     height: spacing(40),
-                    tintColor: colors.gold,
+                    tintColor: colors.primary,
                   }}
-                  // resizeMode="contain"
+                  resizeMode="contain"
                   source={require('../../assets/icon_images/properties.png')}
                 />
 
@@ -322,40 +347,19 @@ export default function TelecallerTabs(props) {
                   props.navigation.navigate('TelecallerRequest');
                 }}>
                 <Image
-                  style={styles.imageStyle}
-                  // resizeMode="contain"
+                  style={{
+                    width: spacing(30),
+                    height: spacing(30),
+                    tintColor: colors.primary,
+                  }}
+                  resizeMode="contain"
                   source={require('../../assets/icon_images/icon12.png')}
                 />
                 <TextBox style={styles.lableText}>Requests</TextBox>
               </TouchableOpacity>
             </Shadow>
           </View>
-          <View style={styles.itemContainer}>
-            <Shadow
-              distance={4}
-              startColor={'#fff7'}
-              // endColor={'#fff0'}
-              offset={[0, 0]}>
-              <TouchableOpacity
-                activeOpacity={0.9}
-                style={styles.touchStyle}
-                onPress={() => {
-                  props.navigation.navigate('TelecallerEarnings');
-                }}>
-                {/* <FontAwesome5
-                  name="money-bill"
-                  color={colors.primary}
-                  size={35}
-                /> */}
-                <TextBox style={styles.iconText}>₹</TextBox>
-                <TextBox style={styles.lableText}>Earnings</TextBox>
-              </TouchableOpacity>
-            </Shadow>
 
-            <View style={styles.touchAcceptStyle} />
-
-            <View style={styles.touchAcceptStyle} />
-          </View>
           {/* <View style={styles.itemContainer}>
             <Shadow
               distance={4}
@@ -430,8 +434,10 @@ export default function TelecallerTabs(props) {
                   }}
                   // onPress={() => props.navigation.navigate('PublisherTabs')}
                 >
-                  <View style={styles.languageTab}>
-                    <Text style={styles.tochLabel}>?</Text>
+                  <View style={[styles.languageTab, {color: colors.gray}]}>
+                    <Text style={[styles.tochLabel, {color: colors.gray}]}>
+                      Discuss Property
+                    </Text>
                   </View>
                 </TouchableOpacity>
               </View>
@@ -454,35 +460,51 @@ export default function TelecallerTabs(props) {
                     style={{
                       width: 30,
                       height: 30,
-                      tintColor: colors.gold,
+                      tintColor: colors.primary,
                       marginLeft: spacing(10),
                     }}
                     resizeMode="contain"
                     source={require('../../assets/icon_images/directory.png')}
                   />
                 </TouchableOpacity>
-                <TouchableOpacity
-                  // activeOpacity={0.9}
-                  // style={styles.touchAcceptStyle}
-                  onPress={() => {
-                    getCallTelecallerAccept(item);
+                <View
+                  style={{
+                    // flex: 1,
+                    flexDirection: 'row',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    padding: 5,
+                    // marginTop: spacing(15),
+                    borderWidth: 1,
+                    borderColor: colors.gray,
+                    borderRadius: 10,
                   }}>
-                  <FeatherIcon
-                    name="phone-call"
-                    color={colors.green}
-                    size={20}
-                  />
-                  {/* <Text style={[styles.lableText,{fontSize:10}]}>Accepted Calls</Text> */}
-                </TouchableOpacity>
-                <TouchableOpacity
-                  // activeOpacity={0.9}
-                  // style={styles.touchAcceptStyle}
-                  onPress={() => {
-                    getCallTelecallerDispute(item);
-                  }}>
-                  <FeatherIcon color={colors.red} name="phone" size={20} />
-                  {/* <Text style={[styles.lableText,{fontSize:10}]}>Disputes</Text> */}
-                </TouchableOpacity>
+                  <TouchableOpacity
+                    // activeOpacity={0.9}
+                    // style={styles.touchAcceptStyle}
+                    onPress={() => {
+                      getCallTelecallerAccept(item);
+                    }}>
+                    <FeatherIcon name="plus" color={colors.green} size={15} />
+                    {/* <Text style={[styles.lableText,{fontSize:10}]}>Accepted Calls</Text> */}
+                  </TouchableOpacity>
+                  <Text
+                    style={[
+                      styles.tochLabel,
+                      {color: colors.gray, marginHorizontal: spacing(10)},
+                    ]}>
+                    Reports
+                  </Text>
+                  <TouchableOpacity
+                    // activeOpacity={0.9}
+                    // style={styles.touchAcceptStyle}
+                    onPress={() => {
+                      getCallTelecallerDispute(item);
+                    }}>
+                    <FeatherIcon color={colors.red} name="minus" size={15} />
+                    {/* <Text style={[styles.lableText,{fontSize:10}]}>Disputes</Text> */}
+                  </TouchableOpacity>
+                </View>
                 <TouchableOpacity
                   style={[styles.startCallTab]}
                   onPress={() =>
@@ -598,9 +620,7 @@ export default function TelecallerTabs(props) {
           onhelpPress={() =>
             onPressTabNavigation(props.navigation, 'Dashboard')
           }
-          onAddPropertyPress={() =>
-            onPressTabNavigation(props.navigation, 'AddProperty')
-          }
+          onAddPropertyPress={props.navigation}
         />
       </View>
       <ConfirmationDialog
@@ -679,19 +699,19 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   languageTab: {
-    backgroundColor: colors.background,
+    // backgroundColor: colors.background,
     borderRadius: 30,
     paddingHorizontal: 20,
     paddingVertical: 5,
-    // width: 70,
-    // height: 50,
+    borderWidth: 1,
+    borderColor: colors.gray,
 
-    borderColor: colors.black,
-    borderWidth: spacing(0.3),
-    shadowColor: colors.background3,
-    shadowOffset: {width: 2, height: 2},
-    shadowOpacity: 0.8,
-    shadowRadius: 3,
+    // borderColor: colors.black,
+    // borderWidth: spacing(0.3),
+    // shadowColor: colors.background3,
+    // shadowOffset: {width: 2, height: 2},
+    // shadowOpacity: 0.8,
+    // shadowRadius: 3,
   },
   startCallTab: {
     flexDirection: 'row',
@@ -710,7 +730,7 @@ const styles = StyleSheet.create({
   },
   telecallerTest: {
     fontSize: 18,
-    color: colors.primaryLight,
+    color: colors.primary,
 
     fontWeight: '500',
     width: '90%',

@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">Leads Key</string>
+    <string moduleConfig="true" name="CodePushDeploymentKey">zZXbq-UB2WP1i1uBMDuEgwZjgHTPQ8U0EpWMd</string>
 </resources>

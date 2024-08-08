@@ -308,6 +308,10 @@ export default function MarketingCall(props) {
             title={'Select Customer Feedback'}
             placeholder={'Select'}
             value={feedback}
+            placeholderStyle={{color: colors.background}}
+            selectedTextStyle={{color: colors.background}}
+            inputSearchStyle={{color: colors.background}}
+            itemTextStyle={{color: colors.background}}
             onChange={value => {
               setFeedback(value?.value);
               // if (value?.value == 0) {

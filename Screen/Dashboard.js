@@ -15,11 +15,14 @@ import {
   agentsSubscriptionFee,
   checkAgentsSubscription,
   checkPublisherStatus,
+  deleteMyProperty,
+  getAdvertisementByPage,
   getAuthAgentEnquiries,
   getInvestmentEarings,
   getProfileAgentStatus,
   getTelecallerProfile,
   getYoutubeVideoList,
+  myRealestateProjects,
 } from '../api/auth';
 import {useUserInfo} from '../contexts/userInfo';
 import {
@@ -42,6 +45,8 @@ import Loader from '../Components/loader';
 import {ActivityIndicator} from 'react-native-paper';
 import PopupView from '../Components/popup';
 import PacksDialog from '../Components/packsDialog';
+import MyCarouselImage from '../Components/ParallaxImageSlider/imageSlider';
+import {Toast} from 'react-native-toast-message/lib/src/Toast';
 
 export default function Dashboard(props) {
   const {user} = useUserInfo();
@@ -168,6 +173,32 @@ export default function Dashboard(props) {
   const [pay_type, setPay_type] = useState(1);
   const [packs, setPacks] = useState([]);
   const [loadingPacks, setLoadingPacks] = useState(false);
+  const [adsList, setAdsList] = useState([]);
+  const [propertyData, setPropertyData] = useState([]);
+  const [showPropertyDialog, setShowPropertyDialog] = useState(false);
+
+  useEffect(() => {
+    setLoadingPage(true);
+    getAdvertisementByPage({
+      page_id: 5,
+    })
+      .then(data => {
+        if (data?.status) {
+          setAdsList(data?.responseData);
+          // setFatherName(data.responseData.father_name);
+          // setEmail(data.responseData.email);
+          // setAddress(data.responseData.address);
+          console.log('Youtube Video of user ', data);
+        }
+      })
+      .catch(er => {
+        console.log('Error', er);
+      })
+      .finally(() => {
+        console.log('Youtube Video finally bllock');
+        setLoadingPage(false);
+      });
+  }, []);
 
   useEffect(() => {
     checkPublisherProfileStatus();
@@ -213,6 +244,31 @@ export default function Dashboard(props) {
         setLoadingPage(false);
       });
   }, []);
+
+  useEffect(() => {
+    getData();
+  }, []);
+
+  const getData = () => {
+    setLoadingPage(true);
+    myRealestateProjects(phone, mpin)
+      .then(data => {
+        if (data.status) {
+          // let Projects = data.responseData?.Projects || [];
+          // let reProjects = data.responseData?.Real_Estate_Project || [];
+          setPropertyData(data.responseData);
+          console.log('myRealestateProjects', data);
+          // setFilterList([...Projects, ...reProjects]);
+        }
+      })
+      .catch(er => {
+        console.log(er);
+      })
+      .finally(() => {
+        console.log('Projects finally bllock');
+        setLoadingPage(false);
+      });
+  };
 
   const onPressNavigation = screenName => {
     props.navigation.dispatch(
@@ -281,14 +337,13 @@ export default function Dashboard(props) {
     setLoadingPage(true);
     getProfileAgentStatus(phone, mpin)
       .then(data => {
-        console.log('profile', data);
         if (data.status) {
           if (data?.responseData?.auth_agent_profile_done === 1) {
             onChangePop(1, true);
+            checkAgentsSubscriptionDetails();
           } else {
             onChangePop(1, false);
           }
-          checkAgentsSubscriptionDetails();
         }
       })
       .catch(er => {
@@ -436,6 +491,21 @@ export default function Dashboard(props) {
     setIndex(index);
     setVisible(true);
   };
+
+  const deleteProperties = () => {
+    setShowPropertyDialog(false);
+    props?.navigation.navigate('MyProperties');
+  };
+
+  const onEditProperty = () => {
+    setVisible(false);
+    setShowPropertyDialog(false);
+    let screen = propertyData[propertyData?.length - 1]?.property_type;
+    props.navigation.navigate(screen, {
+      projectId: propertyData[propertyData?.length - 1]?.id,
+    });
+  };
+
   return (
     <>
       {loadingPage ? (
@@ -660,13 +730,14 @@ export default function Dashboard(props) {
                       {!selectedPopup[index]?.active ? (
                         allLoginTab.length - 1 === index ? null : (
                           <TextBox
-                            style={{color: colors.goldLight, marginLeft: 10}}
+                            style={{color: colors.primary, marginLeft: 10}}
                             textAlign="right">
                             {'Complete Profile to access'}
                           </TextBox>
                         )
                       ) : null}
                     </View>
+
                     <View
                       style={{
                         flex: 1,
@@ -716,7 +787,7 @@ export default function Dashboard(props) {
                 borderRadius: spacing(20),
               }}>
               {console.log('videoList', videoList)}
-              <MyCarousel videoList={videoList} />
+              {!loadingPage ? <MyCarouselImage adsList={adsList} /> : null}
             </View>
           </ScrollView>
           <PopupView
@@ -729,6 +800,11 @@ export default function Dashboard(props) {
               onRequestClose={value => setVisible(value)}
               selectedPopup={selectedPopup}
               itemIndex={index}
+              props={props}
+              propertyData={propertyData}
+              deleteProperties={deleteProperties}
+              showPropertyDialog={showPropertyDialog}
+              setShowPropertyDialog={value => setShowPropertyDialog(value)}
             />
           </PopupView>
         </View>
@@ -752,6 +828,19 @@ export default function Dashboard(props) {
         }}
         navigation={props.navigation}
       />
+      <ConfirmationDialog
+        visible={showPropertyDialog}
+        confirmText="Complete"
+        cancelText="Delete"
+        onRequestClose={() => setShowPropertyDialog(false)}
+        title="One property pending. complete that or delete to add new one"
+        onCancel={() => {
+          deleteProperties();
+        }}
+        onConfirm={() => {
+          onEditProperty();
+        }}
+      />
     </>
   );
 }
@@ -762,6 +851,11 @@ export const PopupList = ({
   onRequestClose,
   selectedPopup,
   itemIndex,
+  props,
+  propertyData,
+  showPropertyDialog,
+  setShowPropertyDialog,
+  deleteProperties,
 }) => {
   return (
     <>
@@ -799,7 +893,11 @@ export const PopupList = ({
             <TouchableOpacity
               onPress={() => {
                 onRequestClose(false),
-                  navigation.navigate(item?.screenName, item?.param);
+                  item?.tabName === 'List your Property' &&
+                  propertyData.length > 0 &&
+                  !propertyData[propertyData?.length - 1]?.image1
+                    ? setShowPropertyDialog(true)
+                    : navigation.navigate(item?.screenName, item?.param);
               }}
               disabled={
                 (itemIndex === 0 && index == 0) ||

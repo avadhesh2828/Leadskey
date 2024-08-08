@@ -1,4 +1,4 @@
-import {spacing} from './appStyles';
+import {colors, spacing} from './appStyles';
 
 export const HORIZONTAL_SPACE = spacing(10);
 export const SUBSCRIBED = 'subscribed';
@@ -81,3 +81,100 @@ export const WEEK_DAYS = {
   6: 'Saturday',
   0: 'Sunday',
 };
+
+export const REQUEST_OPTIONS = [
+  {
+    name: 'Request',
+    value: 1,
+  },
+  {
+    name: 'Download',
+    value: 2,
+  },
+  {
+    name: 'Book Now',
+    value: 3,
+  },
+  {
+    name: 'Sign Up',
+    value: 4,
+  },
+];
+
+export const statusList = [
+  {
+    lable: 'Under Verification',
+    value: 0,
+    textcolor: colors.gray,
+  },
+  {
+    lable: 'Published',
+    value: 1,
+    textcolor: colors.white,
+  },
+  {
+    lable: 'Approved',
+    value: 2,
+    textcolor: colors.green,
+  },
+  {
+    lable: 'Renew',
+    value: 9,
+    textcolor: colors.red,
+  },
+];
+
+export const screenDropdownList = [
+  {
+    lable: 'Introdcution Screen',
+    value: 1,
+  },
+  {
+    lable: 'Login Screen',
+    value: 2,
+  },
+  {
+    lable: 'Register Screen',
+    value: 3,
+  },
+  {
+    lable: 'MPIN Screen',
+    value: 4,
+  },
+  {
+    lable: 'Home Screen-2',
+    value: 5,
+  },
+  {
+    lable: 'Home Screen-1',
+    value: 6,
+  },
+  {
+    lable: 'Property Showcase',
+    value: 7,
+  },
+  {
+    lable: 'Agents Showcase',
+    value: 8,
+  },
+  {
+    lable: 'Services Screen',
+    value: 9,
+  },
+  {
+    lable: 'Products screen',
+    value: 10,
+  },
+  {
+    lable: 'Share Earn Properties Screen',
+    value: 11,
+  },
+  {
+    lable: 'Share Earn Products Screen',
+    value: 12,
+  },
+  {
+    lable: 'Share Earn Serives Screen',
+    value: 13,
+  },
+];

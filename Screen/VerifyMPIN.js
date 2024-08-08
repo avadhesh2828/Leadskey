@@ -10,14 +10,15 @@ import {
   Linking,
 } from 'react-native';
 import {NavigationActions, StackActions} from 'react-navigation';
-import {processLoginMPIN} from '../api/auth';
+import {getAdvertisementByPage, processLoginMPIN} from '../api/auth';
 import {useUserInfo} from '../contexts/userInfo';
 import TextBox from '../Components/textBox';
 import SmoothPinCodeInput from 'react-native-smooth-pincode-input';
-import {colors} from '../constants/appStyles';
+import {colors, spacing} from '../constants/appStyles';
 import LinearGradient from 'react-native-linear-gradient';
 import ConfirmationDialog from '../Components/confirmationDialog';
 import VersionCheck from 'react-native-version-check';
+import MyCarouselImage from '../Components/ParallaxImageSlider/imageSlider';
 
 export default function VerifyMPIN(props) {
   // const {user, isRecording, callRecording, onCall, onUploaded} = useUserInfo();
@@ -31,6 +32,30 @@ export default function VerifyMPIN(props) {
 
   const [showDialog, setShowDialog] = useState(false);
   const [showDialog2, setShowDialog2] = useState(false);
+  const [adsList, setAdsList] = useState([]);
+
+  useEffect(() => {
+    setLoading(true);
+    getAdvertisementByPage({
+      page_id: 4,
+    })
+      .then(data => {
+        if (data?.status) {
+          setAdsList(data?.responseData);
+          // setFatherName(data.responseData.father_name);
+          // setEmail(data.responseData.email);
+          // setAddress(data.responseData.address);
+          console.log('Youtube Video of user ', data);
+        }
+      })
+      .catch(er => {
+        console.log('Error', er);
+      })
+      .finally(() => {
+        console.log('Youtube Video finally bllock');
+        setLoading(false);
+      });
+  }, []);
 
   // useEffect(() => {
   //   if (__DEV__ && user.mobile) onPressLogin();
@@ -74,7 +99,7 @@ export default function VerifyMPIN(props) {
       : props.navigation.dispatch(
           StackActions.reset({
             index: 0,
-            actions: [NavigationActions.navigate({routeName: 'Dashboard'})],
+            actions: [NavigationActions.navigate({routeName: 'Home'})],
           }),
         );
   }
@@ -118,13 +143,20 @@ export default function VerifyMPIN(props) {
 
   return (
     <View style={styles.container}>
-      <KeyboardAvoidingView style={styles.containerAvoidView}>
+      <View
+        style={{
+          alignItems: 'center',
+          flex: 1,
+          padding: 10,
+          justifyContent: 'space-around',
+        }}>
         <View
           style={{
             width: '20%',
             justifyContent: 'center',
             alignItems: 'center',
             margin: 5,
+            flex: 1.2,
           }}>
           <Image
             style={{width: 75, height: 75}}
@@ -132,7 +164,8 @@ export default function VerifyMPIN(props) {
             source={require('../assets/logo.png')}
           />
         </View>
-        <View>
+
+        <View style={{flex: 1}}>
           <TextBox
             style={{fontSize: 28, textAlign: 'center', color: colors.white}}>
             {'Verify MPIN'}
@@ -159,8 +192,8 @@ export default function VerifyMPIN(props) {
           )}
         </View>
 
-        <View style={{width: '100%', alignItems: 'center'}}>
-          <View style={{flex: 1, padding: 30}}>
+        <View style={{flex: 1, width: '100%', alignItems: 'center'}}>
+          <View style={{flex: 1, padding: 10}}>
             <SmoothPinCodeInput
               password
               mask="﹡"
@@ -189,6 +222,7 @@ export default function VerifyMPIN(props) {
               width: '100%',
               justifyContent: 'center',
               alignItems: 'center',
+              marginVertical: spacing(15),
             }}>
             <LinearGradient
               start={{x: 0, y: 0}}
@@ -245,7 +279,13 @@ export default function VerifyMPIN(props) {
           </View>)} */}
         </View>
 
-        <View style={{alignItems: 'center', justifyContent: 'center'}}>
+        <View
+          style={{
+            flex: 1,
+            alignItems: 'center',
+            justifyContent: 'center',
+            marginVertical: spacing(8),
+          }}>
           <TouchableOpacity
             onPress={() => {
               props.navigation.navigate('ForgetMpin');
@@ -265,15 +305,12 @@ export default function VerifyMPIN(props) {
             </TextBox>
           </TouchableOpacity>
         </View>
-        <View style={{alignItems: 'center', justifyContent: 'center'}}>
+        <View
+          style={{flex: 0.3, alignItems: 'center', justifyContent: 'center'}}>
           <TouchableOpacity
             onPress={() => {
               setShowDialog2(true);
             }}>
-            {/* <TextBox
-              style={{color: colors.white, fontSize: 12, textAlign: 'center'}}>
-              Need to Logout?
-            </TextBox> */}
             <TextBox
               style={{
                 color: colors.primary,
@@ -285,8 +322,11 @@ export default function VerifyMPIN(props) {
             </TextBox>
           </TouchableOpacity>
         </View>
-        <View></View>
-      </KeyboardAvoidingView>
+        <View style={{flex: 2, marginTop: spacing(30)}}>
+          {!loading ? <MyCarouselImage adsList={adsList} /> : null}
+        </View>
+      </View>
+
       <ConfirmationDialog
         visible={showDialog}
         // onRequestClose={() => setShowDialog(false)}

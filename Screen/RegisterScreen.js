@@ -10,15 +10,41 @@ import {
 } from 'react-native';
 import {sendMobileOTP} from '../Services/RequestService';
 import {useUserInfo} from '../contexts/userInfo';
-import {colors} from '../constants/appStyles';
+import {colors, spacing} from '../constants/appStyles';
 import LinearGradient from 'react-native-linear-gradient';
 import TextBox from '../Components/textBox';
+import MyCarouselImage from '../Components/ParallaxImageSlider/imageSlider';
+import {getAdvertisementByPage} from '../api/auth';
 
 export default function RegisterScreen(props) {
   const [message, setMessage] = useState('');
   const [phone, setPhone] = useState('');
   const [error, setError] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [adsList, setAdsList] = useState([]);
+
+  useEffect(() => {
+    setLoading(true);
+    getAdvertisementByPage({
+      page_id: 3,
+    })
+      .then(data => {
+        if (data?.status) {
+          setAdsList(data?.responseData);
+          // setFatherName(data.responseData.father_name);
+          // setEmail(data.responseData.email);
+          // setAddress(data.responseData.address);
+          console.log('Youtube Video of user ', data);
+        }
+      })
+      .catch(er => {
+        console.log('Error', er);
+      })
+      .finally(() => {
+        console.log('Youtube Video finally bllock');
+        setLoading(false);
+      });
+  }, []);
 
   function onRegister() {
     if (phone.length !== 10) {
@@ -56,14 +82,14 @@ export default function RegisterScreen(props) {
   }, [phone]);
   return (
     <View style={{flex: 1, width: '100%', backgroundColor: colors.background}}>
-      <KeyboardAvoidingView
+      <View
         style={{
           alignItems: 'center',
           flex: 1,
           padding: 10,
           justifyContent: 'space-around',
         }}>
-        <View>
+        <View style={{flex: 1}}>
           <Text
             style={{fontSize: 28, textAlign: 'center', color: colors.white}}>
             {'Leads Key\nRegister'}
@@ -72,7 +98,7 @@ export default function RegisterScreen(props) {
             Enter your phone number here
           </Text>
         </View>
-        <View style={{width: '80%', marginHorizontal: 20}}>
+        <View style={{width: '80%', marginHorizontal: 20, flex: 1}}>
           {error && (
             <Text style={{color: '#f00', padding: 5}}>
               Phone number not valid!
@@ -105,6 +131,7 @@ export default function RegisterScreen(props) {
               width: '100%',
               justifyContent: 'center',
               alignItems: 'center',
+              flex: 1,
             }}>
             <LinearGradient
               start={{x: 0, y: 0}}
@@ -160,7 +187,7 @@ export default function RegisterScreen(props) {
           </View>)} */}
         </View>
 
-        <View style={{alignItems: 'center'}}>
+        <View style={{alignItems: 'center', flex: 1}}>
           <Text style={{color: 'red'}}>{message}</Text>
           <Text style={{color: colors.white, fontSize: 12}}>
             Already have an account?
@@ -173,8 +200,10 @@ export default function RegisterScreen(props) {
             Login here
           </Text>
         </View>
-        <View></View>
-      </KeyboardAvoidingView>
+        <View style={{marginTop: spacing(30), flex: 1}}>
+          {!loading ? <MyCarouselImage adsList={adsList} /> : null}
+        </View>
+      </View>
     </View>
   );
 }

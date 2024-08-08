@@ -29,9 +29,8 @@ import {ActivityIndicator} from 'react-native-paper';
 // ];
 
 export function PropertyAmenitiesFlats(props) {
-  const {selected, setSelected, projectId} = props;
+  const {selected, setSelected, projectId, setLoading, loading} = props;
   const [discription, setDiscription] = useState('');
-  const [loading, setLoading] = useState(false);
   const [selectedRadio, setSelectedRadio] = useState([]);
   const [optionsAmenities, setOptionsAmenities] = useState([]);
   const {onLogin, fcmToken, user} = useUserInfo();
@@ -168,19 +167,19 @@ export function PropertyAmenitiesFlats(props) {
       return false;
     }
 
-    let filterHighlights = highlights.filter((item, index) => !item);
-    console.log('filterData', filterHighlights);
-    if (filterHighlights.length > 0) {
-      setError(true);
-      setErrorMsg('Please enter  all highlights  details ');
-      return false;
-    }
+    // let filterHighlights = highlights.filter((item, index) => !item);
+    // console.log('filterData', filterHighlights);
+    // if (filterHighlights.length > 0) {
+    //   setError(true);
+    //   setErrorMsg('Please enter  all highlights  details');
+    //   return false;
+    // }
 
-    if (!discription) {
-      setError(true);
-      setErrorMsg('Please enter discription');
-      return false;
-    }
+    // if (!discription) {
+    //   setError(true);
+    //   setErrorMsg('Please enter discription');
+    //   return false;
+    // }
     setError(false);
     return true;
   };
@@ -197,39 +196,39 @@ export function PropertyAmenitiesFlats(props) {
       description: discription,
       highlights: highlights.filter((item, index) => item !== ''),
     };
-    // if(checkValidation(filterData)){
-    deleteHighlights(phone, mpin, projectId)
-      .then(res => {
-        setLoading(true);
-        if (res.status) {
-          updateProjectsAmenities(body)
-            .then(data => {
-              if (data.status) {
-                setSelected(3);
-                // setProjectId(data?.responseData);
+    if (checkValidation(filterData)) {
+      deleteHighlights(phone, mpin, projectId)
+        .then(res => {
+          setLoading(true);
+          if (res.status) {
+            updateProjectsAmenities(body)
+              .then(data => {
+                if (data.status) {
+                  setSelected(3);
+                  // setProjectId(data?.responseData);
 
-                // props.navigation.navigate(selected, {
-                //   projectId: data?.responseData?.property_id,
-                // });
-              }
-            })
-            .catch(er => {
-              console.log(er);
-            })
-            .finally(() => {
-              setLoading(false);
-            });
-        }
-      })
-      .catch(er => {
-        setError(true);
-        setErrorMsg('Something went wrong  ....');
-        console.log(er);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
-    // }
+                  // props.navigation.navigate(selected, {
+                  //   projectId: data?.responseData?.property_id,
+                  // });
+                }
+              })
+              .catch(er => {
+                console.log(er);
+              })
+              .finally(() => {
+                setLoading(false);
+              });
+          }
+        })
+        .catch(er => {
+          setError(true);
+          setErrorMsg('Something went wrong  ....');
+          console.log(er);
+        })
+        .finally(() => {
+          setLoading(false);
+        });
+    }
   }
 
   return (

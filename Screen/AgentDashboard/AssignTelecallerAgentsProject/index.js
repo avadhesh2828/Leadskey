@@ -294,7 +294,7 @@ export default function AssignTelecallerAgentsProject(props) {
                 style={{
                   width: spacing(30),
                   height: spacing(30),
-                  tintColor: colors.goldLight,
+                  tintColor: colors.primary,
                 }}
                 resizeMode="contain"
                 source={require('../../assets/icon_images/directory.png')}

@@ -25,11 +25,10 @@ const options = [
 ];
 
 export function PropertyDetailsFlats(props) {
-  const {selected, setSelected, projectId} = props;
+  const {selected, setSelected, projectId, setLoading, loading} = props;
 
   const [reraId, setReraId] = useState('');
 
-  const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(false);
   const [error, setError] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');

@@ -7,8 +7,10 @@ import {
   StyleSheet,
   TouchableOpacity,
   Platform,
+  Linking,
 } from 'react-native';
-import {colors} from '../../constants/appStyles';
+import {colors, spacing} from '../../constants/appStyles';
+import getAppConfig from '../../config/appconfig';
 
 const banners_images = [
   {path: require('../../assets/banners/banner01.png')},
@@ -33,24 +35,34 @@ const MyCarouselImage = props => {
   };
 
   useEffect(() => {
-    setEntries(props.images || banners_images);
+    setEntries(props?.adsList);
   }, []);
 
   const renderItem = ({item, index}, parallaxProps) => {
     return (
-      <View style={styles.item}>
+      <TouchableOpacity
+        style={styles.item}
+        onPress={() => Linking.openURL(item?.banner_link)}>
         <ParallaxImage
-          //   source={{uri: item.illustration}}
-          source={item.path}
+          // source={require('../../assets/banners/banner.png')}
+          source={{
+            uri: `${
+              getAppConfig().siteBaseUrl +
+              '/public/bannerads/' +
+              item?.banner_image
+            }`,
+          }}
           containerStyle={styles.imageContainer}
           style={styles.image}
           parallaxFactor={0.0}
           {...parallaxProps}
         />
-        {/* <Text style={styles.title} numberOfLines={2}>
-          {item.title}
-        </Text> */}
-      </View>
+        <View style={styles.adTextContainer}>
+          <Text style={styles.title} numberOfLines={2}>
+            {'Ad'}
+          </Text>
+        </View>
+      </TouchableOpacity>
     );
   };
 
@@ -61,14 +73,15 @@ const MyCarouselImage = props => {
       </TouchableOpacity> */}
       <Carousel
         ref={carouselRef}
-        sliderWidth={screenWidth}
-        sliderHeight={screenWidth}
-        itemWidth={screenWidth - 100}
-        data={entries}
+        sliderWidth={400}
+        sliderHeig4t={150}
+        itemWidth={400}
+        data={props?.adsList}
         renderItem={renderItem}
         hasParallaxImages={true}
         autoplay={true}
         loop={true}
+        autoplayInterval={5000}
       />
     </View>
   );
@@ -81,19 +94,34 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   item: {
-    width: screenWidth - 100,
-    height: screenWidth / 2 - 50,
+    width: 390,
+    height: 150,
+    marginHorizontal: 10,
     // borderRadius: 20,
   },
   imageContainer: {
     flex: 1,
     marginBottom: Platform.select({ios: 0, android: 1}), // Prevent a random Android rendering issue
-    backgroundColor: colors.background,
+    // backgroundColor: colors.background,
     // borderRadius: 10,
   },
   image: {
     ...StyleSheet.absoluteFillObject,
-    resizeMode: 'stretch',
+    resizeMode: 'cover',
     borderRadius: 15,
+  },
+  adTextContainer: {
+    position: 'absolute',
+    top: spacing(10),
+    left: 0,
+    backgroundColor: colors.red,
+    borderTopRightRadius: 10,
+    borderBottomRightRadius: 10,
+    paddingHorizontal: spacing(5),
+    paddingVertical: spacing(3),
+  },
+  title: {
+    color: colors.white,
+    fontSize: 10,
   },
 });

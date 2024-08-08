@@ -428,11 +428,11 @@ export default function AgentLandingScreen(props) {
                   containerStyle={{
                     backgroundColor: colors.background3,
                   }}
-                  itemTextStyle={{color: colors.white}}
+                  itemTextStyle={{color: colors.background}}
                   activeColor={colors.gray}
-                  placeholderStyle={styles.placeholderStyle}
-                  selectedTextStyle={styles.selectedTextStyle}
-                  inputSearchStyle={styles.inputSearchStyle}
+                  placeholderStyle={{color: colors.background}}
+                  selectedTextStyle={{color: colors.background}}
+                  inputSearchStyle={{color: colors.background}}
                   iconStyle={styles.iconStyle}
                   data={stateList}
                   search
@@ -496,11 +496,11 @@ export default function AgentLandingScreen(props) {
                   containerStyle={{
                     backgroundColor: colors.background3,
                   }}
-                  itemTextStyle={{color: colors.white}}
+                  itemTextStyle={{color: colors.background}}
                   activeColor={colors.gray}
-                  placeholderStyle={styles.placeholderStyle}
-                  selectedTextStyle={styles.selectedTextStyle}
-                  inputSearchStyle={styles.inputSearchStyle}
+                  placeholderStyle={{color: colors.background}}
+                  selectedTextStyle={{color: colors.background}}
+                  inputSearchStyle={{color: colors.background}}
                   iconStyle={styles.iconStyle}
                   data={citiesList}
                   search
@@ -602,7 +602,7 @@ export default function AgentLandingScreen(props) {
                 styles.realstateText,
                 {textAlign: 'left', marginLeft: spacing(30)},
               ]}>
-              Properties
+              Select a property to sell
             </Text>
 
             {(citiesFillterList.length > 0 ? citiesFillterList : data).map(
@@ -765,7 +765,7 @@ const styles = StyleSheet.create({
   },
   uploadContactsText: {
     fontSize: 14,
-    color: colors.gold,
+    color: colors.primary,
 
     fontWeight: '400',
     textAlign: 'center',

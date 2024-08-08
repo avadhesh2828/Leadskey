@@ -247,7 +247,7 @@ export default function AgentPropertiesItem(props) {
           </TextBox>
         </TouchableOpacity>
         {/* <MaterialCommunityIcons
-          color={colors.gold}
+          color={colors.primary}
           name="share-variant"
           size={30}
         /> */}
@@ -344,7 +344,7 @@ const styles = StyleSheet.create({
   },
   uploadContactsText: {
     fontSize: 14,
-    color: colors.gold,
+    color: colors.primary,
 
     fontWeight: '400',
     textAlign: 'center',

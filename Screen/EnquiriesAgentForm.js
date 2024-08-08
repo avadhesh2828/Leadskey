@@ -69,40 +69,40 @@ export default function EnquiriesAgentForm(props) {
     const {email, state, city, address, experience} = propertyLocation;
     if (!address) {
       setError(true);
-      setErrorMsg('Please enter address');
+      setErrorMessage('Please enter address');
       return false;
     }
     if (!state) {
       setError(true);
-      setErrorMsg('Please select state');
+      setErrorMessage('Please select state');
       return false;
     }
     if (!city) {
       setError(true);
-      setErrorMsg('Please select city');
+      setErrorMessage('Please select city');
       return false;
     }
     if (!pincode) {
       setError(true);
-      setErrorMsg('Please enter pincode');
+      setErrorMessage('Please enter pincode');
       return false;
     }
     console.log('pincode.split.length <5', pincode.split(''));
     if (pincode.split('').length < 6) {
       setError(true);
-      setErrorMsg(' Pincode enter correct pincode');
+      setErrorMessage(' Pincode enter correct pincode');
       return false;
     }
     console.log("pincode.match('^[0-9]*$')", pincode);
     if (isNaN(Number(pincode))) {
       setError(true);
-      setErrorMsg('Pincode accepts only number');
+      setErrorMessage('Pincode accepts only number');
       return false;
     }
 
     if (!village) {
       setError(true);
-      setErrorMsg('Please enter village');
+      setErrorMessage('Please enter village');
       return false;
     }
 
@@ -222,9 +222,9 @@ export default function EnquiriesAgentForm(props) {
               }}
               itemTextStyle={{color: colors.background3}}
               activeColor={colors.background3}
-              placeholderStyle={styles.placeholderStyle}
-              selectedTextStyle={styles.selectedTextStyle}
-              inputSearchStyle={styles.inputSearchStyle}
+              placeholderStyle={{color: colors.background}}
+              selectedTextStyle={{color: colors.background}}
+              inputSearchStyle={{color: colors.background}}
               iconStyle={styles.iconStyle}
               // search
               labelField="label"
@@ -247,9 +247,9 @@ export default function EnquiriesAgentForm(props) {
               }}
               itemTextStyle={{color: colors.background3}}
               activeColor={colors.background3}
-              placeholderStyle={styles.placeholderStyle}
-              selectedTextStyle={styles.selectedTextStyle}
-              inputSearchStyle={styles.inputSearchStyle}
+              placeholderStyle={{color: colors.background}}
+              selectedTextStyle={{color: colors.background}}
+              inputSearchStyle={{color: colors.background}}
               iconStyle={styles.iconStyle}
               // search
               labelField="label"

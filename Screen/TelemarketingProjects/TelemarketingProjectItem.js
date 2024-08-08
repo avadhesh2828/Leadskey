@@ -114,7 +114,7 @@ export default function TelemarketingProjectItem(props) {
         <View style={{flex: 1, paddingTop: 0}}>
           <View
             style={{
-              // backgroundColor: colors.gold,
+              // backgroundColor: colors.primary,
               paddingHorizontal: 10,
               paddingVertical: 3,
               justifyContent: 'center',
@@ -149,7 +149,7 @@ export default function TelemarketingProjectItem(props) {
         <View style={{flex: 1}}>
           <Text
             style={{
-              color: colors.goldLight,
+              color: colors.primary,
               fontSize: 16,
               fontWeight: 'bold',
               marginTop: 10,
@@ -158,12 +158,12 @@ export default function TelemarketingProjectItem(props) {
           </Text>
           <Text
             style={{
-              color: colors.goldLight,
+              color: colors.primary,
               fontSize: 16,
               fontWeight: 'bold',
               marginTop: 10,
             }}>
-            Telecaller: assiged
+            Telecaller: assigned
           </Text>
         </View>
       </View>
@@ -226,12 +226,8 @@ export default function TelemarketingProjectItem(props) {
                 }
               }}
               style={{alignItems: 'center'}}>
-              <Ionicons
-                name="add"
-                size={spacing(18)}
-                color={colors.goldLight}
-              />
-              <Text style={{color: colors.goldLight, fontWeight: 'bold'}}>
+              <Ionicons name="add" size={spacing(18)} color={colors.primary} />
+              <Text style={{color: colors.primary, fontWeight: 'bold'}}>
                 {' '}
                 Budget
               </Text>
@@ -279,12 +275,8 @@ export default function TelemarketingProjectItem(props) {
                 }
               }}
               style={{alignItems: 'center'}}>
-              <Ionicons
-                name="add"
-                size={spacing(18)}
-                color={colors.goldLight}
-              />
-              <Text style={{color: colors.goldLight, fontWeight: 'bold'}}>
+              <Ionicons name="add" size={spacing(18)} color={colors.primary} />
+              <Text style={{color: colors.primary, fontWeight: 'bold'}}>
                 {' '}
                 Telecaller
               </Text>

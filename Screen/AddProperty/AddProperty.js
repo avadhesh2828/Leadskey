@@ -83,12 +83,19 @@ export default function AddProperty(props) {
           if (data.status) {
             setProjectId(data?.responseData?.property_id);
             console.log('Projects Data  ', data);
-            props.navigation.navigate(
+            onPressTabNavigation(
+              props.navigation,
               selected === 'OpenPlots' ? 'Plots' : selected,
               {
                 projectId: data?.responseData?.property_id,
               },
             );
+            // props.navigation.navigate(
+            //   selected === 'OpenPlots' ? 'Plots' : selected,
+            //   {
+            //     projectId: data?.responseData?.property_id,
+            //   },
+            // );
           }
         })
         .catch(er => {
@@ -177,17 +184,56 @@ export default function AddProperty(props) {
           </View>
 
           <View style={{width: '85%', marginHorizontal: 25, marginTop: 10}}>
-            {/* <Text style={styles.inpuTitle} numberOfLines={2}>
-            Project Name
-          </Text> */}
+            {/* <View
+              style={{
+                flexDirection: 'row',
+                justifyContent: 'flex-start',
+                alignItems: 'flex-start',
+              }}>
+              <Text style={styles.inpuTitle} numberOfLines={2}>
+                Project Name
+              </Text>
+              <Text
+                style={[
+                  {
+                    color: colors.red,
+                    margin: 0,
+                    textAlign: 'center',
+                    marginVertical: 20,
+                  },
+                ]}
+                numberOfLines={2}>
+                *
+              </Text>
+            </View> */}
+
             <CustomTextInput
               value={propertyName}
               placeholder={'Project Name'}
               onChangeText={text => setpropertyName(text)}
             />
-            {/* <Text style={styles.inpuTitle} numberOfLines={2}>
-            Property Seller(Company/Individual)
-          </Text> */}
+            {/* <View
+              style={{
+                flexDirection: 'row',
+                justifyContent: 'flex-start',
+                alignItems: 'flex-start',
+              }}>
+              <Text style={styles.inpuTitle} numberOfLines={2}>
+                Property Seller(Company/Individual)
+              </Text>
+              <Text
+                style={[
+                  {
+                    color: colors.red,
+                    margin: 0,
+                    textAlign: 'center,',
+                    marginVertical: 20,
+                  },
+                ]}
+                numberOfLines={2}>
+                *
+              </Text>
+            </View> */}
             <CustomTextInput
               value={companyName}
               placeholder={'Property Seller(Company/Individual)'}
@@ -298,10 +344,10 @@ export default function AddProperty(props) {
 
 const styles = StyleSheet.create({
   inpuTitle: {
-    margin: 20,
-    fontSize: 20,
+    marginLeft: 20,
+    marginVertical: 20,
+    fontSize: 16,
     color: colors.white,
     fontWeight: '400',
-    width: '100%',
   },
 });

@@ -12,6 +12,7 @@ import {NavigationActions, StackActions} from 'react-navigation';
 import {
   getBankDetails,
   getKycDetails,
+  getProfileAgentStatus,
   updateAgentBankDetails,
   updateBankDetails,
 } from '../api/auth';

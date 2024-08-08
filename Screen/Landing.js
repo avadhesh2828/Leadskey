@@ -1,41 +1,26 @@
 import React, {useEffect, useState} from 'react';
 import {
   View,
-  Text,
   StyleSheet,
   Image,
   ScrollView,
   TouchableOpacity,
   ActivityIndicator,
 } from 'react-native';
-import TabBar from '../Components/TabBar';
 import {NavigationActions, StackActions} from 'react-navigation';
 import TextBox from '../Components/textBox';
-import Header from '../Components/Header';
-import {
-  getInvestmentEarings,
-  getTelecallerProfile,
-  getYoutubeVideoList,
-} from '../api/auth';
+import {getAdvertisementByPage, getYoutubeVideoList} from '../api/auth';
 import {useUserInfo} from '../contexts/userInfo';
 import {colors, SCREEN_WIDTH, spacing} from '../constants/appStyles';
-import Ionicons from 'react-native-vector-icons/Ionicons';
-import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
-import FeatherIcon from 'react-native-vector-icons/Feather';
-import ConfirmationDialog from '../Components/confirmationDialog';
-import LinearGradient from 'react-native-linear-gradient';
-import {Shadow} from 'react-native-shadow-2';
-import MyCarousel from '../Components/ParallaxImageSlider';
-import SelectionDialog from '../Components/selectionDialog';
-import Loader from '../Components/loader';
-import {initiateCalls} from '../api/airtelApi';
-import axios from 'axios';
-import {verifyAadhaarSendOTP} from '../api/verification';
-
+import MyCarouselImage from '../Components/ParallaxImageSlider/imageSlider';
+import MCIcon from 'react-native-vector-icons/MaterialIcons';
+import FontAwesomeIcon from 'react-native-vector-icons/FontAwesome';
 export default function Landing(props) {
   const {user} = useUserInfo();
 
   const [videoList, setVideoList] = useState([]);
+  const [adsList, setAdsList] = useState([]);
+
   const [loadingPage, setLoadingPage] = useState(false);
 
   const allLoginTab = [
@@ -83,20 +68,28 @@ export default function Landing(props) {
       });
   }, []);
 
-  const sendAadharOtp = () => {
-    verifyAadhaarSendOTP('567511135722')
+  useEffect(() => {
+    setLoadingPage(true);
+    getAdvertisementByPage({
+      page_id: 1,
+    })
       .then(data => {
         if (data.status) {
-          console.log('Auth of user ', data);
+          setAdsList(data?.responseData);
+          // setFatherName(data.responseData.father_name);
+          // setEmail(data.responseData.email);
+          // setAddress(data.responseData.address);
+          console.log('Youtube Video of user ', data);
         }
       })
       .catch(er => {
         console.log(er);
+      })
+      .finally(() => {
+        console.log('Youtube Video finally bllock');
+        setLoadingPage(false);
       });
-  };
-  const onPressLogin = () => {
-    props.navigation.navigate('Login');
-  };
+  }, []);
 
   const onPressNavigation = screenName => {
     props.navigation.dispatch(
@@ -219,7 +212,7 @@ export default function Landing(props) {
                   // marginBottom: 20,
                   flexDirection: 'row',
                 }}>
-                <MyCarousel videoList={videoList} />
+                <MyCarouselImage adsList={adsList} />
               </View>
             </View>
           </ScrollView>
@@ -241,7 +234,12 @@ export default function Landing(props) {
                 justifyContent: 'center',
                 alignItems: 'center',
               }}>
-              <TextBox style={styles.registerText}>Register</TextBox>
+              <FontAwesomeIcon
+                name="user-plus"
+                size={30}
+                color={colors.primary}
+              />
+              <TextBox style={{fontSize: 18}}>Register</TextBox>
             </TouchableOpacity>
             <TouchableOpacity
               onPress={() => onPressNavigation('Login')}
@@ -249,11 +247,8 @@ export default function Landing(props) {
                 justifyContent: 'center',
                 alignItems: 'center',
               }}>
-              <Image
-                style={{width: spacing(80), height: spacing(80)}}
-                resizeMode="contain"
-                source={require('../assets/icon_images/login.png')}
-              />
+              <MCIcon name="login" size={30} color={colors.primary} />
+              <TextBox style={{fontSize: 18}}>Login</TextBox>
             </TouchableOpacity>
           </View>
         </View>

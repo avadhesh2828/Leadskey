@@ -740,13 +740,11 @@ export default function Wallet(props) {
           onProfilePress={() =>
             onPressTabNavigation(props.navigation, 'Profile')
           }
-          // onWalletPress={()=>onPressTabNavigation(props.navigation,'Wallet')}
+          onWalletPress={() => onPressTabNavigation(props.navigation, 'Wallet')}
           onhelpPress={() =>
             onPressTabNavigation(props.navigation, 'Dashboard')
           }
-          onAddPropertyPress={() =>
-            onPressTabNavigation(props.navigation, 'AddProperty')
-          }
+          onAddPropertyPress={props.navigation}
         />
       </View>
       <RazorPaymentWallet

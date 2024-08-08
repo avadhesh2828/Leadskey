@@ -1,33 +1,23 @@
-import React, {useState, useEffect, useRef} from 'react';
+import React, {useState, useEffect} from 'react';
 import {
   View,
   Text,
   StyleSheet,
-  KeyboardAvoidingView,
   TextInput,
   TouchableOpacity,
-  ActivityIndicator,
   Image,
   ScrollView,
   Switch,
 } from 'react-native';
 
 import TextBox from '../Components/textBox';
-import CountDown from 'react-native-countdown-component';
 
-import {createAccount} from '../Services/RequestService';
-import SmoothPinCodeInput from 'react-native-smooth-pincode-input';
-import {sendMobileOTP} from '../Services/RequestService';
 import {colors, spacing, statusColor} from '../constants/appStyles';
-import LinearGradient from 'react-native-linear-gradient';
 import {
   activeInactiveProperty,
   allowBroker,
   deleteMyProperty,
-  getProjectSubscriptionPacks,
   getRealestatePropertySubscriptionPacks,
-  projectsPriceList,
-  reprojectsPriceList,
   uploadComtact,
 } from '../api/auth';
 import {Toast} from 'react-native-toast-message/lib/src/Toast';
@@ -417,7 +407,7 @@ export default function MyPropertiesSetting(props) {
                   width: spacing(40),
                   height: spacing(40),
 
-                  tintColor: colors.gold,
+                  tintColor: colors.primary,
 
                   // borderRadius: 25,
                   // tintColor: 'skyblue',
@@ -498,28 +488,28 @@ export default function MyPropertiesSetting(props) {
               />
             </TouchableOpacity>
           </View>
-
-          <View style={styles.rowComponenet}>
-            <Text style={[styles.realstateText, {textAlign: 'center'}]}>
-              {'Edit Property'}
-            </Text>
-            <TouchableOpacity
-              onPress={() =>
-                editProperty(item?.id, item?.property_type, item, filterList)
-              }>
-              <Image
-                style={{
-                  width: spacing(35),
-                  height: spacing(35),
-                  marginRight: spacing(20),
-                  // borderRadius: 25,
-                }}
-                resizeMode="contain"
-                source={require('../assets/icon_images/pencil.png')}
-              />
-            </TouchableOpacity>
-          </View>
-
+          {item.status !== 1 ? (
+            <View style={styles.rowComponenet}>
+              <Text style={[styles.realstateText, {textAlign: 'center'}]}>
+                {'Edit Property'}
+              </Text>
+              <TouchableOpacity
+                onPress={() =>
+                  editProperty(item?.id, item?.property_type, item, filterList)
+                }>
+                <Image
+                  style={{
+                    width: spacing(35),
+                    height: spacing(35),
+                    marginRight: spacing(20),
+                    // borderRadius: 25,
+                  }}
+                  resizeMode="contain"
+                  source={require('../assets/icon_images/pencil.png')}
+                />
+              </TouchableOpacity>
+            </View>
+          ) : null}
           <View style={styles.rowComponenet}>
             <Text style={[styles.realstateText, {textAlign: 'center'}]}>
               {'Allow Brokers'}
@@ -734,7 +724,7 @@ const styles = StyleSheet.create({
   },
   uploadContactsText: {
     fontSize: 14,
-    color: colors.gold,
+    color: colors.primary,
 
     fontWeight: '400',
     textAlign: 'center',

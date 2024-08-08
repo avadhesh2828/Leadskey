@@ -10,10 +10,11 @@ import {
 } from 'react-native';
 import SmoothPinCodeInput from 'react-native-smooth-pincode-input';
 import TextBox from '../Components/textBox';
-import {colors} from '../constants/appStyles';
+import {colors, spacing} from '../constants/appStyles';
 import {useUserInfo} from '../contexts/userInfo';
 
 import {setWebAccountTransactionPin} from '../Services/RequestService';
+import {color} from 'react-native-reanimated';
 
 export default function SetMPIN(props) {
   const {onLogin, fcmToken, user} = useUserInfo();
@@ -76,7 +77,8 @@ export default function SetMPIN(props) {
     <View style={styles.container}>
       <KeyboardAvoidingView style={styles.containerAvoidView}>
         <View>
-          <TextBox style={{fontSize: 28, textAlign: 'center', color: '#000'}}>
+          <TextBox
+            style={{fontSize: 28, textAlign: 'center', color: colors.white}}>
             {'Set MPIN'}
           </TextBox>
           <TextBox
@@ -91,9 +93,22 @@ export default function SetMPIN(props) {
             }
           </TextBox>
         </View>
-        <View>
-          {error && <Text style={{color: '#f00'}}>{errorMessage}</Text>}
-          <TextBox style={{margin: 20, fontSize: 14}}>New MPIN</TextBox>
+        <View
+          style={{
+            justifyContent: 'center',
+            alignItems: 'center',
+            marginVertical: spacing(20),
+          }}>
+          {error && <Text style={{color: colors.white}}>{errorMessage}</Text>}
+          <TextBox
+            style={{
+              margin: 20,
+              fontSize: 14,
+              color: colors.white,
+              extAlign: 'center',
+            }}>
+            New MPIN
+          </TextBox>
           <View style={styles.inputView}>
             <SmoothPinCodeInput
               password
@@ -101,7 +116,7 @@ export default function SetMPIN(props) {
               cellSize={36}
               codeLength={4}
               cellSpacing={15}
-              textStyle={{color: colors.white, fontSize: 24}}
+              textStyle={{color: colors.background, fontSize: 24}}
               cellStyle={{
                 borderWidth: 2,
                 borderRadius: 5,
@@ -119,7 +134,9 @@ export default function SetMPIN(props) {
             />
           </View>
 
-          <TextBox style={{margin: 20, fontSize: 14}}>Confirm MPIN</TextBox>
+          <TextBox style={{margin: 20, fontSize: 14, textAlign: 'center'}}>
+            Confirm MPIN
+          </TextBox>
           <View style={styles.inputView}>
             <SmoothPinCodeInput
               password
@@ -127,7 +144,7 @@ export default function SetMPIN(props) {
               cellSize={36}
               codeLength={4}
               cellSpacing={15}
-              textStyle={{color: colors.white, fontSize: 24}}
+              textStyle={{color: colors.background, fontSize: 24}}
               cellStyle={{
                 borderWidth: 2,
                 borderRadius: 5,
@@ -164,7 +181,8 @@ export default function SetMPIN(props) {
                 height: 40,
                 alignItems: 'center',
                 justifyContent: 'center',
-                backgroundColor: colors.primary,
+                backgroundColor: colors.background3,
+                marginVertical: spacing(20),
               }}
               onPress={onConfirm}
               // props.navigation.navigate("PersonalDetails");
@@ -184,13 +202,13 @@ export default function SetMPIN(props) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.white,
+    backgroundColor: colors.background,
   },
   containerAvoidView: {
     flex: 1,
     alignItems: 'center',
     padding: 10,
-    justifyContent: 'space-around',
+    justifyContent: 'center',
   },
   inputView: {
     flexDirection: 'row',
@@ -199,7 +217,7 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     textAlign: 'center',
-    color: '#fff',
+    color: colors.background,
     fontSize: 16,
     marginHorizontal: 10,
     // borderBottomWidth: 3,

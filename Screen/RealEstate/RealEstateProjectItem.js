@@ -166,7 +166,7 @@ export default function RealEstateProjectItem(props) {
         <View style={{flex: 1, paddingTop: 0}}>
           <View
             style={{
-              backgroundColor: colors.gold,
+              backgroundColor: colors.primary,
               paddingHorizontal: 10,
               paddingVertical: 5,
               justifyContent: 'center',
@@ -225,7 +225,7 @@ export default function RealEstateProjectItem(props) {
           </View>
         </View>
         <GradientButton style={{alignItems: 'center'}} onPress={props.onPress}>
-          <Text style={{color: colors.primaryLight, fontWeight: 'bold'}}>
+          <Text style={{color: colors.white, fontWeight: 'bold'}}>
             More Details
           </Text>
         </GradientButton>

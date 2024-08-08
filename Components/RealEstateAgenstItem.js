@@ -19,14 +19,14 @@ export default function RealEstateAgenstItem(props) {
         // justifyContent: 'space-between',
         marginHorizontal: spacing(10),
 
-        width: spacing(200),
+        width: spacing(100),
       }}
       onPress={() => props.navigation.navigate('RealEstateAgents')}>
       <Image
         style={{
           width: '100%',
           height: spacing(120),
-          borderRadius: 25,
+          borderRadius: 10,
           backgroundColor: 'white',
         }}
         // resizeMode="contain"
@@ -42,11 +42,12 @@ export default function RealEstateAgenstItem(props) {
       <Text style={[styles.realstateText, {marginTop: 10}]} numberOfLines={2}>
         {item?.inv_name}
       </Text>
+      {/* 
       <Text
         style={[styles.realstateText, {marginTop: 10, width: spacing(200)}]}
         numberOfLines={1}>
         {item?.company_name}
-      </Text>
+      </Text> */}
       {/* <Text style={styles.hurryText} numberOfLines={2}>
       {item?.company_name}
     </Text> */}
@@ -97,7 +98,7 @@ const styles = StyleSheet.create({
     shadowRadius: 3,
   },
   realstateText: {
-    fontSize: 18,
+    fontSize: 16,
     color: colors.black,
 
     fontWeight: '500',

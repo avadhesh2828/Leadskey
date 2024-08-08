@@ -68,7 +68,7 @@ const PacksDialog = props => {
       setErrorMsg('Enter Amount !');
       return;
     }
-    props.onConfirm;
+
     if (isAgents === true) {
       agentsSubscriptionPaymentInit(phone, mpin, transactionId, pak_id, amount)
         .then(res => {
@@ -104,14 +104,14 @@ const PacksDialog = props => {
               onRequestClose();
               Toast.show({
                 type: 'success',
-                text1: res.message,
+                text1: 'Payement Successfull!!',
               });
             } else {
               onPaymentFailed(res);
               onRequestClose();
               Toast.show({
                 type: 'error',
-                text1: res.message,
+                text1: 'Payment Failed',
               });
             }
           })
@@ -250,10 +250,12 @@ const PacksDialog = props => {
   };
 
   const startPaymentReal = () => {
+    setLoading(true);
     razorpayRefReal.current?.startPayment();
   };
 
   const startPayment = () => {
+    setLoading(true);
     razorpayRef.current?.startPayment();
   };
 
@@ -273,11 +275,13 @@ const PacksDialog = props => {
   const onPaymentSuccess = data => {
     console.log('Subscription onPaymentSuccess', data);
     props.navigation.goBack();
+    props.onConfirm();
     resetInputs();
   };
 
   const onPaymentFailed = data => {
     console.log('Subscription onPaymentFailed', data);
+    props.onConfirm();
     setLoading(false);
   };
 

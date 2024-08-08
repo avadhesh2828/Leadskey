@@ -25,8 +25,9 @@ import GlobleStyles from '../../Styles/GlobleStyles';
 import MyCallbackRequests from './MyCallbackRequests';
 import MySiteVisitRequests from './MySiteVisitRequests';
 import MyOrgaicLeadsRequests from './MyOrgaicLeadsRequests';
+import MyRequestsAndBookNow from './MyRequestsAndBookNow';
 
-export default function Leads(props) {
+export default function ShareAndEarn(props) {
   const {user} = useUserInfo();
   const phone = user?.mobile;
   const mpin = user?.mpin;
@@ -136,7 +137,7 @@ export default function Leads(props) {
           style={{
             marginTop: 30,
             borderRadius: 5,
-            width: '30%',
+            width: '23%',
             height: 40,
             alignContent: 'center',
             justifyContent: 'center',
@@ -151,7 +152,13 @@ export default function Leads(props) {
               // backgroundColor: colors.primary,
             }}
             onPress={() => setSelected(1)}>
-            <TextBox style={{color: '#fff', fontWeight: 'bold', fontSize: 14}}>
+            <TextBox
+              style={{
+                color: '#fff',
+                fontWeight: 'bold',
+                fontSize: 14,
+                textAlign: 'center',
+              }}>
               Callback
             </TextBox>
           </TouchableOpacity>
@@ -163,7 +170,7 @@ export default function Leads(props) {
           style={{
             marginTop: 30,
             borderRadius: 5,
-            width: '30%',
+            width: '23%',
             height: 40,
             alignContent: 'center',
             justifyContent: 'center',
@@ -178,7 +185,13 @@ export default function Leads(props) {
               // backgroundColor: colors.primary,
             }}
             onPress={() => setSelected(2)}>
-            <TextBox style={{color: '#fff', fontWeight: 'bold', fontSize: 14}}>
+            <TextBox
+              style={{
+                color: '#fff',
+                fontWeight: 'bold',
+                fontSize: 14,
+                textAlign: 'center',
+              }}>
               Site Visit
             </TextBox>
           </TouchableOpacity>
@@ -190,7 +203,7 @@ export default function Leads(props) {
           style={{
             marginTop: 30,
             borderRadius: 5,
-            width: '30%',
+            width: '23%',
             height: 40,
             alignContent: 'center',
             justifyContent: 'center',
@@ -205,12 +218,52 @@ export default function Leads(props) {
               // backgroundColor: colors.primary,
             }}
             onPress={() => setSelected(3)}>
-            <TextBox style={{color: '#fff', fontWeight: 'bold', fontSize: 14}}>
+            <TextBox
+              style={{
+                color: '#fff',
+                fontWeight: 'bold',
+                fontSize: 14,
+                textAlign: 'center',
+              }}>
               Organic Leads
             </TextBox>
           </TouchableOpacity>
         </LinearGradient>
+        <LinearGradient
+          start={{x: 0, y: 0}}
+          end={{x: 0, y: 1}}
+          colors={['#96939e', '#2b263e']}
+          style={{
+            marginTop: 30,
+            borderRadius: 5,
+            width: '23%',
+            height: 40,
+            alignContent: 'center',
+            justifyContent: 'center',
+          }}>
+          <TouchableOpacity
+            style={{
+              width: 'auto',
+              // borderRadius: 5,
+
+              alignItems: 'center',
+              justifyContent: 'center',
+              // backgroundColor: colors.primary,
+            }}
+            onPress={() => setSelected(4)}>
+            <TextBox
+              style={{
+                color: '#fff',
+                fontWeight: 'bold',
+                fontSize: 14,
+                textAlign: 'center',
+              }}>
+              Request/Book Now
+            </TextBox>
+          </TouchableOpacity>
+        </LinearGradient>
       </View>
+
       <ScrollView
         style={{
           flex: 1,
@@ -232,6 +285,8 @@ export default function Leads(props) {
               <MySiteVisitRequests />
             ) : selected === 3 ? (
               <MyOrgaicLeadsRequests />
+            ) : selected === 4 ? (
+              <MyRequestsAndBookNow />
             ) : null
           ) : (
             <View
