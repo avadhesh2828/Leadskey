@@ -88,141 +88,163 @@ export default function Login(props) {
     console.log('Login+++++++++++++');
   }
   return (
-    <ScrollView
-      style={{flex: 1, width: '100%', backgroundColor: colors.background}}>
-      <KeyboardAvoidingView
-        style={{
-          alignItems: 'center',
-          flex: 1,
-          padding: 10,
-          justifyContent: 'space-around',
-        }}>
-        <View
+    <LinearGradient
+      start={{x: 0, y: 0}}
+      end={{x: 0, y: 1}}
+      colors={['#374158', '#272339', '#374158']}
+      style={{
+        flex: 5,
+        width: '100%',
+        height: '100%',
+        justifyContent: 'center',
+        alignItems: 'center',
+      }}>
+      <ScrollView style={{width: '100%'}}>
+        <KeyboardAvoidingView
           style={{
-            width: '20%',
-            justifyContent: 'center',
             alignItems: 'center',
-            margin: 5,
+            flex: 1,
+            padding: 10,
+            justifyContent: 'space-around',
           }}>
-          <Image
-            style={{width: 75, height: 75}}
-            resizeMode="center"
-            source={require('../assets/logo.png')}
-          />
-        </View>
-        <View>
-          <TextBox
-            style={{fontSize: 24, textAlign: 'center', color: colors.white}}>
-            {'Login Here'}
-          </TextBox>
-          <TextBox
-            style={{
-              fontSize: 12,
-              marginTop: 10,
-              color: colors.primary,
-              textAlign: 'center',
-            }}>
-            {'Please enter Registered mobile Number\nand Password to login'}
-          </TextBox>
-          {error && (
-            <TextBox
-              style={{
-                fontSize: 16,
-                margin: 15,
-                color: '#f00',
-                textAlign: 'center',
-              }}>
-              {errorMsg}
-            </TextBox>
-          )}
-        </View>
-
-        <View style={{width: '80%', marginHorizontal: 20, marginTop: 10}}>
-          {/* <Text style={{ margin: 20, fontSize: 16 }}>Phone Number</Text> */}
-          <TextInput
-            autoFocus={true}
-            selectionColor={colors.primary}
-            placeholder="Phone Number"
-            placeholderTextColor={'#666'}
-            keyboardType="phone-pad"
-            maxLength={10}
-            value={mobile}
-            style={{
-              paddingVertical: 5,
-              paddingHorizontal: 20,
-              borderRadius: 5,
-              fontSize: 16,
-              borderWidth: 1,
-              textAlign: 'center',
-              borderColor: colors.primary,
-              color: colors.white,
-              backgroundColor: colors.background2,
-            }}
-            onChangeText={text => setMobile(text)}
-          />
-          {/* <Text style={{ margin: 20, fontSize: 16 }}>Password</Text> */}
-          <TextInput
-            selectionColor={colors.primary}
-            placeholder="Password"
-            placeholderTextColor={'#666'}
-            secureTextEntry={true}
-            value={password}
-            style={{
-              marginTop: 20,
-              paddingVertical: 5,
-              paddingHorizontal: 20,
-              borderRadius: 5,
-              fontSize: 16,
-              borderWidth: 1,
-              textAlign: 'center',
-              borderColor: colors.primary,
-              color: colors.white,
-              backgroundColor: colors.background2,
-            }}
-            onChangeText={text => setPassword(text)}
-          />
           <View
             style={{
-              width: '100%',
+              width: '20%',
               justifyContent: 'center',
               alignItems: 'center',
+              paddingTop: spacing(30),
+              margin: 5,
             }}>
-            <LinearGradient
-              start={{x: 0, y: 0}}
-              end={{x: 0, y: 1}}
-              colors={['#96939e', '#2b263e']}
-              style={{
-                marginTop: 30,
-                borderRadius: 20,
-                width: '50%',
-                height: 40,
-                alignContent: 'center',
-                justifyContent: 'center',
-              }}>
-              {loading ? (
-                <ActivityIndicator
-                  size={'large'}
-                  color={colors.primary}></ActivityIndicator>
-              ) : (
-                <TouchableOpacity
-                  style={{
-                    width: 'auto',
-                    // borderRadius: 5,
-
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    // backgroundColor: colors.primary,
-                  }}
-                  onPress={onPressLogin}>
-                  <TextBox
-                    style={{color: '#fff', fontWeight: 'bold', fontSize: 14}}>
-                    CONFIRM
-                  </TextBox>
-                </TouchableOpacity>
-              )}
-            </LinearGradient>
+            <Image
+              style={{width: 75, height: 75}}
+              resizeMode="center"
+              source={require('../assets/logo.png')}
+            />
           </View>
-          {/* {loading ? (
+
+          <View
+            style={{
+              width: '90%',
+              marginHorizontal: 20,
+              marginTop: 10,
+              flex: 2,
+              borderColor: colors.background,
+              borderWidth: 1,
+              shadowColor: colors.black,
+              shadowOffset: {width: 4, height: 4},
+              elevation: 15,
+              // shadowOpacity: 0.8,
+              shadowRadius: 3,
+              backgroundColor: colors.background2,
+              paddingHorizontal: spacing(20),
+              borderRadius: 10,
+              paddingVertical: spacing(30),
+            }}>
+            <TextBox
+              style={{
+                fontSize: 24,
+                textAlign: 'center',
+                color: colors.skyblue,
+                marginBottom: spacing(20),
+              }}>
+              {'LOGIN'}
+            </TextBox>
+            {/* <Text style={{ margin: 20, fontSize: 16 }}>Phone Number</Text> */}
+            <TextInput
+              autoFocus={true}
+              selectionColor={colors.primary}
+              placeholder="Phone Number"
+              placeholderTextColor={colors.gray}
+              keyboardType="phone-pad"
+              maxLength={10}
+              value={mobile}
+              style={{
+                paddingVertical: 5,
+                paddingHorizontal: 20,
+                borderRadius: 10,
+                fontSize: 16,
+                borderWidth: 0.75,
+                textAlign: 'center',
+                borderColor: colors.primary,
+                color: colors.white,
+                backgroundColor: colors.background2,
+              }}
+              onChangeText={text => setMobile(text)}
+            />
+            {/* <Text style={{ margin: 20, fontSize: 16 }}>Password</Text> */}
+            <TextInput
+              selectionColor={colors.primary}
+              placeholder="Enter Password"
+              placeholderTextColor={colors.gray}
+              secureTextEntry={true}
+              value={password}
+              style={{
+                marginTop: 20,
+                paddingVertical: 5,
+                paddingHorizontal: 20,
+                borderRadius: 10,
+                fontSize: 16,
+                borderWidth: 0.75,
+                textAlign: 'center',
+                borderColor: colors.primary,
+                color: colors.white,
+                backgroundColor: colors.background2,
+              }}
+              onChangeText={text => setPassword(text)}
+            />
+            {error && (
+              <TextBox
+                style={{
+                  fontSize: 16,
+                  margin: 15,
+                  color: '#f00',
+                  textAlign: 'center',
+                }}>
+                {errorMsg}
+              </TextBox>
+            )}
+            <View
+              style={{
+                width: '100%',
+                justifyContent: 'center',
+                alignItems: 'center',
+              }}>
+              <LinearGradient
+                start={{x: 0, y: 0}}
+                end={{x: 0, y: 1}}
+                colors={['#96939e', '#2b263e']}
+                style={{
+                  marginTop: 30,
+                  borderRadius: 10,
+                  width: '100%',
+                  height: 40,
+                  alignContent: 'center',
+                  justifyContent: 'center',
+                }}>
+                {loading ? (
+                  <ActivityIndicator
+                    size={'large'}
+                    color={colors.primary}></ActivityIndicator>
+                ) : (
+                  <TouchableOpacity
+                    style={{
+                      width: '100%',
+                      // borderRadius: 5,
+
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      // backgroundColor: colors.primary,
+                    }}
+                    onPress={onPressLogin}>
+                    <TextBox
+                      style={{color: '#fff', fontWeight: 'bold', fontSize: 14}}>
+                      Login Now
+                    </TextBox>
+                  </TouchableOpacity>
+                )}
+              </LinearGradient>
+            </View>
+            {/* {loading ? (
             <View style={{marginTop: 30, height: 40}}>
               <ActivityIndicator size={'large'}></ActivityIndicator>
             </View>
@@ -249,41 +271,53 @@ export default function Login(props) {
               </TouchableOpacity>
             </LinearGradient>
           )} */}
-        </View>
+            <View style={{alignItems: 'flex-end', marginTop: spacing(20)}}>
+              {/* <TextBox style={{color: colors.white, fontSize: 12}}>
+            Forget Password ?
+          </TextBox> */}
+              <TextBox
+                onPress={() => {
+                  props.navigation.navigate('ForgetPassword');
+                }}
+                style={{
+                  color: colors.primary,
+                  fontWeight: 'bold',
+                  fontSize: 14,
+                  textAlign: 'right',
+                }}>
+                RESET PASSWORD
+              </TextBox>
+            </View>
+          </View>
+        </KeyboardAvoidingView>
 
-        <View style={{height: 25}}></View>
-      </KeyboardAvoidingView>
-      <View style={{alignItems: 'center'}}>
-        <TextBox style={{color: colors.white, fontSize: 12}}>
-          Forget Password ?
-        </TextBox>
-        <TextBox
-          onPress={() => {
-            props.navigation.navigate('ForgetPassword');
-          }}
-          style={{color: colors.primary, fontWeight: 'bold', fontSize: 14}}>
-          RESET PASSWORD
-        </TextBox>
-      </View>
-      <View style={{alignItems: 'center', marginTop: 10}}>
-        <TextBox style={{color: colors.white, fontSize: 12}}>
-          Don't have an account ?
-        </TextBox>
-        <TextBox
-          onPress={() => {
-            props.navigation.navigate('Register');
-          }}
+        <View
           style={{
-            color: colors.primaryLight,
-            fontWeight: 'bold',
-            fontSize: 14,
+            alignItems: 'center',
+            marginTop: spacing(30),
+            flexDirection: 'row',
+            justifyContent: 'center',
           }}>
-          REGISTER NOW !
-        </TextBox>
-      </View>
-      <View style={{marginTop: spacing(30)}}>
-        {!loading ? <MyCarouselImage adsList={adsList} /> : null}
-      </View>
-    </ScrollView>
+          <TextBox style={{color: colors.white, fontSize: 12}}>
+            Don't have an account ?
+          </TextBox>
+          <TextBox
+            onPress={() => {
+              props.navigation.navigate('Register');
+            }}
+            style={{
+              color: colors.primaryLight,
+              fontWeight: 'bold',
+              fontSize: 14,
+              marginLeft: 5,
+            }}>
+            REGISTER NOW
+          </TextBox>
+        </View>
+        <View style={{marginTop: spacing(30)}}>
+          {!loading ? <MyCarouselImage adsList={adsList} /> : null}
+        </View>
+      </ScrollView>
+    </LinearGradient>
   );
 }

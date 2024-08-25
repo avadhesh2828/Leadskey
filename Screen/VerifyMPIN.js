@@ -142,125 +142,196 @@ export default function VerifyMPIN(props) {
   }
 
   return (
-    <View style={styles.container}>
-      <View
-        style={{
-          alignItems: 'center',
-          flex: 1,
-          padding: 10,
-          justifyContent: 'space-around',
-        }}>
+    <LinearGradient
+      start={{x: 0, y: 0}}
+      end={{x: 0, y: 1}}
+      colors={['#374158', '#272339', '#374158']}
+      style={{
+        flex: 5,
+        width: '100%',
+        height: '100%',
+        justifyContent: 'center',
+        alignItems: 'center',
+      }}>
+      <View style={styles.container}>
         <View
           style={{
-            width: '20%',
-            justifyContent: 'center',
             alignItems: 'center',
-            margin: 5,
-            flex: 1.2,
+            flex: 1,
+            padding: 10,
+            justifyContent: 'space-around',
           }}>
-          <Image
-            style={{width: 75, height: 75}}
-            resizeMode="center"
-            source={require('../assets/logo.png')}
-          />
-        </View>
-
-        <View style={{flex: 1}}>
-          <TextBox
-            style={{fontSize: 28, textAlign: 'center', color: colors.white}}>
-            {'Verify MPIN'}
-          </TextBox>
-          <TextBox
-            style={{
-              fontSize: 12,
-              marginTop: 10,
-              color: colors.primary,
-              textAlign: 'center',
-            }}>
-            Please entery your MPIN to login
-          </TextBox>
-          {error && (
-            <TextBox
-              style={{
-                fontSize: 12,
-                marginTop: 10,
-                color: '#f00',
-                textAlign: 'center',
-              }}>
-              {errorMsg}
-            </TextBox>
-          )}
-        </View>
-
-        <View style={{flex: 1, width: '100%', alignItems: 'center'}}>
-          <View style={{flex: 1, padding: 10}}>
-            <SmoothPinCodeInput
-              password
-              mask="﹡"
-              cellSize={36}
-              codeLength={4}
-              cellSpacing={15}
-              textStyle={{color: colors.white, fontSize: 24}}
-              cellStyle={{
-                borderWidth: 2,
-                borderRadius: 5,
-                borderColor: colors.primary,
-                backgroundColor: colors.background2,
-                width: 40,
-                height: 40,
-              }}
-              cellStyleFocused={{
-                borderColor: colors.primary,
-                backgroundColor: colors.white,
-              }}
-              value={mpin}
-              onTextChange={password => setMPin(password)}
-            />
-          </View>
           <View
             style={{
-              width: '100%',
+              width: '20%',
               justifyContent: 'center',
               alignItems: 'center',
-              marginVertical: spacing(15),
+              margin: 5,
+              flex: 1.2,
             }}>
-            <LinearGradient
-              start={{x: 0, y: 0}}
-              end={{x: 0, y: 1}}
-              colors={['#96939e', '#2b263e']}
-              style={{
-                marginTop: 30,
-                borderRadius: 20,
-                width: '50%',
-                height: 40,
-                alignContent: 'center',
-                justifyContent: 'center',
-              }}>
-              {loading ? (
-                <ActivityIndicator
-                  size={'large'}
-                  color={colors.primary}></ActivityIndicator>
-              ) : (
-                <TouchableOpacity
-                  style={{
-                    width: 'auto',
-                    // borderRadius: 5,
-
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    // backgroundColor: colors.primary,
-                  }}
-                  onPress={onPressLogin}>
-                  <TextBox
-                    style={{color: '#fff', fontWeight: 'bold', fontSize: 14}}>
-                    CONFIRM
-                  </TextBox>
-                </TouchableOpacity>
-              )}
-            </LinearGradient>
+            <Image
+              style={{width: 75, height: 75}}
+              resizeMode="center"
+              source={require('../assets/logo.png')}
+            />
           </View>
 
-          {/* {loading?(<View style={{ width: "80%", marginTop: 40 }}><ActivityIndicator size={"large"}/></View>):(<View style={{ width: "80%", marginTop: 40 }}>
+          <View
+            style={{
+              width: '90%',
+              marginHorizontal: 20,
+              marginTop: 10,
+              flex: 2,
+              borderColor: colors.background,
+              borderWidth: 1,
+              shadowColor: colors.black,
+              shadowOffset: {width: 4, height: 4},
+              elevation: 15,
+              // shadowOpacity: 0.8,
+              shadowRadius: 3,
+              backgroundColor: colors.background2,
+              paddingHorizontal: spacing(20),
+              borderRadius: 10,
+              // paddingVertical: spacing(30),
+              // justifyContent: 'center',
+              // alignItems: 'center',
+            }}>
+            <TextBox
+              style={{
+                fontSize: 24,
+                textAlign: 'center',
+                color: colors.skyblue,
+                marginVertical: spacing(20),
+              }}>
+              {' MPIN'}
+            </TextBox>
+            <View
+              style={{
+                width: '100%',
+                justifyContent: 'center',
+                alignItems: 'center',
+                marginVertical: spacing(15),
+              }}>
+              <SmoothPinCodeInput
+                password
+                mask="﹡"
+                cellSize={36}
+                codeLength={4}
+                cellSpacing={15}
+                textStyle={{color: colors.white, fontSize: 24}}
+                cellStyle={{
+                  borderWidth: 0.75,
+                  borderRadius: 5,
+                  borderColor: colors.primary,
+                  backgroundColor: colors.background2,
+                  width: 40,
+                  height: 40,
+                  marginVertical: spacing(20),
+                }}
+                cellStyleFocused={{
+                  borderColor: colors.primary,
+                  backgroundColor: colors.white,
+                }}
+                value={mpin}
+                onTextChange={password => setMPin(password)}
+              />
+            </View>
+            {error && (
+              <TextBox
+                style={{
+                  fontSize: 12,
+                  marginTop: 10,
+                  color: '#f00',
+                  textAlign: 'center',
+                }}>
+                {errorMsg}
+              </TextBox>
+            )}
+            <View
+              style={{
+                width: '100%',
+                justifyContent: 'center',
+                alignItems: 'center',
+                marginVertical: spacing(15),
+              }}>
+              <LinearGradient
+                start={{x: 0, y: 0}}
+                end={{x: 0, y: 1}}
+                colors={['#96939e', '#2b263e']}
+                style={{
+                  marginTop: 10,
+                  borderRadius: 10,
+                  width: '100%',
+                  height: 40,
+                  alignContent: 'center',
+                  justifyContent: 'center',
+                }}>
+                {loading ? (
+                  <ActivityIndicator
+                    size={'large'}
+                    color={colors.primary}></ActivityIndicator>
+                ) : (
+                  <TouchableOpacity
+                    style={{
+                      width: 'auto',
+                      // borderRadius: 5,
+
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      // backgroundColor: colors.primary,
+                    }}
+                    onPress={onPressLogin}>
+                    <TextBox
+                      style={{
+                        color: '#fff',
+                        fontWeight: 'bold',
+                        fontSize: 17,
+                      }}>
+                      VERIFY
+                    </TextBox>
+                  </TouchableOpacity>
+                )}
+              </LinearGradient>
+            </View>
+            <View
+              style={{
+                // flex: 1,
+
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                marginTop: spacing(30),
+              }}>
+              <TouchableOpacity
+                onPress={() => {
+                  setShowDialog2(true);
+                }}>
+                <TextBox
+                  style={{
+                    color: colors.primary,
+                    // fontWeight: 'bold',
+                    fontSize: 16,
+                    // textAlign: 'center',
+                  }}>
+                  Logout
+                </TextBox>
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={() => {
+                  props.navigation.navigate('ForgetMpin');
+                }}>
+                <TextBox
+                  style={{
+                    color: colors.primary,
+                    // fontWeight: 'bold',
+                    fontSize: 16,
+                    // textAlign: 'center',
+                  }}>
+                  Reset MPIN
+                </TextBox>
+              </TouchableOpacity>
+            </View>
+            {/* {loading?(<View style={{ width: "80%", marginTop: 40 }}><ActivityIndicator size={"large"}/></View>):(<View style={{ width: "80%", marginTop: 40 }}>
             <TouchableOpacity
               style={{
                 width: "auto",
@@ -277,84 +348,42 @@ export default function VerifyMPIN(props) {
               </TextBox>
             </TouchableOpacity>
           </View>)} */}
+          </View>
+
+          <View style={{flex: 2, marginTop: spacing(30)}}>
+            {!loading ? <MyCarouselImage adsList={adsList} /> : null}
+          </View>
         </View>
 
-        <View
-          style={{
-            flex: 1,
-            alignItems: 'center',
-            justifyContent: 'center',
-            marginVertical: spacing(8),
-          }}>
-          <TouchableOpacity
-            onPress={() => {
-              props.navigation.navigate('ForgetMpin');
-            }}>
-            <TextBox
-              style={{color: colors.white, fontSize: 12, textAlign: 'center'}}>
-              Forgot your MPIN?
-            </TextBox>
-            <TextBox
-              style={{
-                color: colors.primary,
-                fontWeight: 'bold',
-                fontSize: 14,
-                textAlign: 'center',
-              }}>
-              Reset MPIN
-            </TextBox>
-          </TouchableOpacity>
-        </View>
-        <View
-          style={{flex: 0.3, alignItems: 'center', justifyContent: 'center'}}>
-          <TouchableOpacity
-            onPress={() => {
-              setShowDialog2(true);
-            }}>
-            <TextBox
-              style={{
-                color: colors.primary,
-                fontWeight: 'bold',
-                fontSize: 14,
-                textAlign: 'center',
-              }}>
-              Logout
-            </TextBox>
-          </TouchableOpacity>
-        </View>
-        <View style={{flex: 2, marginTop: spacing(30)}}>
-          {!loading ? <MyCarouselImage adsList={adsList} /> : null}
-        </View>
+        <ConfirmationDialog
+          visible={showDialog}
+          // onRequestClose={() => setShowDialog(false)}
+          title="Your Sesson has been expired .Please login again to continue "
+          hideCancel
+          confirmText={'OK'}
+          onConfirm={() => {
+            setShowDialog(false);
+            logout();
+          }}
+        />
+        <ConfirmationDialog
+          visible={showDialog2}
+          onRequestClose={() => setShowDialog2(false)}
+          title="Are you sure to logout?"
+          onConfirm={() => {
+            setShowDialog2(false);
+            logout();
+          }}
+        />
       </View>
-
-      <ConfirmationDialog
-        visible={showDialog}
-        // onRequestClose={() => setShowDialog(false)}
-        title="Your Sesson has been expired .Please login again to continue "
-        hideCancel
-        confirmText={'OK'}
-        onConfirm={() => {
-          setShowDialog(false);
-          logout();
-        }}
-      />
-      <ConfirmationDialog
-        visible={showDialog2}
-        onRequestClose={() => setShowDialog2(false)}
-        title="Are you sure to logout?"
-        onConfirm={() => {
-          setShowDialog2(false);
-          logout();
-        }}
-      />
-    </View>
+    </LinearGradient>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.background,
+    // backgroundColor: colors.background,
   },
   containerAvoidView: {
     flex: 1,

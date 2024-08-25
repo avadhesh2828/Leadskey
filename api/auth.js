@@ -1505,11 +1505,7 @@ export const getAmenitiesList = async (phone, mpin, propertyType) => {
     mpin: mpin,
     property_type: propertyType,
   };
-  const result = await axios.post(`/api/v1/get-amenities`, body, {
-    headers: {
-      'Content-Type': 'multipart/form-data',
-    },
-  });
+  const result = await axios.post(`/api/v1/get-amenities`, body);
   console.log(result.data);
   return result.data;
 };

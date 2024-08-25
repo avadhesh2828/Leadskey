@@ -198,7 +198,7 @@ export default function CallingContact(props) {
     props.navigation.dispatch(
       StackActions.reset({
         index: 0,
-        actions: [NavigationActions.navigate({routeName: 'Wallet'})],
+        actions: [NavigationActions.navigate({routeName: 'AddProducts'})],
       }),
     );
   }

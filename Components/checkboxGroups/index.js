@@ -5,25 +5,30 @@ import {colors, spacing} from '../../constants/appStyles';
 import PropTypes from 'prop-types';
 import {BUTTON_TYPES} from '../../constants/variables';
 
-const Checkbox = ({title, selected, onPress}) => (
+const Checkbox = props => (
   <TouchableOpacity
-    style={[styles.radioButton, selected ? styles.active : null]}
-    onPress={onPress}>
+    style={[
+      styles.radioButton,
+      props?.customStyle,
+      props?.selected ? styles.active : null,
+    ]}
+    onPress={props?.onPress}>
+    {console.log('customStyle', props)}
     <View style={styles.radioButtonHolder}>
       <Image
         style={{
-          width: selected ? 18 : 25,
-          height: selected ? 18 : 25,
+          width: props?.selected ? 18 : 25,
+          height: props?.selected ? 18 : 25,
           // alignSelf: 'center',
         }}
         source={
-          selected
+          props?.selected
             ? require('../../assets/icon_images/checkbox.png')
             : require('../../assets/icon_images/unchecked.png')
         }
       />
     </View>
-    <Text style={[styles.buttonText, styles.inactive]}>{title}</Text>
+    <Text style={[styles.buttonText, styles.inactive]}>{props?.title}</Text>
   </TouchableOpacity>
 );
 
@@ -36,14 +41,16 @@ const CheckboxGroups = props => {
           {props.title}
         </Text>
       </View>
+      {console.log('customStyle1', props?.customStyle)}
       <View style={styles.containerButtons}>
         {props.options.map((option, index) => (
           <Checkbox
-            key={option.value}
+            key={index}
             title={option.title}
             value={option.value}
             selected={option.selected}
             onPress={() => props.setSelected(option.selected, index)}
+            customStyle={props?.customStyle}
           />
         ))}
       </View>

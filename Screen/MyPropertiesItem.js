@@ -270,7 +270,7 @@ export default function MyPropertiesItem(props) {
       style={{
         flex: 1,
         paddingVertical: 20,
-        paddingHorizontal: 10,
+        paddingHorizontal: 20,
         marginHorizontal: 20,
         backgroundColor: colors.background2,
         marginVertical: 10,
@@ -281,53 +281,20 @@ export default function MyPropertiesItem(props) {
       }}>
       <View
         style={{
-          flex: 1,
-          flexDirection: 'row',
-        }}>
-        <Image
-          style={{
-            flex: 1,
-            width: '40%',
-            height: 150,
-            // borderRadius: 25,
-          }}
-          resizeMode="cover"
-          source={
-            item?.image1
-              ? {
-                  uri: `https://myleadskey.com/public/image1/${item?.image1}`,
-                }
-              : require('../assets/icon_images/property1.png')
-          }
-        />
-        <View
-          style={{
-            flex: 1.2,
-            paddingLeft: 10,
-
-            flexDirection: 'column',
-          }}>
-          <Text style={[styles.hurryText, {fontSize: 16}]} numberOfLines={3}>
-            {item?.project_name}
-          </Text>
-          <Text style={[styles.hurryText, {fontSize: 14}]}>
-            {item?.company_name}
-          </Text>
-
-          <Text style={[styles.hurryText]} numberOfLines={3}>
-            {'Location: ' + item?.city_name + ',' + item?.state_name}
-          </Text>
-        </View>
-      </View>
-
-      <View
-        style={{
-          flex: 1,
-          marginTop: 10,
           flexDirection: 'row',
           justifyContent: 'space-between',
           alignItems: 'center',
+          mariginBottom: spacing(10),
         }}>
+        <View style={{flex: 1}}>
+          <Text
+            style={[styles.hurryText, {fontSize: 14, color: colors.primary}]}>
+            {item?.company_name}
+          </Text>
+          <Text style={[styles.hurryText, {fontSize: 16}]} numberOfLines={3}>
+            {item?.project_name}
+          </Text>
+        </View>
         <TouchableOpacity
           disabled={item?.status !== 2 && item?.status !== 9}
           onPress={() =>
@@ -337,7 +304,7 @@ export default function MyPropertiesItem(props) {
           }>
           <TextBox
             style={{
-              fontSize: spacing(18),
+              fontSize: spacing(14),
               fontWeight: 'bold',
               color:
                 item.status === 9 || !item?.image1
@@ -387,9 +354,112 @@ export default function MyPropertiesItem(props) {
             </TouchableOpacity>
           </View>
         ) : null}
+      </View>
+      <View
+        style={{
+          flex: 1,
+          flexDirection: 'row',
+          marginTop: spacing(10),
+        }}>
+        <Image
+          style={{
+            // flex: 1,
+            width: '30%',
+            height: spacing(100),
+
+            // borderRadius: 25,
+          }}
+          resizeMode="cover"
+          source={
+            item?.image1
+              ? {
+                  uri: `https://myleadskey.com/public/image1/${item?.image1}`,
+                }
+              : require('../assets/icon_images/property1.png')
+          }
+        />
+        <View
+          style={{
+            flex: 1.2,
+            paddingLeft: 10,
+
+            flexDirection: 'column',
+          }}>
+          <Text style={[styles.hurryText]} numberOfLines={3}>
+            {'Location: ' + item?.city_name + ',' + item?.state_name}
+          </Text>
+        </View>
+      </View>
+
+      <View
+        style={{
+          flex: 1,
+          marginTop: 10,
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+        }}>
         {item?.image1 ? (
           item.status !== 9 ? (
             <TouchableOpacity
+              style={{
+                borderRadius: spacing(15),
+                borderColor: colors.white,
+                borderWidth: 1,
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                paddingVertical: spacing(5),
+                paddingHorizontal: spacing(10),
+                width: 'auto',
+              }}
+              onPress={() => {
+                props.navigation.navigate('MyPropertiesSetting', {
+                  item: item,
+                  index: index,
+                  navigation: props.navigation,
+                  filterList: filterList[index],
+                  propertyId: propertyId,
+                  phone: phone,
+                  mpin: mpin,
+                });
+              }}>
+              <Image
+                source={require('../assets/icon_images/icon06.png')}
+                style={{
+                  width: spacing(24),
+                  height: spacing(24),
+                  tintColor: colors.white,
+                }}
+              />
+              <Text
+                style={[
+                  {
+                    fontSize: 14,
+                    marginLeft: spacing(5),
+                    color: colors.white,
+                  },
+                ]}
+                numberOfLines={3}>
+                {'Allow Agents'}
+              </Text>
+            </TouchableOpacity>
+          ) : null
+        ) : null}
+        {item?.image1 ? (
+          item.status !== 9 ? (
+            <TouchableOpacity
+              style={{
+                borderRadius: spacing(15),
+                borderColor: colors.white,
+                borderWidth: 1,
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                paddingVertical: spacing(5),
+                paddingHorizontal: spacing(10),
+                width: 'auto',
+              }}
               onPress={() => {
                 props.navigation.navigate('MyPropertiesSetting', {
                   item: item,
@@ -403,9 +473,20 @@ export default function MyPropertiesItem(props) {
               }}>
               <Ionicons
                 name="settings-outline"
-                size={30}
+                size={24}
                 color={colors.white}
               />
+              <Text
+                style={[
+                  {
+                    fontSize: 14,
+                    marginLeft: spacing(5),
+                    color: colors.white,
+                  },
+                ]}
+                numberOfLines={3}>
+                {'More Settings'}
+              </Text>
             </TouchableOpacity>
           ) : null
         ) : null}
@@ -540,8 +621,8 @@ const styles = StyleSheet.create({
     color: colors.white,
 
     fontWeight: '500',
-    paddingVertical: 5,
-    width: '80%',
+    // paddingVertical: 5,
+    width: '90%',
   },
   cardStyle: {
     width: '85%',

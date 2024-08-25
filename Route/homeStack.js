@@ -143,6 +143,11 @@ const headerStyle = {
   fontSize: 16,
 };
 
+const headerGradientStyle = {
+  backgroundColor: '#2f3248',
+  fontSize: 16,
+};
+
 const headerTintColor = '#fff';
 
 const RealEstateRightButton = props => {
@@ -245,9 +250,7 @@ const screens = {
   VerifyMPIN: {
     screen: VerifyMPIN,
     navigationOptions: {
-      headerTitle: () => <Title title="Verify MPIN" />,
-      headerStyle,
-      headerTintColor,
+      headerShown: false,
     },
   },
 
@@ -996,9 +999,7 @@ const screens = {
   ForgetMpin: {
     screen: ForgetMpin,
     navigationOptions: {
-      headerTitle: () => <Title title="Forget m-PIN" />,
-      headerStyle,
-      headerTintColor,
+      headerShown: false,
     },
   },
   VerifyMPINOtp: {
@@ -1183,25 +1184,19 @@ const Loginstack = {
   Login: {
     screen: Login,
     navigationOptions: {
-      headerTitle: () => <Title title="Login" />,
-      headerStyle,
-      headerTintColor,
+      headerShown: false,
     },
   },
   ForgetPassword: {
     screen: ForgetPassword,
     navigationOptions: {
-      headerTitle: () => <Title title="Forget Password" />,
-      headerStyle,
-      headerTintColor,
+      headerShown: false,
     },
   },
   VerifyPasswordOtp: {
     screen: VerifyPasswordOtp,
     navigationOptions: {
-      headerTitle: () => <Title title="Forget Password" />,
-      headerStyle,
-      headerTintColor,
+      headerShown: false,
     },
   },
   SetForgetPassword: {
@@ -1216,9 +1211,7 @@ const Loginstack = {
   Register: {
     screen: RegisterScreen,
     navigationOptions: {
-      headerTitle: () => <Title title="Register" />,
-      headerStyle,
-      headerTintColor,
+      headerShown: false,
     },
   },
   Verification: {

@@ -27,6 +27,7 @@ import ConfirmationDialog from '../Components/confirmationDialog';
 import DocumentPicker from 'react-native-document-picker';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import Loader from '../Components/loader';
+import LinearGradient from 'react-native-linear-gradient';
 
 export default function MyPropertiesSetting(props) {
   const [showDialog, setShowDialog] = React.useState(false);
@@ -302,14 +303,26 @@ export default function MyPropertiesSetting(props) {
       <Loader large />
     </View>
   ) : (
-    <View style={{flex: 1, width: '100%', backgroundColor: colors.background}}>
+    <LinearGradient
+      start={{x: 0, y: 0}}
+      end={{x: 0, y: 1}}
+      colors={['#374158', '#272339', '#374158']}
+      style={{
+        flex: 5,
+        width: '100%',
+        height: '100%',
+        justifyContent: 'center',
+        alignItems: 'center',
+      }}>
       {/* <HeaderBackButton {...props} title={'My Properties'} /> */}
       <ScrollView style={{flex: 1, width: '100%'}}>
         <View
           style={{
             flexDirection: 'row',
             justifyContent: 'flex-start',
+            alignItems: 'center',
             padding: 20,
+            backgroundColor: colors.background,
           }}>
           <TouchableOpacity
             onPress={() => {
@@ -341,12 +354,15 @@ export default function MyPropertiesSetting(props) {
             marginVertical: 10,
           }}>
           <View style={styles.rowComponenet}>
-            <Text style={[styles.realstateText, {textAlign: 'center'}]}>
-              {'Status'}
-            </Text>
+            <View>
+              <Text style={[styles.realstateText]}>{'Status'}</Text>
+              <Text style={[styles.subTitle]}>
+                {'Check the status to make live'}
+              </Text>
+            </View>
             <TextBox
               style={{
-                fontSize: spacing(18),
+                fontSize: spacing(14),
                 fontWeight: 'bold',
                 color: item.status === 9 ? '#f00' : statusColor[item?.status],
                 marginRight: spacing(15),
@@ -396,9 +412,12 @@ export default function MyPropertiesSetting(props) {
           ) : null}
 
           <View style={styles.rowComponenet}>
-            <Text style={[styles.realstateText, {textAlign: 'center'}]}>
-              {'Upload Contacts'}
-            </Text>
+            <View>
+              <Text style={[styles.realstateText]}>{'Upload Contacts'}</Text>
+              <Text style={[styles.subTitle]}>
+                {'Add contacts to assign telecaller'}
+              </Text>
+            </View>
             <TouchableOpacity
               onPress={() => setUploadPopup(true)}
               disabled={!(item.status == 2 || item.status == 1)}>
@@ -420,9 +439,14 @@ export default function MyPropertiesSetting(props) {
           </View>
 
           <View style={styles.rowComponenet}>
-            <Text style={[styles.realstateText, {textAlign: 'center'}]}>
-              {'Add Budget'}
-            </Text>
+            <View>
+              <Text style={[styles.realstateText]}>
+                {'Telemarketing Budget'}
+              </Text>
+              <Text style={[styles.subTitle]}>
+                {'Add Budget to start telemarketing'}
+              </Text>
+            </View>
             <TouchableOpacity
               onPress={() => {
                 if (item.status === 1 && item.paid_amount === 0) {
@@ -459,7 +483,7 @@ export default function MyPropertiesSetting(props) {
                 style={{
                   width: spacing(35),
                   height: spacing(35),
-                  tintColor: statusColor[1],
+                  tintColor: colors.primary,
                   // borderRadius: 25,
                   marginRight: spacing(20),
                 }}
@@ -470,9 +494,12 @@ export default function MyPropertiesSetting(props) {
           </View>
 
           <View style={styles.rowComponenet}>
-            <Text style={[styles.realstateText, {textAlign: 'center'}]}>
-              {'Assign Telecaller'}
-            </Text>
+            <View>
+              <Text style={[styles.realstateText]}>{'Assign Telecaller'}</Text>
+              <Text style={[styles.subTitle]}>
+                {'Assign telecaller to start telemarketing'}
+              </Text>
+            </View>
             <TouchableOpacity
               disabled={!(item.status == 2 || item.status == 1)}
               onPress={() => assignTelecaller(item)}>
@@ -481,7 +508,7 @@ export default function MyPropertiesSetting(props) {
                   width: spacing(35),
                   height: spacing(35),
                   marginRight: spacing(20),
-                  // borderRadius: 25,
+                  tintColor: colors.primary,
                 }}
                 resizeMode="contain"
                 source={require('../assets/icon_images/supportPublisher.png')}
@@ -490,9 +517,12 @@ export default function MyPropertiesSetting(props) {
           </View>
           {item.status !== 1 ? (
             <View style={styles.rowComponenet}>
-              <Text style={[styles.realstateText, {textAlign: 'center'}]}>
-                {'Edit Property'}
-              </Text>
+              <View>
+                <Text style={[styles.realstateText]}>{'Edit Property'}</Text>
+                <Text style={[styles.subTitle]}>
+                  {'Edit property to update feature'}
+                </Text>
+              </View>
               <TouchableOpacity
                 onPress={() =>
                   editProperty(item?.id, item?.property_type, item, filterList)
@@ -502,7 +532,7 @@ export default function MyPropertiesSetting(props) {
                     width: spacing(35),
                     height: spacing(35),
                     marginRight: spacing(20),
-                    // borderRadius: 25,
+                    tintColor: colors.primary,
                   }}
                   resizeMode="contain"
                   source={require('../assets/icon_images/pencil.png')}
@@ -511,9 +541,12 @@ export default function MyPropertiesSetting(props) {
             </View>
           ) : null}
           <View style={styles.rowComponenet}>
-            <Text style={[styles.realstateText, {textAlign: 'center'}]}>
-              {'Allow Brokers'}
-            </Text>
+            <View>
+              <Text style={[styles.realstateText]}> {'Allow Brokers'}</Text>
+              <Text style={[styles.subTitle]}>
+                {'All broker to sale property'}
+              </Text>
+            </View>
             <Switch
               trackColor={{false: '#767577', true: '#1ab394'}}
               thumbColor={'#ffffff'}
@@ -531,7 +564,7 @@ export default function MyPropertiesSetting(props) {
                     height: spacing(35),
                     marginHorizontal: spacing(20),
                     marginTop: spacing(5),
-                    // borderRadius: 25,
+                    tintColor: colors.primary,
                   }}
                   resizeMode="contain"
                   source={require('../assets/icon_images/icon15.png')}
@@ -566,9 +599,10 @@ export default function MyPropertiesSetting(props) {
             </View>
           ) : null}
           <View style={styles.rowComponenet}>
-            <Text style={[styles.realstateText, {textAlign: 'center'}]}>
-              {'Delete Property'}
-            </Text>
+            <View>
+              <Text style={[styles.realstateText]}> {'Add to Share Budget'}</Text>
+              <Text style={[styles.subTitle]}>{'Add budget to share property by user'}</Text>
+            </View>
             <TouchableOpacity onPress={() => setVisibleConfirmDelete(true)}>
               <Image
                 style={{
@@ -576,6 +610,49 @@ export default function MyPropertiesSetting(props) {
                   height: spacing(35),
                   marginRight: spacing(20),
                   // borderRadius: 25,
+                  tintColor: colors.primary,
+                }}
+                resizeMode="contain"
+                source={require('../assets/icon_images/delete.png')}
+              />
+            </TouchableOpacity>
+          </View>
+          <View style={styles.rowComponenet}>
+            <View>
+              <Text style={[styles.realstateText]}> {'Dedicated Numbers'}</Text>
+              <Text style={[styles.subTitle]}>
+                {'Assign dedicated phone number '}
+              </Text>
+            </View>
+            <TouchableOpacity onPress={() => setVisibleConfirmDelete(true)}>
+              <Image
+                style={{
+                  width: spacing(35),
+                  height: spacing(35),
+                  marginRight: spacing(20),
+                  // borderRadius: 25,
+                  tintColor: colors.primary,
+                }}
+                resizeMode="contain"
+                source={require('../assets/icon_images/delete.png')}
+              />
+            </TouchableOpacity>
+          </View>
+          <View style={styles.rowComponenet}>
+            <View>
+              <Text style={[styles.realstateText]}> {'Delete Property'}</Text>
+              <Text style={[styles.subTitle]}>
+                {'Delete this to delete permanently'}
+              </Text>
+            </View>
+            <TouchableOpacity onPress={() => setVisibleConfirmDelete(true)}>
+              <Image
+                style={{
+                  width: spacing(35),
+                  height: spacing(35),
+                  marginRight: spacing(20),
+                  // borderRadius: 25,
+                  tintColor: colors.primary,
                 }}
                 resizeMode="contain"
                 source={require('../assets/icon_images/delete.png')}
@@ -673,7 +750,7 @@ export default function MyPropertiesSetting(props) {
           />
         </View>
       </ScrollView>
-    </View>
+    </LinearGradient>
   );
 }
 
@@ -722,6 +799,12 @@ const styles = StyleSheet.create({
 
     fontWeight: '400',
   },
+  subTitle: {
+    fontSize: 12,
+    color: colors.skyblue,
+
+    fontWeight: '400',
+  },
   uploadContactsText: {
     fontSize: 14,
     color: colors.primary,
@@ -767,7 +850,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    margin: spacing(15),
+    marginHorizontal: spacing(15),
+    marginVertical: spacing(5),
+    backgroundColor: colors.background,
+    borderColor: 'white',
+    borderWidth: 1,
+    borderRadius: spacing(10),
+    padding: spacing(10),
   },
   brokerComissionCompo: {
     flex: 1,

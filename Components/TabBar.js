@@ -107,7 +107,7 @@ export default function TabBar(props) {
           <Image
             style={{width: 24, height: 24, tintColor: walletColor}}
             resizeMode="contain"
-            source={require('../assets/icon_images/icon02.png')}
+            source={require('../assets/icon_images/addProduct.png')}
           />
           {/* Golden color for save and earn icon is '#FFD700' */}
           {/* <Ionicons name="ios-clipboard" size={24} color={projectsColor} /> */}
@@ -156,8 +156,9 @@ export default function TabBar(props) {
               borderWidth: 2,
             }}>
             <Image
-              style={{width: 35, height: 35}}
-              source={require('../assets/icon_images/addProperty.png')}
+              style={{width: 20, height: 20}}
+              resizeMode="contain"
+              source={require('../assets/icon_images/addPropertyTab.png')}
             />
             {/* {props.screen === 'projects' ? (
             <Image
@@ -194,7 +195,10 @@ export default function TabBar(props) {
             width: '100%',
           }}
           onPress={props.onhelpPress}>
-          <McIcon name="navigation-variant" size={30} color={helpColor} />
+          <Image
+            style={{width: 24, height: 24}}
+            source={require('../assets/icon_images/addService.png')}
+          />
         </TouchableOpacity>
       </View>
 

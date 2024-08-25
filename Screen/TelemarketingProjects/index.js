@@ -1,17 +1,17 @@
-import React, { useEffect, useState } from 'react';
-import { StyleSheet, View, ScrollView } from 'react-native';
-import { projectsList, getPopularProjects, needTelecaller } from '../../api/auth';
-import { NavigationActions, StackActions } from 'react-navigation';
+import React, {useEffect, useState} from 'react';
+import {StyleSheet, View, ScrollView} from 'react-native';
+import {projectsList, getPopularProjects, needTelecaller} from '../../api/auth';
+import {NavigationActions, StackActions} from 'react-navigation';
 import TabBar from '../../Components/TabBar';
 import TextBox from '../../Components/textBox';
-import { useUserInfo } from '../../contexts/userInfo';
-import { colors, SCREEN_HEIGHT } from '../../constants/appStyles';
+import {useUserInfo} from '../../contexts/userInfo';
+import {colors, SCREEN_HEIGHT} from '../../constants/appStyles';
 import Loader from '../../Components/loader';
 import SearchInput from '../../Components/SearchInput';
 import TelemarketingProjectItem from './TelemarketingProjectItem';
 
 export default function TelemarketingProjects(props) {
-  const { user } = useUserInfo();
+  const {user} = useUserInfo();
 
   const phone = user?.mobile;
   const mpin = user?.mpin;
@@ -92,7 +92,7 @@ export default function TelemarketingProjects(props) {
     props.navigation.dispatch(
       StackActions.reset({
         index: 0,
-        actions: [NavigationActions.navigate({ routeName: 'Home' })],
+        actions: [NavigationActions.navigate({routeName: 'Home'})],
       }),
     );
   }
@@ -100,7 +100,7 @@ export default function TelemarketingProjects(props) {
     props.navigation.dispatch(
       StackActions.reset({
         index: 0,
-        actions: [NavigationActions.navigate({ routeName: 'Wallet' })],
+        actions: [NavigationActions.navigate({routeName: 'AddProducts'})],
       }),
     );
   }
@@ -108,17 +108,17 @@ export default function TelemarketingProjects(props) {
     props.navigation.dispatch(
       StackActions.reset({
         index: 0,
-        actions: [NavigationActions.navigate({ routeName: 'SaveEarn' })],
+        actions: [NavigationActions.navigate({routeName: 'SaveEarn'})],
       }),
     );
   }
-  function onProjectsPress() { }
+  function onProjectsPress() {}
 
   return (
-    <View style={{ flex: 1, width: '100%', backgroundColor: colors.background }}>
-      <ScrollView style={{ flex: 1, width: '100%' }}>
+    <View style={{flex: 1, width: '100%', backgroundColor: colors.background}}>
+      <ScrollView style={{flex: 1, width: '100%'}}>
         <SearchInput value={search} onChangeText={text => setSearch(text)} />
-        <View style={{ height: 10 }}></View>
+        <View style={{height: 10}}></View>
         <View
           style={{
             flexDirection: 'row',
@@ -168,13 +168,13 @@ export default function TelemarketingProjects(props) {
                 justifyContent: 'center',
                 flex: 1,
               }}>
-              <TextBox style={{ fontSize: 16, color: colors.white }}>
+              <TextBox style={{fontSize: 16, color: colors.white}}>
                 Data not available
               </TextBox>
             </View>
           )}
         </View>
-        <View style={{ height: 70 }}></View>
+        <View style={{height: 70}}></View>
       </ScrollView>
       <View
         style={{

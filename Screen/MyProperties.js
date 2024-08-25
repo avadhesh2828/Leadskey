@@ -29,12 +29,13 @@ import {
   statusColor,
 } from '../constants/appStyles';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-
+import AntDesign from 'react-native-vector-icons/AntDesign';
 import Loader from '../Components/loader';
 
 import MyPropertiesItem from './MyPropertiesItem';
 import ConfirmationDialog from '../Components/confirmationDialog';
 import {Toast} from 'react-native-toast-message/lib/src/Toast';
+import LinearGradient from 'react-native-linear-gradient';
 
 const realestateProperty = [
   {
@@ -192,49 +193,64 @@ export default function MyProperties(props) {
     </View>
   ) : (
     <>
-      <View
-        style={{flex: 1, width: '100%', backgroundColor: colors.background}}>
-        {/* <HeaderBackButton {...props} title={'My Properties'} /> */}
+      <LinearGradient
+        start={{x: 0, y: 0}}
+        end={{x: 0, y: 1}}
+        colors={['#374158', '#272339', '#374158']}
+        style={{
+          flex: 5,
+          width: '100%',
+          height: '100%',
+          justifyContent: 'center',
+          alignItems: 'center',
+        }}>
         <ScrollView style={{flex: 1, width: '100%'}}>
           <View
             style={{
               flexDirection: 'row',
               justifyContent: 'space-between',
               padding: 20,
+              backgroundColor: colors.background,
             }}>
-            <TouchableOpacity
-              onPress={() => {
-                props.navigation.dispatch(
-                  StackActions.reset({
-                    index: 0,
-                    actions: [
-                      NavigationActions.navigate({routeName: 'PublisherTabs'}),
-                    ],
-                  }),
-                );
+            <View
+              style={{
+                flexDirection: 'row',
+                justifyContent: 'flex-start',
+                alignItems: 'center',
               }}>
-              <Ionicons
-                name="chevron-back-outline"
-                size={30}
-                color={colors.white}
-              />
-            </TouchableOpacity>
-            <Text style={styles.realstateText}>My Properties</Text>
-
+              <TouchableOpacity
+                onPress={() => {
+                  props.navigation.dispatch(
+                    StackActions.reset({
+                      index: 0,
+                      actions: [
+                        NavigationActions.navigate({
+                          routeName: 'PublisherTabs',
+                        }),
+                      ],
+                    }),
+                  );
+                }}>
+                <Ionicons
+                  name="chevron-back-outline"
+                  size={30}
+                  color={colors.white}
+                />
+              </TouchableOpacity>
+              <Text style={[styles.realstateText, {textAlign: 'center'}]}>
+                My Properties
+              </Text>
+            </View>
             <TouchableOpacity
               style={{
                 borderRadius: 30,
                 borderColor: colors.background3,
-                borderWidth: 2,
+                // borderWidth: 2,
                 paddingVertical: 5,
                 paddingHorizontal: spacing(15),
               }}
-              onPress={() =>
-                data.length > 0 && !data[data?.length - 1]?.image1
-                  ? setShowPropertyDialog(true)
-                  : onPressNavigation('AddProperty')
-              }>
-              <Text style={styles.realstateText}>+</Text>
+              onPress={() => null}>
+              <AntDesign name="exclamationcircleo" size={24} color={'cyan'} />
             </TouchableOpacity>
           </View>
 
@@ -243,20 +259,39 @@ export default function MyProperties(props) {
               flexDirection: 'column',
               marginTop: 5,
             }}>
-            {data.map((item, index) => (
-              <>
-                <MyPropertiesItem
-                  item={item}
-                  index={index}
-                  navigation={props.navigation}
-                  filterList={data[index]}
-                  propertyId={data[index]?.id}
-                  phone={phone}
-                  mpin={mpin}
-                  callInit={() => getData()}
-                />
-              </>
-            ))}
+            {data?.length > 0 ? (
+              data.map((item, index) => (
+                <>
+                  <MyPropertiesItem
+                    item={item}
+                    index={index}
+                    navigation={props.navigation}
+                    filterList={data[index]}
+                    propertyId={data[index]?.id}
+                    phone={phone}
+                    mpin={mpin}
+                    callInit={() => getData()}
+                  />
+                </>
+              ))
+            ) : (
+              <Text
+                style={[
+                  styles.hurryText,
+                  {
+                    fontSize: 18,
+                    color: colors.primary,
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    width: '100%',
+                    height: '100%',
+                    textAlign: 'center',
+                    marginTop: '80%',
+                  },
+                ]}>
+                {'No Properties added'}
+              </Text>
+            )}
           </View>
         </ScrollView>
         <ConfirmationDialog
@@ -272,7 +307,24 @@ export default function MyProperties(props) {
             onEditProperty();
           }}
         />
-      </View>
+      </LinearGradient>
+      <TouchableOpacity
+        style={{
+          backgroundColor: colors.background,
+          paddingVertical: spacing(10),
+          paddingHorizontal: spacing(15),
+          justifyContent: 'center',
+          alignItems: 'center',
+        }}
+        onPress={() =>
+          data.length > 0 && !data[data?.length - 1]?.image1
+            ? setShowPropertyDialog(true)
+            : onPressNavigation('AddProperty')
+        }>
+        <Text style={[styles.realstateText, {fontSize: 14}]}>
+          Add New Property
+        </Text>
+      </TouchableOpacity>
     </>
   );
 }

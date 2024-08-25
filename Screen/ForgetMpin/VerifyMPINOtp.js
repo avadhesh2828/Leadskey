@@ -15,7 +15,7 @@ import CountDown from 'react-native-countdown-component';
 import SmoothPinCodeInput from 'react-native-smooth-pincode-input';
 import {forgetMPIN, forgetVerifyMPIN} from '../../api/auth';
 import {NavigationActions, StackActions} from 'react-navigation';
-import {colors} from '../../constants/appStyles';
+import {colors, spacing} from '../../constants/appStyles';
 import LinearGradient from 'react-native-linear-gradient';
 
 export default function VerifyMPINOtp(props) {
@@ -111,8 +111,18 @@ export default function VerifyMPINOtp(props) {
   }
 
   return (
-    <View style={styles.container}>
-      <KeyboardAvoidingView style={styles.containerAvoidView}>
+    <LinearGradient
+      start={{x: 0, y: 0}}
+      end={{x: 0, y: 1}}
+      colors={['#374158', '#272339', '#374158']}
+      style={{
+        flex: 5,
+        width: '100%',
+        height: '100%',
+        justifyContent: 'center',
+        alignItems: 'center',
+      }}>
+      <View style={styles.containerAvoidView}>
         <View>
           <TextBox
             style={{fontSize: 28, textAlign: 'center', color: colors.white}}>
@@ -139,7 +149,7 @@ export default function VerifyMPINOtp(props) {
               cellSize={36}
               codeLength={6}
               cellSpacing={10}
-              textStyle={{color:colors.white, fontSize: 24}}
+              textStyle={{color: colors.white, fontSize: 24}}
               cellStyle={{
                 borderWidth: 2,
                 borderRadius: 5,
@@ -203,22 +213,34 @@ export default function VerifyMPINOtp(props) {
           )}
         </View>
         <View
+          style={{
+            width: '100%',
+            justifyContent: 'center',
+            alignItems: 'center',
+            marginVertical: spacing(10),
+          }}>
+          <LinearGradient
+            start={{x: 0, y: 0}}
+            end={{x: 0, y: 1}}
+            colors={['#96939e', '#2b263e']}
             style={{
+              marginTop: 10,
+              borderRadius: 10,
               width: '100%',
+              height: 40,
+              alignContent: 'center',
               justifyContent: 'center',
-              alignItems: 'center',
             }}>
-            <LinearGradient
-              start={{x: 0, y: 0}}
-              end={{x: 0, y: 1}}
-              colors={['#96939e', '#2b263e']}
-              style={{marginTop: 30, borderRadius: 20,width:'50%',height: 40,alignContent:'center',justifyContent:'center'}}>
-              {loading?(<ActivityIndicator size={'large'} color={colors.primary}></ActivityIndicator>):(  
+            {loading ? (
+              <ActivityIndicator
+                size={'large'}
+                color={colors.primary}></ActivityIndicator>
+            ) : (
               <TouchableOpacity
                 style={{
                   width: 'auto',
                   // borderRadius: 5,
-                  
+
                   alignItems: 'center',
                   justifyContent: 'center',
                   // backgroundColor: colors.primary,
@@ -228,9 +250,10 @@ export default function VerifyMPINOtp(props) {
                   style={{color: '#fff', fontWeight: 'bold', fontSize: 14}}>
                   VERIFY
                 </TextBox>
-              </TouchableOpacity>)}
-              </LinearGradient>
-          </View>
+              </TouchableOpacity>
+            )}
+          </LinearGradient>
+        </View>
         {/* {loading ? (
           <View style={{width: '80%'}}>
             <ActivityIndicator size={'large'}></ActivityIndicator>
@@ -256,8 +279,8 @@ export default function VerifyMPINOtp(props) {
             </TouchableOpacity>
           </View>
         )} */}
-      </KeyboardAvoidingView>
-    </View>
+      </View>
+    </LinearGradient>
   );
 }
 
@@ -267,9 +290,9 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
   },
   containerAvoidView: {
-    flex: 1,
     alignItems: 'center',
-    padding: 10,
+    flex: 1,
+    paddingVertical: 10,
     justifyContent: 'space-around',
   },
   inputView: {

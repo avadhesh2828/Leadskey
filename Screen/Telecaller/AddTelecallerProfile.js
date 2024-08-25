@@ -47,6 +47,8 @@ import Loader from '../../Components/loader';
 import GradientButton from '../../Components/button/gradientButton';
 import getAppConfig from '../../config/appconfig';
 import SoundRecordDialog from '../../Components/SoundRecordDialog';
+import LinearGradient from 'react-native-linear-gradient';
+import CheckboxGroups from '../../Components/checkboxGroups';
 
 export default function AddTelecallerProfile(props) {
   const siteBaseUrl = getAppConfig().siteBaseUrl;
@@ -118,7 +120,19 @@ export default function AddTelecallerProfile(props) {
   ];
   console.log('languages', languages);
   const [photo, setPhoto] = useState(null);
+  const [selectedRadio1, setSelectedRadio1] = useState([]);
 
+  const [optionsWorkingShifts1, setOptionsWorkingShifts1] = useState([
+    {title: 'Pay per Call', value: 1, selected: false},
+    {title: 'Dedicated(Salary based)', value: 2, selected: false},
+  ]);
+
+  const [selectedRadio2, setSelectedRadio2] = useState([]);
+
+  const [optionsWorkingShifts2, setOptionsWorkingShifts2] = useState([
+    {title: 'Shift 1(10 AM - 2PM)', value: 1, selected: false},
+    {title: 'Shift 2(2 PM - 6PM)', value: 1, selected: false},
+  ]);
   const onPressInvest = () => {
     props.navigation.navigate('Invest');
   };
@@ -533,24 +547,54 @@ export default function AddTelecallerProfile(props) {
   };
 
   return (
-    <View style={{flex: 1, width: '100%', backgroundColor: colors.background}}>
+    <LinearGradient
+      start={{x: 0, y: 0}}
+      end={{x: 0, y: 1}}
+      colors={['#374158', '#272339', '#374158']}
+      style={{
+        flex: 5,
+        width: '100%',
+        height: '100%',
+        justifyContent: 'center',
+        alignItems: 'center',
+      }}>
       {console.log('Profile data is ', profile)}
       {console.log('editProfile data is ', editProfile)}
       {loadingProject ? (
-        <View style={{flex: 1, justifyContent: 'center'}}>
-          <Loader large />
-        </View>
+        // <View style={{justifyContent: 'center'}}>
+        <Loader large />
       ) : (
+        // </View>
         <ScrollView style={{flex: 1, width: '100%'}}>
-          <Text
+          {/* <Text
             style={{
-              fontSize: spacing(24),
-              color: colors.white,
+              fontSize: spacing(18),
+              color: colors.primary,
               marginTop: spacing(5),
               marginLeft: spacing(20),
             }}>
-            Fill Following Details
-          </Text>
+            I Can Work As
+          </Text> */}
+          <CheckboxGroups
+            title={'I Can Work As'}
+            selected={selectedRadio1}
+            setSelected={(value, index) => setSelectedRadio1(value, index)}
+            options={optionsWorkingShifts1}
+            customStyle={{
+              justifyContent: 'space-between',
+              alignItems: 'center',
+            }}
+          />
+          <CheckboxGroups
+            title={'Select Shfit'}
+            selected={selectedRadio2}
+            setSelected={(value, index) => setSelectedRadio2(value, index)}
+            options={optionsWorkingShifts2}
+            customStyle={{
+              justifyContent: 'space-between',
+              alignItems: 'center',
+            }}
+          />
           <View
             style={{
               flex: 1,
@@ -1041,7 +1085,7 @@ export default function AddTelecallerProfile(props) {
           setShowDialog(false);
         }}
       /> */}
-    </View>
+    </LinearGradient>
   );
 }
 
@@ -1083,7 +1127,7 @@ const styles = StyleSheet.create({
     flex: 1,
     // marginHorizontal: 5,
     padding: 5,
-    backgroundColor: colors.background,
+
     color: 'black',
     // ...boxShadow
   },
@@ -1106,10 +1150,11 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
     color: colors.white,
     paddingVertical: isIos ? 10 : undefined,
+    backgroundColor: colors.background,
   },
   dropdown: {
     height: 50,
-    backgroundColor: 'transparent',
+    backgroundColor: colors.background,
     // backgroundColor: colors.red,
     borderColor: '#ced4da',
     borderWidth: 1,
@@ -1144,5 +1189,6 @@ const styles = StyleSheet.create({
   },
   selectedStyle: {
     borderRadius: 12,
+    backgroundColor: colors.background,
   },
 });

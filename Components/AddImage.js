@@ -15,7 +15,7 @@ export const AddImage = props => {
         backgroundColor: colors.background,
         borderWidth: 1,
 
-        borderColor: 'skyblue',
+        borderColor: isDisable ? colors.gray : 'skyblue',
         borderStyle: 'dashed',
         color: colors.white,
         paddingVertical: 10,
@@ -31,14 +31,14 @@ export const AddImage = props => {
           height: 50,
           alignSelf: 'center',
           resizeMode: 'contain',
-          // tintColor: 'skyblue',
+          tintColor: isDisable ? colors.gray : 'skyblue',
         }}
         source={require('../assets/icon_images/cloud.png')}
       />
       <Text
         style={{
           fontSize: 14,
-          color: colors.white,
+          color: isDisable ? colors.gray : colors.white,
           fontWeight: '300',
           textAlign: 'center',
         }}>

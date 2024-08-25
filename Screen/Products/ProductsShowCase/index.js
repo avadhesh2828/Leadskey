@@ -227,9 +227,11 @@ export default function Services(props) {
           onProfilePress={() =>
             onPressTabNavigation(props.navigation, 'Profile')
           }
-          onWalletPress={() => onPressTabNavigation(props.navigation, 'Wallet')}
+          onWalletPress={() =>
+            onPressTabNavigation(props.navigation, 'AddProducts')
+          }
           onhelpPress={() =>
-            onPressTabNavigation(props.navigation, 'Dashboard')
+            onPressTabNavigation(props.navigation, 'AddServices')
           }
           onAddPropertyPress={props.navigation}
         />
