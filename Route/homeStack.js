@@ -131,6 +131,7 @@ import SharingsDetailsPublisher from '../Screen/ShareAndEarn/SharingsDetails';
 import TotalSharingsUser from '../Screen/ShareAndEarnUser/TotalSharingsUser';
 import TotalSharingsPublisher from '../Screen/ShareAndEarn/TotalSharingsPublisher';
 import AssignTelecaller from '../Screen/Publisher/AssignTelecaller';
+import Contact from '../Screen/Contact';
 const Title = ({title, color}) => (
   <Text
     style={{fontSize: 20, fontWeight: 'bold', color: color || colors.white}}>
@@ -249,6 +250,13 @@ const screens = {
 
   VerifyMPIN: {
     screen: VerifyMPIN,
+    navigationOptions: {
+      headerShown: false,
+    },
+  },
+
+  Contact: {
+    screen: Contact,
     navigationOptions: {
       headerShown: false,
     },
@@ -1174,8 +1182,15 @@ const screens = {
 };
 
 const Loginstack = {
-  Landing: {
-    screen: Landing,
+  // Landing: {
+  //   screen: Landing,
+  //   navigationOptions: {
+  //     headerShown: false,
+  //   },
+  // },
+
+  Register: {
+    screen: RegisterScreen,
     navigationOptions: {
       headerShown: false,
     },
@@ -1208,25 +1223,19 @@ const Loginstack = {
     },
   },
 
-  Register: {
-    screen: RegisterScreen,
+  SetPassword: {
+    screen: SetPassword,
     navigationOptions: {
-      headerShown: false,
+      headerTitle: () => <Title title="Set m-PIN" />,
+      headerStyle: {backgroundColor: '#374158'},
+      headerTintColor,
     },
   },
   Verification: {
     screen: Verification,
     navigationOptions: {
       headerTitle: () => <Title title="Verification" />,
-      headerStyle,
-      headerTintColor,
-    },
-  },
-  SetPassword: {
-    screen: SetPassword,
-    navigationOptions: {
-      headerTitle: () => <Title title="Set Password and m-PIN" />,
-      headerStyle,
+      headerStyle: {backgroundColor: '#374158'},
       headerTintColor,
     },
   },

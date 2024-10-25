@@ -49,7 +49,9 @@ const ServiceDetails = ({
       categories: object().required('Please select categories'),
       serviceName: string().trim().required('Please enter service name'),
       companyName: string().trim().required('Please enter company name'),
-      serviceDescription: string().trim(),
+      serviceDescription: string()
+        .trim()
+        .required('Please enter service description'),
       destinationURL: string().trim(),
       serviceType: string().trim().required('Please select service type'),
       // user: string().required('Please select user'),
@@ -70,9 +72,17 @@ const ServiceDetails = ({
     setFieldValue('categories', servicesDetailsById?.category_id);
     setFieldValue('serviceName', servicesDetailsById?.service_name);
     setFieldValue('companyName', servicesDetailsById?.company_name);
-    setFieldValue('serviceDescription', servicesDetailsById?.description);
+    setFieldValue(
+      'serviceDescription',
+      servicesDetailsById?.description ? servicesDetailsById?.description : '',
+    );
     setFieldValue('destinationURL', servicesDetailsById?.destination_url);
-    setFieldValue('serviceType', String(servicesDetailsById?.request_option));
+    setFieldValue(
+      'serviceType',
+      servicesDetailsById?.request_option
+        ? String(servicesDetailsById?.request_option)
+        : '',
+    );
     // setFieldValue('user', servicesDetailsById?.user_id);
   }, [servicesDetailsById]);
 
@@ -111,7 +121,14 @@ const ServiceDetails = ({
   };
 
   const checkValidations = () => {
-    const {categories, serviceName, companyName, serviceType, user} = values;
+    const {
+      categories,
+      serviceName,
+      companyName,
+      serviceType,
+      user,
+      serviceDescription,
+    } = values;
 
     if (!categories) {
       setFieldTouched('categories', true);
@@ -119,12 +136,20 @@ const ServiceDetails = ({
       return false;
     }
 
-    // if (!user) {
-    //   setFieldTouched('user', true);
-    //   setFieldError('user', 'Please select user');
-    //   return false;
-    // }
-
+    console.log('serviceDescription.length', serviceDescription.length);
+    if (!serviceDescription) {
+      setFieldTouched('serviceDescription', true);
+      setFieldError('serviceDescription', 'Please enter service description');
+      return false;
+    }
+    if (serviceDescription.length > 5000) {
+      setFieldTouched('serviceDescription', true);
+      setFieldError(
+        'serviceDescription',
+        'Service description accept maximum 5000 characters ',
+      );
+      return false;
+    }
     if (!serviceName) {
       setFieldTouched('serviceName', true);
       setFieldError('serviceName', 'Please enter service name');
@@ -137,7 +162,13 @@ const ServiceDetails = ({
       return false;
     }
 
-    if (!serviceType) {
+    console.log('error', errors, !serviceType, serviceType);
+    if (
+      // serviceType === '' ||
+      // serviceType === null ||
+      // serviceType === undefined
+      !serviceType
+    ) {
       // setFieldTouched('serviceType', true);
       setFieldError('serviceType', 'Please select service type');
       return false;
@@ -168,7 +199,7 @@ const ServiceDetails = ({
           company_name: companyName,
           description: serviceDescription,
           destination_url: destinationURL,
-          request_option: serviceType,
+          request_option: Number(serviceType),
           user_id: profile?.inv_id,
           service_id: service_id,
         };
@@ -300,6 +331,7 @@ const ServiceDetails = ({
             numberOfLines={4}
             style={{...Utils.my(10)}}
             placeholder="Enter Service Description"
+            maxLength={5000}
           />
         </View>
         {touched.serviceDescription && errors.serviceDescription ? (
@@ -393,7 +425,7 @@ const ServiceDetails = ({
             </View>
           </RadioButton.Group>
         </View>
-        {errors.serviceType ? (
+        {errors?.serviceType ? (
           <TextBox color={colors.red} fontSize={14} style={{...Utils.mb(5)}}>
             {errors.serviceType}
           </TextBox>

@@ -223,7 +223,7 @@ const MediaDetails = ({
       <ScrollView>
         <View style={{flexDirection: 'row', flexWrap: 'wrap'}}>
           {values?.mediaList.map((item, index) =>
-            item[0]?.image?.uri ? (
+            item?.image?.uri ? (
               <Pressable
                 onPress={() => handleImagePicker(index)}
                 style={{
@@ -250,7 +250,7 @@ const MediaDetails = ({
               <>
                 <AddImage
                   onPress={() => handleImagePicker(index)}
-                  isDisable={index > 0 && !values?.mediaList[0]?.uri}
+                  isDisable={index > 0 && !values?.mediaList[0]?.image?.uri}
                 />
               </>
             ),

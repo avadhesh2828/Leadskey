@@ -36,8 +36,10 @@ export default function MyProperties(props) {
           // let Projects = data.responseData?.Projects || [];
           // let reProjects = data.responseData?.Real_Estate_Project || [];
           let fillterData = [];
-          console.log('Projects', data?.responseData, fillterData);
-          fillterData = data?.responseData?.filter(item => item?.status === 1);
+          console.log('Projects', data?.responseData?.data, fillterData);
+          fillterData = data?.responseData?.data?.filter(
+            item => item?.status === 1,
+          );
           console.log('Projects', data, fillterData);
           setData(fillterData);
 

@@ -33,6 +33,8 @@ import {statusList} from '../constants/variables';
 import {TouchableOpacity} from 'react-native-gesture-handler';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {Toast} from 'react-native-toast-message/lib/src/Toast';
+import ConfirmationDialog from '../Components/confirmationDialog';
+import {deleteMyProduct} from '../api/auth';
 
 const ProductsListScreen = props => {
   const [productsList, setProductsListData] = useState([]);
@@ -55,6 +57,7 @@ const ProductsListScreen = props => {
   const [selectedProducts, setSelectedProducts] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('');
   const [packId, setPackId] = useState();
+  const [showPropertyDialog, setShowPropertyDialog] = useState(false);
 
   const [paymentOrderInitDetails, setPaymentOrderInitDetails] = useState();
 
@@ -189,6 +192,32 @@ const ProductsListScreen = props => {
       });
     } // Implement your login logic here
   };
+
+  const deleteProducts = item => {
+    setIsLoading(true);
+    deleteMyProduct(profile?.mobile, profile?.mpin, item?.id)
+      .then(data => {
+        if (data.status === true) {
+          Toast.show({
+            type: 'success',
+            text1: 'Product Deleted successfully ',
+          });
+          setShowPropertyDialog(false);
+          init();
+        }
+      })
+      .catch(er => {
+        Toast.show({
+          type: 'error',
+          text1: 'Failed To delete product',
+        });
+        console.log(er);
+      })
+      .finally(() => {
+        setIsLoading(false);
+      });
+  };
+
   const renderProductItem = ({item}) => (
     <View style={styles.userItem}>
       <Image
@@ -240,53 +269,85 @@ const ProductsListScreen = props => {
               ]}>{`Expiried on:${item?.expiry_date}`}</Text>
           ) : null}
         </View>
+        <View>
+          {statusList[2].value === item?.status ? (
+            <Button
+              style={{
+                justifyContent: 'center',
+                alignItems: 'center',
+                backgroundColor: colors.background3,
+              }}
+              onPress={() => getProductsPackages(item?.id, item?.category_id)}>
+              <Text style={[styles.statusText, {color: colors.white}]}>
+                Publish
+              </Text>
+            </Button>
+          ) : null}
 
-        {statusList[2].value === item?.status ? (
           <Button
             style={{
               justifyContent: 'center',
               alignItems: 'center',
               backgroundColor: colors.background3,
             }}
-            onPress={() => getProductsPackages(item?.id, item?.category_id)}>
+            onPress={() => deleteProducts(item)}>
             <Text style={[styles.statusText, {color: colors.white}]}>
-              Publish
+              Delete
             </Text>
           </Button>
-        ) : null}
+          {statusList[3].value === item?.status ? (
+            <Button
+              style={{
+                justifyContent: 'center',
+                alignItems: 'center',
+                backgroundColor: colors.background3,
+              }}
+              onPress={() => onRenewPackage(item)}>
+              <Text style={[styles.statusText, {color: colors.white}]}>
+                Renew
+              </Text>
+            </Button>
+          ) : null}
 
-        {statusList[3].value === item?.status ? (
-          <Button
-            style={{
-              justifyContent: 'center',
-              alignItems: 'center',
-              backgroundColor: colors.background3,
-            }}
-            onPress={() => onRenewPackage(item)}>
-            <Text style={[styles.statusText, {color: colors.white}]}>
-              Renew
-            </Text>
-          </Button>
-        ) : null}
-
-        {statusList[0].value === item?.status ||
-        statusList[2].value == item?.status ? (
-          <Button
-            style={{
-              justifyContent: 'center',
-              alignItems: 'center',
-              backgroundColor: colors.background3,
-            }}
-            onPress={() => {
-              // dispatch(setServiceDetailsData({}));
-              onPressTabNavigation(props.navigation, 'AddProducts', {
-                product_id: item?.id,
-              });
-            }}>
-            <Text style={[styles.statusText, {color: colors.white}]}>Edit</Text>
-          </Button>
-        ) : null}
+          {statusList[0].value === item?.status ||
+          statusList[2].value == item?.status ? (
+            <Button
+              style={{
+                justifyContent: 'center',
+                alignItems: 'center',
+                backgroundColor: colors.background3,
+              }}
+              onPress={() => {
+                // dispatch(setServiceDetailsData({}));
+                onPressTabNavigation(props.navigation, 'AddProducts', {
+                  product_id: item?.id,
+                });
+              }}>
+              <Text style={[styles.statusText, {color: colors.white}]}>
+                Edit
+              </Text>
+            </Button>
+          ) : null}
+        </View>
       </View>
+      <ConfirmationDialog
+        visible={showPropertyDialog}
+        confirmText="Complete"
+        cancelText="Delete"
+        onRequestClose={() => setShowPropertyDialog(false)}
+        title="One product pending. complete that or delete to add new one"
+        onCancel={() => {
+          deleteProducts(
+            filteredProductsList[filteredProductsList?.length - 1]?.id,
+          );
+        }}
+        onConfirm={() => {
+          onPressTabNavigation(props.navigation, 'AddProducts', {
+            product_id:
+              filteredProductsList[filteredProductsList?.length - 1]?.id,
+          });
+        }}
+      />
     </View>
   );
 
@@ -334,10 +395,13 @@ const ProductsListScreen = props => {
       <Button
         mode="contained"
         onPress={() =>
-          onPressTabNavigation(props.navigation, 'AddProducts', {
-            screenName: 'AddProductsScreen',
-            isFromProducts: true,
-          })
+          filteredProductsList.length > 0 &&
+          !filteredProductsList[filteredProductsList?.length - 1]?.image1
+            ? setShowPropertyDialog(true)
+            : onPressTabNavigation(props.navigation, 'AddProducts', {
+                screenName: 'AddProductsScreen',
+                isFromProducts: true,
+              })
         }
         style={[
           styles.addButton,
@@ -363,6 +427,7 @@ const ProductsListScreen = props => {
             : ''
         }
       />
+
       <RazorPayProducts
         ref={CashfreeAdsPaymentsProductsRef}
         id={selectedProducts}

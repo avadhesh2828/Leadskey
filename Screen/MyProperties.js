@@ -100,7 +100,7 @@ export default function MyProperties(props) {
         if (data.status) {
           // let Projects = data.responseData?.Projects || [];
           // let reProjects = data.responseData?.Real_Estate_Project || [];
-          setData(data.responseData);
+          setData(data.responseData?.data);
           console.log('myRealestateProjects', data);
           // setFilterList([...Projects, ...reProjects]);
         }

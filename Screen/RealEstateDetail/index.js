@@ -9,6 +9,7 @@ import {
   Image,
   Platform,
   ActivityIndicator,
+  Dimensions,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import TextBox from '../../Components/textBox';
@@ -34,6 +35,7 @@ import WhatsAppButton from '../../Components/button/whatsAppButton';
 import Share from 'react-native-share';
 import RNFetchBlob from 'rn-fetch-blob';
 import CarouselImage from '../../Components/ParallaxImageSlider/CarouselImage';
+import FastImage from 'react-native-fast-image';
 
 const images = ['image1', 'image2', 'image3', 'image4', 'image5', 'image6'];
 
@@ -41,6 +43,7 @@ const {OS, select} = Platform;
 const permissions = [];
 
 const dirs = RNFetchBlob.fs.dirs;
+const {width: screenWidth} = Dimensions.get('window');
 
 export default function RealEstateDetail(props) {
   const siteBaseUrl = getAppConfig().siteBaseUrl;
@@ -74,21 +77,6 @@ export default function RealEstateDetail(props) {
 
   const [message, setMessage] = useState('Please call me back');
   const [imagesList, setImagesList] = useState([]);
-  useEffect(() => {
-    const imagesList = [];
-    if (data.project) {
-      images.map(image => {
-        if (data?.project[image]) {
-          imagesList.push({
-            path: {
-              uri: `${siteBaseUrl}/public/${image}/${data?.project[image]}`,
-            },
-          });
-        }
-      });
-    }
-    setImagesList(imagesList);
-  }, []);
 
   useEffect(() => {
     getData();
@@ -99,9 +87,10 @@ export default function RealEstateDetail(props) {
     setLoading(true);
     realEstateDetails(project_id)
       .then(data => {
+        console.log('Realestate<<<', data.responseData);
         if (data.status) {
           setData(data.responseData);
-          console.log('R  ', data.responseData);
+          fetchImages(data?.responseData?.project);
         }
       })
       .catch(er => {
@@ -111,6 +100,23 @@ export default function RealEstateDetail(props) {
         console.log('Projects finally bllock');
         setLoading(false);
       });
+  };
+
+  const fetchImages = data => {
+    const imagesList = [];
+    if (data) {
+      images.map(image => {
+        if (data[image]) {
+          imagesList.push({
+            path: {
+              uri: `${siteBaseUrl}/public/${image}/${data[image]}`,
+            },
+          });
+        }
+      });
+    }
+    console.log('imagesList', imagesList);
+    setImagesList(imagesList);
   };
 
   const getAmmenities = () => {
@@ -259,20 +265,32 @@ export default function RealEstateDetail(props) {
               paddingBottom: 20,
             }}>
             <View style={{width: '100%'}}>
-              {imagesList.length ? (
-                <CarouselImage images={imagesList} />
-              ) : (
-                <View
+              {/* {imagesList.length ? ( */}
+              {/* // <CarouselImage images={imagesList} />
+              // ) : ( */}
+              <View
+                style={{
+                  width: screenWidth,
+                  height: screenWidth / 2 - 50,
+                  justifyContent: 'center',
+                  alignItems: 'center',
+
+                  borderRadius: 15,
+                }}>
+                <FastImage
                   style={{
-                    height: SCREEN_WIDTH / 2 - 50,
-                    justifyContent: 'center',
-                    alignItems: 'center',
+                    height: '100%',
+                    width: '85%',
+                    resizeMode: 'stretch',
+                    borderRadius: 15,
                     // backgroundColor: 'red',
-                    width: '100%',
-                  }}>
-                  <Loader></Loader>
-                </View>
-              )}
+                    // borderTopLeftRadius: 10,
+                    // borderBottomLeftRadius: 10,
+                  }}
+                  source={require('../../assets/realestate/image-2.jpg')}
+                />
+              </View>
+              {/* )} */}
             </View>
           </View>
           <View

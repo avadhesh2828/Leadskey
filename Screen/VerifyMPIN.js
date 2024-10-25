@@ -8,6 +8,11 @@ import {
   Image,
   Alert,
   Linking,
+  NativeEventEmitter,
+  NativeModules,
+  Platform,
+  Keyboard,
+  BackHandler,
 } from 'react-native';
 import {NavigationActions, StackActions} from 'react-navigation';
 import {getAdvertisementByPage, processLoginMPIN} from '../api/auth';
@@ -19,6 +24,9 @@ import LinearGradient from 'react-native-linear-gradient';
 import ConfirmationDialog from '../Components/confirmationDialog';
 import VersionCheck from 'react-native-version-check';
 import MyCarouselImage from '../Components/ParallaxImageSlider/imageSlider';
+import HyperSdkReact from 'hyper-sdk-react';
+import getAppConfig from '../config/appconfig';
+import {orderAPI, refundAPI, sessionAPI} from '../api/juspay';
 
 export default function VerifyMPIN(props) {
   // const {user, isRecording, callRecording, onCall, onUploaded} = useUserInfo();
@@ -57,11 +65,39 @@ export default function VerifyMPIN(props) {
       });
   }, []);
 
+  // useEffect(async () => {
+  //   setLoading(true);
+  //   await refundAPI(
+  //     {
+  //       unique_request_id: 'aba_145554',
+  //       amount: 1,
+  //     },
+  //     'abhdygd_hsgdg-sdajhjd10225',
+  //   )
+  //     .then(data => {
+  //       // if (data?.status) {
+
+  //       // setFatherName(data.responseData.father_name);
+  //       // setEmail(data.responseData.email);
+  //       // setAddress(data.responseData.address);
+  //       console.log('Youtube Video of user ', data);
+  //       // }
+  //     })
+  //     .catch(er => {
+  //       console.log('Error', er);
+  //     })
+  //     .finally(() => {
+  //       console.log('Youtube Video finally bllock');
+  //       setLoading(false);
+  //     });
+  // }, []);
+
   // useEffect(() => {
   //   if (__DEV__ && user.mobile) onPressLogin();
   // }, [user.mobile]);
   useEffect(() => {
     getLatestVersion();
+    // initiateJusPay();
   }, []);
 
   const getLatestVersion = async () => {
@@ -105,12 +141,16 @@ export default function VerifyMPIN(props) {
   }
 
   function onPressLogin() {
-    setLoading(true);
-    setError(false);
-    setErrorMsg('');
     console.log('login details', phone, mpin);
-
-    if (mpin !== '') {
+    if (!mpin) {
+      setError(true);
+      setErrorMsg('Please enter MPIN');
+      return;
+    }
+    try {
+      setLoading(true);
+      setError(false);
+      setErrorMsg('');
       console.log('setMpin to setAccounttransferpin', phone, mpin);
       processLoginMPIN(phone, mpin)
         .then(data => {
@@ -120,26 +160,182 @@ export default function VerifyMPIN(props) {
             // props.navigation.navigate("Home", { phone });
             onHomePress();
           } else {
-            props.navigation.navigate('Login', {phone});
+            setError(true);
+            setErrorMsg('Invalid m-PIN !');
           }
         })
         .catch(error => {
-          //alert
+          // alert;
+          console.log('Error in m-PIN validation', error);
           setError(true);
           setMPin('');
-          {
-            error?.message
-              ? setErrorMsg(error?.message)
-              : setErrorMsg('Invalid m-PIN !');
-          }
-          console.log('Error in m-PIN validation', error);
-          if (error?.response?.status === 500) {
+
+          error?.response?.data?.message
+            ? setErrorMsg(error?.response?.data?.message)
+            : setErrorMsg('Invalid m-PIN !');
+
+          if (error?.response?.data?.message != 'Invalid MPIN') {
             setShowDialog(true);
           }
         })
         .finally(() => setLoading(false));
+    } catch (error) {
+      console.log('error', error);
     }
   }
+
+  const initiateJusPay = async () => {
+    Keyboard.dismiss();
+    // const amount_in_paise = Number(5);
+
+    // if (amount_in_paise === 0) {
+    //   setFieldTouched('amount', true, false);
+    //   setFieldError('amount', 'Please enter a valid amount');
+    //   return;
+    // }
+
+    // const valueCheck = cartValue - user?.wallet_balance;
+
+    // if (amount_in_paise < valueCheck) {
+    //   setFieldTouched('amount', true, false);
+    //   setFieldError('amount', `Please recharge Rs.${valueCheck} to process the order.`);
+    //   return;
+    // }
+
+    // if (minAmount > amount_in_paise) {
+    //   setFieldTouched('amount', true, false);
+    //   setFieldError('amount', `Minimun recharge must be ₹${minAmount} to avail cashback promo.`);
+    //   return;
+    // }
+
+    try {
+      setLoading(true);
+      processPayment();
+    } catch (error) {
+      setLoading(false);
+    }
+  };
+
+  const processPayment = async () => {
+    try {
+      const amount_in_paise = Number(5);
+
+      const data = {
+        amount_in_paise,
+        phone: user?.mobile,
+      };
+
+      // getAdvertisementByPage()
+      //   .then(data => {
+      //     if (data?.status) {
+      //       HyperSdkReact.process(JSON.stringify(sdk_payload));
+      //     }
+      //   })
+      //   .catch(er => {
+      //     console.log('Error', er);
+      //   })
+      //   .finally(() => {
+      //     console.log('Youtube Video finally bllock');
+      //     setLoading(false);
+      //   });
+      HyperSdkReact.process(
+        JSON.stringify({
+          requestId: '7909a73722dd4cad90ec5dbc359c3121',
+          service: 'in.juspay.hyperpay',
+          payload: {
+            action: 'quickPay',
+            amount: '1.0',
+            clientAuthToken: 'tkn_f0929d90bb564379bbcc24e0441dab59',
+            clientAuthTokenExpiry: '2024-09-08T17:54:22Z',
+            clientId: 'varini',
+            collectAvsInfo: false,
+            currency: 'INR',
+            customerEmail: 'test@gmail.com',
+            customerId: 'dummycustomer1',
+            customerPhone: '9999999912',
+            environment: 'production',
+            merchantId: 'varini',
+            orderId: 'neko3pgdhxn-x8_rhh1',
+            service: 'in.juspay.hyperpay',
+          },
+        }),
+      );
+
+      //   await fetchJuspaySession(data);
+
+      // const {payload = {}} = sdk_payload;
+      // orderId = payload?.orderId;
+    } catch (error) {
+      console.log('error', error);
+      setLoading(false);
+    }
+  };
+
+  const handleHyperEvent = async resp => {
+    var data = JSON.parse(resp);
+
+    var event = data.event || '';
+    switch (event) {
+      case 'show_loader':
+        // show some loader here
+        // console.log('show some loader here');
+        break;
+      case 'hide_loader':
+        // hide the loader
+        // console.log('hide the loader');
+        break;
+      case 'initiate_result':
+        var {status} = data?.payload || {};
+        if (status === 'success') {
+          //handle success
+        }
+        break;
+      case 'process_result':
+        const {payload = {}} = data;
+        if (payload?.status === 'charged') {
+          try {
+            console.log('payload', payload);
+            // const reqPayload = {
+            //   transaction_id: orderId,
+            //   phone: user?.phone,
+            // };
+            // await validateJuspayOrder(reqPayload);
+            // Recharge Completed Events
+          } catch (error) {
+            console.log(error);
+          }
+        } else if (payload?.status === 'user_aborted') {
+          console.log('eror', error);
+        }
+
+        setLoading(false);
+        break;
+      default:
+        break;
+    }
+  };
+
+  const handleOnBackButtonPressed = () => {
+    return !HyperSdkReact.isNull() && HyperSdkReact.onBackPressed();
+  };
+
+  useEffect(() => {
+    const eventEmitter = new NativeEventEmitter(NativeModules.HyperSdkReact);
+    const eventListener = eventEmitter.addListener(
+      'HyperEvent',
+      handleHyperEvent,
+    );
+
+    BackHandler.addEventListener(
+      'hardwareBackPress',
+      handleOnBackButtonPressed,
+    );
+
+    return () => {
+      eventListener.remove();
+      BackHandler.removeEventListener('hardwareBackPress', () => null);
+    };
+  }, []);
 
   return (
     <LinearGradient
@@ -384,6 +580,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     // backgroundColor: colors.background,
+    width: '100%',
   },
   containerAvoidView: {
     flex: 1,

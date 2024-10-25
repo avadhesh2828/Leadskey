@@ -22,6 +22,7 @@
     "axios": "^0.27.2",
     "base-64": "^1.0.0",
     "formik": "^2.4.5",
+    "hyper-sdk-react": "^3.0.28",
     "lodash": "^4.17.21",
     "moment": "^2.29.4",
     "paths-js": "^0.4.11",
@@ -34,16 +35,19 @@
     "react-native-chart-kit": "^6.12.0",
     "react-native-circular-progress-indicator": "^4.4.0",
     "react-native-code-push": "^7.0.4",
+    "react-native-contacts": "^7.0.8",
     "react-native-countdown-component": "^2.7.1",
     "react-native-date-picker": "^4.2.0",
     "react-native-document-picker": "^8.2.0",
     "react-native-element-dropdown": "^2.9.0",
+    "react-native-fast-image": "^8.6.3",
     "react-native-fs": "^2.20.0",
     "react-native-gesture-handler": "^2.8.0",
     "react-native-get-random-values": "^1.8.0",
     "react-native-htmlview": "^0.16.0",
     "react-native-image-crop-picker": "^0.37.3",
     "react-native-image-slider-box": "^2.0.5",
+    "react-native-keyboard-aware-scroll-view": "^0.9.5",
     "react-native-linear-gradient": "^2.6.2",
     "react-native-multiple-select": "^0.5.11",
     "react-native-pager-view": "^5.4.25",
@@ -88,5 +92,6 @@
   },
   "jest": {
     "preset": "react-native"
-  }
+  },
+  "hyperSdkIOSVersion": "2.1.15"
 }

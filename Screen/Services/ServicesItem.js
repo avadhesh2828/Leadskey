@@ -12,6 +12,7 @@ import {
   realEstateDetails,
 } from '../../api/auth';
 import getAppConfig from '../../config/appconfig';
+import FastImage from 'react-native-fast-image';
 
 export default function ServicesItem(props) {
   const siteBaseUrl = getAppConfig().siteBaseUrl;
@@ -67,7 +68,7 @@ export default function ServicesItem(props) {
             marginRight: 15,
             borderTopLeftRadius: 10,
           }}>
-          <Image
+          <FastImage
             style={{
               height: 110,
               width: spacing(100),
@@ -75,12 +76,12 @@ export default function ServicesItem(props) {
               // borderTopLeftRadius: 10,
               // borderBottomLeftRadius: 10,
             }}
-            // source={require('../../assets/realestate/image.jpg')}
-            // resizeMode="contain"
+            // resizeMode={FastImage.resizeMode.contain}
             source={{
               uri: item?.image1
                 ? `${siteBaseUrl}/public/services/image1/${item?.image1}`
                 : `${siteBaseUrl}/public/assets/img/project.jpg`,
+              cache: FastImage.cacheControl.web,
             }}
           />
         </View>

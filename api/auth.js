@@ -17,24 +17,15 @@ export const processLoginMPIN = async (phone, mpin) => {
   return result;
 };
 
-export const registerAccount = async (
-  mobile,
-  otp,
-  name,
-  password,
-  confirmPassword,
-  mpin,
-  confirm_mpin,
-  fcmToken,
-) => {
+export const registerAccount = async (mobile, name, mpin, fcmToken) => {
   const body = {
     name: name,
     mobile: mobile,
-    otp: otp,
-    password: password,
-    cpassword: confirmPassword,
+    // otp: otp,
+    // password: password,
+    // cpassword: confirmPassword,
     mpin: mpin,
-    cmpin: confirm_mpin,
+    // cmpin: confirm_mpin,
     device_id: fcmToken,
   };
 
@@ -199,7 +190,8 @@ export const updateTelecallerProfile = async (
 ) => {
   const result = await axios
     .post(
-      `/api/v1/update-telecaller-profile?mobile=${phone}&mpin=${mpin}&nick_name=${name}&dob=${dob}&qualification=${qualification}&experience=${experience}&languages[]=${languages}&tc_profile_id=${id}`,
+      `/api/v1/
+      ?mobile=${phone}&mpin=${mpin}&nick_name=${name}&dob=${dob}&qualification=${qualification}&experience=${experience}&languages[]=${languages}&tc_profile_id=${id}`,
       imageData,
       {
         headers: {
@@ -353,8 +345,8 @@ export const zeropayReProject = async (phone, mpin, pr_id, cat_id, pack_id) => {
       body,
     )
     .catch(error => console.log('zeropay-re-project error is ', error));
-  console.log(result.data);
-  return result.data;
+  console.log(result);
+  return result;
 };
 export const zeropayProjectPayment = async (
   phone,
@@ -2262,6 +2254,15 @@ export const deleteMyProperty = async (phone, mpin, propertyId) => {
       return res.data;
     });
 };
+export const deleteMyProduct = async (phone, mpin, productId) => {
+  return axios
+    .post(
+      `/api/v1/product-delete?mobile=${phone}&mpin=${mpin}&product_id=${productId}`,
+    )
+    .then(res => {
+      return res.data;
+    });
+};
 
 export const getOrgainLeadsRequests = async (phone, mpin, propertyId) => {
   return axios
@@ -2727,6 +2728,42 @@ export const updateShareAndEarnBiddingServices = async body => {
 };
 export const updateShareAndEarnBiddingProducts = async body => {
   return axios.post(`/api/v1/update-product-se-bidding`, body).then(res => {
+    return res.data;
+  });
+};
+
+export const myRealestateAllProjects = async (per_page, page) => {
+  return axios
+    .post(
+      `/api/v1/get-realestate-properties-pagination?per_page=${per_page}&page=${page}`,
+    )
+    .then(res => {
+      return res.data;
+    });
+};
+
+export const myRealestateAllAgents = async (per_page, page, mobile, mpin) => {
+  return axios
+    .post(
+      `/api/v1/real-estate-agents-pagination?per_page=${per_page}&page=${page}&mobile=${mobile}&mpin=${mpin}`,
+    )
+    .then(res => {
+      return res.data;
+    });
+};
+
+export const deleteMyService = async (phone, mpin, serviceId) => {
+  return axios
+    .post(
+      `/api/v1/delete-service-publisher?mobile=${phone}&mpin=${mpin}&service_id=${serviceId}`,
+    )
+    .then(res => {
+      return res.data;
+    });
+};
+
+export const updateShareAndEarnLink = async body => {
+  return axios.post(`/api/v1/update-share-and-earn-link`, body).then(res => {
     return res.data;
   });
 };

@@ -36,30 +36,25 @@ export default function SetPassword(props) {
     if (name === '') {
       setError(true);
       setErrorMsg('Please Enter Your Name !');
-    } else if (password !== confirmPassword) {
+    }
+    // else if (password !== confirmPassword) {
+    //   setError(true);
+    //   setErrorMsg('Password and Confirm Password are not match!');
+    // }
+    else if (mpin === '') {
       setError(true);
-      setErrorMsg('Password and Confirm Password are not match!');
+      setErrorMsg('Enter m-PIN is empty');
     } else if (mpin !== confirm_mpin) {
       setError(true);
       setErrorMsg('m-PIN and Confirm m-PIN are not match !');
-    } else if (password === '') {
-      setError(true);
-      setErrorMsg('Enter password is empty');
-    } else if (mpin === '') {
-      setError(true);
-      setErrorMsg('Enter m-PIN is empty');
-    } else {
+    }
+    // else if (password === '') {
+    //   setError(true);
+    //   setErrorMsg('Enter password is empty');
+    // }
+    else {
       setLoading(true);
-      registerAccount(
-        mobile,
-        otp,
-        name,
-        password,
-        confirmPassword,
-        mpin,
-        confirm_mpin,
-        fcmToken,
-      )
+      registerAccount(mobile, name, mpin, fcmToken)
         .then(data => {
           console.log('setAccounttransctionPin', data);
           onLogin(data.responseData);
@@ -78,7 +73,17 @@ export default function SetPassword(props) {
     }
   }
   return (
-    <View style={{flex: 1, width: '100%', backgroundColor: colors.background}}>
+    <LinearGradient
+      start={{x: 0, y: 0}}
+      end={{x: 0, y: 1}}
+      colors={['#374158', '#272339', '#374158']}
+      style={{
+        flex: 5,
+        width: '100%',
+        height: '100%',
+        // justifyContent: 'center',
+        // alignItems: 'center',
+      }}>
       <KeyboardAvoidingView
         style={{
           alignItems: 'center',
@@ -124,7 +129,7 @@ export default function SetPassword(props) {
             }}
           />
 
-          <TextInput
+          {/* <TextInput
             placeholder="New Login Password"
             placeholderTextColor={colors.white}
             // autoFocus={true}
@@ -145,11 +150,11 @@ export default function SetPassword(props) {
               color: colors.white,
               backgroundColor: colors.background,
             }}
-          />
+          /> */}
           {/* <Text style={{ marginVertical: 20, fontSize: 16 }}>
             Confirm Login Password
           </Text> */}
-          <TextInput
+          {/* <TextInput
             placeholder="Confirm Login Password"
             placeholderTextColor={colors.white}
             selectionColor={colors.primary}
@@ -169,7 +174,7 @@ export default function SetPassword(props) {
               color: colors.white,
               backgroundColor: colors.background2,
             }}
-          />
+          /> */}
         </View>
         <View
           style={{
@@ -327,7 +332,7 @@ export default function SetPassword(props) {
 
         <View></View>
       </KeyboardAvoidingView>
-    </View>
+    </LinearGradient>
   );
 }
 

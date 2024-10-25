@@ -380,7 +380,7 @@ export default function SharingsDetailsPublisher(props) {
                   justifyContent: 'center',
                   alignItems: 'center',
                 }}>
-                <TextBox style={styles.lableText}>Earned</TextBox>
+                <TextBox style={styles.lableText}>Debited</TextBox>
                 <View style={{flexDirection: 'row', alignItems: 'center'}}>
                   <TextBox style={styles.priceText}>
                     ₹
@@ -599,7 +599,7 @@ export default function SharingsDetailsPublisher(props) {
                   <Text style={[styles.textStyle, {flex: 2}]}>
                     {'Date/Time'}
                   </Text>
-                  <Text style={[styles.textStyle, {flex: 1}]}>{'Earning'}</Text>
+                  <Text style={[styles.textStyle, {flex: 1}]}>{'Debited'}</Text>
                 </View>
               )}
             />

@@ -78,9 +78,9 @@ export default function RealEstateProductsItem(props) {
         }
       />
 
-      {/* <Text style={[styles.realstateText, {marginTop: 10}]} numberOfLines={2}>
-        Starts From : ₹ {realestatePriceData}
-      </Text> */}
+      <Text style={[styles.realstateText, {marginTop: 10}]} numberOfLines={2}>
+        Starts From : ₹ {item?.starting_price}
+      </Text>
       <Text
         style={[styles.realstateText, {marginTop: 10, width: spacing(200)}]}
         numberOfLines={1}>

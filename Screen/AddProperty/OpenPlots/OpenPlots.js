@@ -1113,7 +1113,7 @@ export function PropertyMediaOpenPlots(props) {
         copyTo: 'documentDirectory',
       });
       console.log('file', file, file[0]?.size / 1000);
-      if (file[0]?.size / 1000 <= 1000) {
+      if (file[0]?.size / 1000 <= 500) {
         let temp = {
           uri: file[0].fileCopyUri,
           name: file[0].name,

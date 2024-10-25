@@ -6,6 +6,7 @@ import com.facebook.react.ReactActivity;
 import com.facebook.react.ReactActivityDelegate;
 import com.facebook.react.ReactRootView;
 import org.devio.rn.splashscreen.SplashScreen;
+import in.juspay.hypersdkreact.HyperSdkReactModule;
 
 public class MainActivity extends ReactActivity {
   @Override
@@ -33,6 +34,8 @@ public class MainActivity extends ReactActivity {
     return new MainActivityDelegate(this, getMainComponentName());
   }
 
+  
+
   public static class MainActivityDelegate extends ReactActivityDelegate {
     public MainActivityDelegate(ReactActivity activity, String mainComponentName) {
       super(activity, mainComponentName);
@@ -45,5 +48,14 @@ public class MainActivity extends ReactActivity {
       reactRootView.setIsFabric(BuildConfig.IS_NEW_ARCHITECTURE_ENABLED);
       return reactRootView;
     }
+  }
+
+   @Override
+  public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+      if (HyperSdkReactModule.getPermissionRequestCodes().contains(requestCode)) {
+          HyperSdkReactModule.onRequestPermissionsResult(requestCode, permissions, grantResults);
+      } else {
+          super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+      }
   }
 }

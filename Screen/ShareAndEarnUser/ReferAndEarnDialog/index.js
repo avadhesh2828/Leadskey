@@ -1,5 +1,11 @@
-import React, {useEffect, useState} from 'react';
-import {View, TextInput} from 'react-native';
+import React, {useEffect, useRef, useState} from 'react';
+import {
+  View,
+  TextInput,
+  PermissionsAndroid,
+  Platform,
+  TouchableOpacity,
+} from 'react-native';
 import styles from './styles';
 import PropTypes from 'prop-types';
 import PopupView from '../../../Components/popup';
@@ -16,12 +22,24 @@ import {Toast} from 'react-native-toast-message/lib/src/Toast';
 import Share from 'react-native-share';
 import RNFS from 'react-native-fs';
 import {ActivityIndicator} from 'react-native-paper';
+import MCIcon from 'react-native-vector-icons/MaterialIcons';
 
 const ReferAndEarnDialog = props => {
-  const {project_id, mobile, mpin, setShowShareProperty, screenName} = props;
+  const {
+    project_id,
+    mobile,
+    mpin,
+    setShowShareProperty,
+    screenName,
+    shareMobile,
+    setShareMobile,
+    setModalVisible,
+    modalVisible,
+    navigation,
+    onRequestClose,
+  } = props;
   const [isLoading, setLoading] = useState(false);
   const [data, setData] = useState({});
-  const [shareMobile, setShareMobile] = useState('');
   const [validate, setValidate] = useState(true);
   const [error, setError] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
@@ -46,17 +64,17 @@ const ReferAndEarnDialog = props => {
       return false;
     }
 
-    if (shareMobile.length !== 10) {
-      setError(true);
-      setErrorMessage('Please enter valid mobile number');
-      return false;
-    }
+    // if (shareMobile.length !== 10) {
+    //   setError(true);
+    //   setErrorMessage('Please enter valid mobile number');
+    //   return false;
+    // }
 
-    if (!isValidIndianMobileNumber(shareMobile)) {
-      setError(true);
-      setErrorMessage('Please enter valid mobile number');
-      return false;
-    }
+    // if (!isValidIndianMobileNumber(shareMobile)) {
+    //   setError(true);
+    //   setErrorMessage('Please enter valid mobile number');
+    //   return false;
+    // }
     setError(false);
     return true;
   };
@@ -67,21 +85,21 @@ const ReferAndEarnDialog = props => {
       body = {
         mobile: mobile,
         mpin: mpin,
-        to_wa_number: shareMobile,
+        to_wa_number: '0' + cleanMobileNumber(shareMobile),
         property_id: project_id,
       };
     } else if (screenName === 'services') {
       body = {
         mobile: mobile,
         mpin: mpin,
-        to_wa_number: shareMobile,
+        to_wa_number: '0' + cleanMobileNumber(shareMobile),
         service_id: project_id,
       };
     } else {
       body = {
         mobile: mobile,
         mpin: mpin,
-        to_wa_number: shareMobile,
+        to_wa_number: '0' + cleanMobileNumber(shareMobile),
         product_id: project_id,
       };
     }
@@ -203,9 +221,33 @@ const ReferAndEarnDialog = props => {
     return base64Image;
   };
 
+  useEffect(() => {
+    navigation.addListener('beforeRemove', e => {
+      if (e.data.action.type === 'GO_BACK') {
+        // Your code here - this runs when the user is navigating back
+        shareMobile('');
+      }
+    });
+    // Clean up the event listener on component unmount
+    return;
+  }, [navigation]);
+
+  function cleanMobileNumber(number) {
+    // Remove leading +91 or 0 if present
+    number = number.replace(/^(\+91|0)/, '');
+
+    // Remove all non-digit characters (including spaces)
+    number = number.replace(/\D/g, '');
+
+    return number;
+  }
+
   return (
     <PopupView
-      onRequestClose={props.onRequestClose}
+      onRequestClose={data => {
+        shareMobile('');
+        props.onRequestClose(data);
+      }}
       visible={props.visible}
       cardStyle={styles.cardStyle}>
       <View
@@ -234,33 +276,60 @@ const ReferAndEarnDialog = props => {
         <View
           style={{paddingHorizontal: spacing(20), marginVertical: spacing(20)}}>
           {/* <TextBox color="white">Message: </TextBox> */}
-          <TextInput
-            value={shareMobile}
-            onChangeText={setShareMobile}
-            selectionColor={colors.primary}
-            placeholder="Please enter mobile no."
-            placeholderTextColor={colors.white}
-            keyboardType="numeric"
-            maxLength={10}
-            // multiline
+          <View
             style={{
-              paddingHorizontal: 20,
-              borderRadius: 10,
-              backgroundColor: colors.background2,
-              borderWidth: 1,
-              fontSize: 12,
-              borderColor: validate ? colors.primary : colors.red,
-              textAlign: 'left',
-              color: colors.white,
-              padding: 5,
-              // margin: 10,
-              marginTop: spacing(15),
+              flexDirection: 'row',
+              justifyConen: 'space-between',
+              alignItems: 'center',
               marginBottom: spacing(30),
-              // minHeight: spacing(80),
-              // maxHeight: spacing(200),
-              // width: '80%',
-            }}
-          />
+            }}>
+            <TextInput
+              value={shareMobile}
+              onChangeText={setShareMobile}
+              selectionColor={colors.primary}
+              placeholder="Please enter mobile no."
+              placeholderTextColor={colors.white}
+              keyboardType="numeric"
+              // maxLength={10}
+              // multiline
+              style={{
+                paddingHorizontal: 20,
+                borderRadius: 10,
+                backgroundColor: colors.background2,
+                borderWidth: 1,
+                fontSize: 12,
+                borderColor: validate ? colors.primary : colors.red,
+                textAlign: 'left',
+                color: colors.white,
+                padding: 5,
+                width: '80%',
+                // margin: 10,
+                // marginTop: spacing(15),
+                // marginBottom: spacing(30),
+                // minHeight: spacing(80),
+                // maxHeight: spacing(200),
+                // width: '80%',
+              }}
+            />
+            <TouchableOpacity
+              // disabled={isLoading}
+              // loading={isLoading}
+              style={{marginLeft: spacing(10)}}
+              onPress={() => {
+                onRequestClose();
+                navigation?.navigate('Contact', {
+                  onRequestClose: () => {
+                    setShowShareProperty(true);
+                  },
+                  onSelectContact: data => {
+                    setShowShareProperty(true);
+                    setShareMobile(data);
+                  },
+                });
+              }}>
+              <MCIcon color={colors.skyblue} name="contacts" size={30} />
+            </TouchableOpacity>
+          </View>
           {error && (
             <TextBox style={{color: 'red', marginBottom: 10, fontSize: 14}}>
               {errorMessage}
@@ -272,6 +341,7 @@ const ReferAndEarnDialog = props => {
             <Button
               // disabled={isLoading}
               // loading={isLoading}
+              style={{marginTop: spacing(15)}}
               onPress={() => {
                 onCallShareProperty();
               }}>

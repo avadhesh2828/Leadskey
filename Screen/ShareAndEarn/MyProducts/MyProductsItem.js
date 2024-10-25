@@ -1,5 +1,12 @@
 import React, {useState, useEffect, useRef} from 'react';
-import {View, Text, StyleSheet, TouchableOpacity, Image} from 'react-native';
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  Image,
+  Pressable,
+} from 'react-native';
 
 import TextBox from '../../../Components/textBox';
 import {colors, spacing, statusColor} from '../../../constants/appStyles';
@@ -7,6 +14,7 @@ import LinearGradient from 'react-native-linear-gradient';
 import {
   deleteMyProperty,
   getRealestatePropertySubscriptionPacks,
+  updateShareAndEarnLink,
   uploadComtact,
 } from '../../../api/auth';
 import {Toast} from 'react-native-toast-message/lib/src/Toast';
@@ -15,6 +23,12 @@ import ConfirmationDialog from '../../../Components/confirmationDialog';
 
 import DocumentPicker from 'react-native-document-picker';
 import Ionicons from 'react-native-vector-icons/Ionicons';
+import MCIcon from 'react-native-vector-icons/MaterialIcons';
+import RadioButtonGroups from '../../../Components/radioButtonGroups';
+const options = [
+  {title: 'Default link', value: '1'},
+  {title: 'Own link', value: '2'},
+];
 
 export default function MyProductsItem(props) {
   const [showDialog, setShowDialog] = React.useState(false);
@@ -30,6 +44,7 @@ export default function MyProductsItem(props) {
   const [packsPublisher, setPacksPublisher] = useState([]);
   const [visibleConfirmDelete, setVisibleConfirmDelete] = useState(false);
   //   const [item, setSelectedItem] = useState();
+  const [shareOption, setShareOption] = useState('1');
 
   const {
     item,
@@ -107,6 +122,30 @@ export default function MyProductsItem(props) {
       onGetPacks();
     }
   }, [showDialog]);
+
+  const updateShareLink = value => {
+    setLoadingPacks(true);
+    setShareOption(value);
+
+    updateShareAndEarnLink({
+      mobile: phone,
+      mpin: mpin,
+      product_id: item?.id,
+      share_link: value,
+    })
+      .then(data => {
+        if (data.status === true) {
+          console.log('updateShareAndEarnLink ', data);
+          // setPacks(data.responseData?.Packages);
+        }
+      })
+      .catch(er => {
+        console.log(er);
+      })
+      .finally(() => {
+        setLoadingPacks(false);
+      });
+  };
 
   const assignTelecaller = item => {
     // setSelectedItem(item);
@@ -266,13 +305,58 @@ export default function MyProductsItem(props) {
         style={{
           flex: 1,
           flexDirection: 'row',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+        }}>
+        <View>
+          {/* <Text style={[styles.hurryText, {fontSize: 12}]}>
+            {item?.company_name}
+          </Text> */}
+          <Text style={[styles.hurryText]} numberOfLines={3}>
+            {item?.product_name}
+          </Text>
+
+          {/* <Text
+            style={[styles.hurryText, {marginBottom: spacing(10)}]}
+            numberOfLines={3}>
+            {item?.city_name + ',' + item?.state_name}
+          </Text> */}
+        </View>
+
+        <View style={{flexDirection: 'row', alignItems: 'center'}}>
+          <TextBox
+            style={{
+              fontSize: 16,
+
+              color: colors.white,
+            }}>
+            Sharings:
+          </TextBox>
+          <TextBox style={styles.priceText}>{item?.earnings}</TextBox>
+
+          <Pressable
+            onPress={() =>
+              props.navigation.navigate('SharingsDetailsUser', {
+                id: item?.id,
+                screenName: 'products',
+                title: item?.product_name,
+              })
+            }>
+            <MCIcon name="arrow-right" size={50} color={colors.green} />
+          </Pressable>
+        </View>
+      </View>
+      <View
+        style={{
+          flex: 1,
+          flexDirection: 'row',
         }}>
         <Image
           style={{
-            flex: 1,
-            width: '40%',
+            // flex: 1,
+            width: '50%',
             height: 150,
-            // borderRadius: 25,
+            borderRadius: 5,
           }}
           resizeMode="cover"
           source={
@@ -283,244 +367,87 @@ export default function MyProductsItem(props) {
               : require('../../../assets/icon_images/property1.png')
           }
         />
-        <View
-          style={{
-            flex: 1.2,
-            paddingLeft: 10,
-
-            flexDirection: 'column',
-          }}>
-          <Text style={[styles.hurryText, {fontSize: 16}]} numberOfLines={3}>
-            {item?.product_name}
+        <View style={{paddingLeft: spacing(10)}}>
+          <Text style={[styles.hurryText, {fontSize: 14}]}>
+            {item?.supplier_name}
           </Text>
           <Text style={[styles.hurryText, {fontSize: 14}]}>
             {item?.category_name}
           </Text>
           <Text style={[styles.hurryText, {fontSize: 14}]}>
-            {item?.supplier_name}
+            {'Budget:-' + item?.sande_budget}
           </Text>
-
-          <Text style={[styles.hurryText]} numberOfLines={3}>
-            {'Location: ' + item?.city_name + ',' + item?.state_name}
+          <Text style={[styles.hurryText, {fontSize: 14}]}>
+            {'Bidding:-' + item?.sande_bidding}
           </Text>
-          <Text style={[styles.hurryText]} numberOfLines={3}>
-            {`* ${item?.sande_budget ? 'Available' : 'Minimum'} Budget:- ₹${
-              item?.sande_budget
-            }`}
-          </Text>
-          <Text style={[styles.hurryText]} numberOfLines={3}>
-            {`Minimum Bidding:- ₹${item?.sande_bidding}`}
-          </Text>
-          <TouchableOpacity
-            disabled={item?.status !== 2 && item?.status !== 9}
-            onPress={() =>
-              item.status === 9
-                ? renewSubscriptionOfPublisher(item)
-                : publishProject(item)
-            }>
-            <TextBox
-              style={{
-                marginVertical: spacing(10),
-                fontSize: spacing(18),
-                fontWeight: 'bold',
-                color:
-                  item.status === 9 || !item?.pincode
-                    ? '#f00'
-                    : statusColor[item?.status],
-              }}>
-              {!item?.pincode
-                ? 'Incomplete'
-                : item.status === 0
-                ? 'Under Verification'
-                : item.status === 1
-                ? 'Published'
-                : item.status === 2
-                ? 'Publish'
-                : item.status === 3
-                ? 'Waiting to be published'
-                : item.status === 4
-                ? 'Cancelled'
-                : item.status === 9
-                ? 'Expired'
-                : null}
-            </TextBox>
-          </TouchableOpacity>
-        </View>
-      </View>
-
-      <View
-        style={{
-          flex: 1,
-          marginTop: 10,
-          flexDirection: 'row',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-        }}>
-        {/* <MaterialCommunityIcons
-          color={colors.primary}
-          name="share-variant"
-          size={30}
-        /> */}
-
-        {/* {item.status === 9 ? (
-          <View style={styles.rowComponenet}>
-            <TouchableOpacity
-              onPress={() => renewSubscriptionOfPublisher(item)}
-              style={{
-                backgroundColor: colors.background3,
-                paddingHorizontal: spacing(20),
-                paddingVertical: spacing(10),
-                borderRadius: spacing(10),
-              }}>
-              <TextBox
-                style={{
-                  fontSize: spacing(16),
-                  fontWeight: 'bold',
-                  color: 'white',
-                }}>
-                {'Renew'}
-              </TextBox>
-            </TouchableOpacity>
-          </View>
-        ) : null}
-
-        {item?.pincode ? (
-          item.status !== 9 ? (
-            <TouchableOpacity
-              onPress={() => {
-                props.navigation.navigate('MyPropertiesSetting', {
-                  item: item,
-                  index: index,
-                  navigation: props.navigation,
-                  filterList: filterList[index],
-                  propertyId: propertyId,
-                  phone: phone,
-                  mpin: mpin,
-                });
-              }}>
-              <Ionicons
-                name="settings-outline"
-                size={30}
-                color={colors.white}
-              />
-            </TouchableOpacity>
-          ) : null
-        ) : null}
-        {!item?.pincode ? (
           <View
             style={{
+              flex: 1,
+              marginTop: 10,
               flexDirection: 'row',
-              justifyContent: 'flex-end',
-              alignItems: 'flex-end',
+              justifyContent: 'space-between',
+              alignItems: 'center',
             }}>
-            <TouchableOpacity
-              onPress={() =>
-                editProperty(item?.id, item?.property_type, item, filterList)
-              }>
-              <Image
-                style={{
-                  width: spacing(35),
-                  height: spacing(35),
-                  marginRight: spacing(20),
-                  // borderRadius: 25,
-                }}
-                resizeMode="contain"
-                source={require('../../../assets/icon_images/pencil.png')}
-              />
-            </TouchableOpacity>
-            <TouchableOpacity onPress={() => setVisibleConfirmDelete(true)}>
-              <Image
-                style={{
-                  width: spacing(35),
-                  height: spacing(35),
-                  marginRight: spacing(10),
-                  // borderRadius: 25,
-                }}
-                resizeMode="contain"
-                source={require('../../../assets/icon_images/delete.png')}
-              />
-            </TouchableOpacity>
+            {/* <Text style={[styles.hurryText, {fontSize: 14}]}> {``}</Text> */}
+            <LinearGradient
+              start={{x: 0, y: 0}}
+              end={{x: 0, y: 1}}
+              colors={['#96939e', '#2b263e']}
+              style={{
+                borderRadius: 15,
+                // width: '23%',
+                height: 30,
+                alignContent: 'center',
+                justifyContent: 'center',
+                paddingHorizontal: spacing(8),
+              }}>
+              <TouchableOpacity
+                style={
+                  {
+                    // width: 'auto',
+                    // borderRadius: 5,
+                    // alignItems: 'center',
+                    // justifyContent: 'center',
+                    // backgroundColor: colors.primary,
+                  }
+                }
+                onPress={() =>
+                  props.navigation.navigate('AddBudget', {
+                    item: item,
+                    screenName: 'products',
+                    title: item?.product_name,
+                  })
+                }>
+                <TextBox
+                  style={{
+                    color: '#fff',
+                    fontWeight: 'bold',
+                    fontSize: 14,
+                    textAlign: 'center',
+                  }}>
+                  Credits / Bid
+                </TextBox>
+              </TouchableOpacity>
+            </LinearGradient>
           </View>
-        ) : null} */}
-        <LinearGradient
-          start={{x: 0, y: 0}}
-          end={{x: 0, y: 1}}
-          colors={['#96939e', '#2b263e']}
+        </View>
+        {/* <View
           style={{
-            borderRadius: 5,
-            // width: '23%',
-            height: 40,
-            alignContent: 'center',
+            paddingTop: 10,
+            // backgroundColor: 'blue',
+            width: '95%',
             justifyContent: 'center',
-            paddingHorizontal: spacing(8),
-          }}>
-          <TouchableOpacity
-            style={{
-              width: 'auto',
-              // borderRadius: 5,
+            alignItems: 'center',
+          }}> */}
 
-              alignItems: 'center',
-              justifyContent: 'center',
-              // backgroundColor: colors.primary,
-            }}
-            onPress={() =>
-              props.navigation.navigate('AddBudget', {
-                item: item,
-                screenName: 'products',
-                title: item?.product_name,
-              })
-            }>
-            <TextBox
-              style={{
-                color: '#fff',
-                fontWeight: 'bold',
-                fontSize: 14,
-                textAlign: 'center',
-              }}>
-              {item?.sande_budget ? 'Add More' : 'Add to Share'}
-            </TextBox>
-          </TouchableOpacity>
-        </LinearGradient>
-        <LinearGradient
-          start={{x: 0, y: 0}}
-          end={{x: 0, y: 1}}
-          colors={['#96939e', '#2b263e']}
-          style={{
-            borderRadius: 5,
-            // width: '23%',
-            height: 40,
-            alignContent: 'center',
-            justifyContent: 'center',
-            paddingHorizontal: spacing(8),
-          }}>
-          <TouchableOpacity
-            style={{
-              width: 'auto',
-              // borderRadius: 5,
-
-              alignItems: 'center',
-              justifyContent: 'center',
-              // backgroundColor: colors.primary,
-            }}
-            onPress={() =>
-              props.navigation.navigate('SharingsDetailsPublisher', {
-                id: item?.id,
-                screenName: 'products',
-                title: item?.product_name,
-              })
-            }>
-            <TextBox
-              style={{
-                color: '#fff',
-                fontWeight: 'bold',
-                fontSize: 14,
-                textAlign: 'center',
-              }}>
-              Show Sharings
-            </TextBox>
-          </TouchableOpacity>
-        </LinearGradient>
+        {/* </View> */}
       </View>
+      <RadioButtonGroups
+        title={''}
+        options={options}
+        selected={shareOption}
+        setSelected={updateShareLink}
+      />
       {/* <ConfirmationDialog
         visible={visibleConfirmDelete}
         confirmText={'Yes'}
@@ -611,12 +538,11 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   hurryText: {
-    fontSize: 16,
+    fontSize: 20,
     color: colors.white,
 
     fontWeight: '500',
     paddingVertical: 5,
-    width: '80%',
   },
   cardStyle: {
     width: '85%',

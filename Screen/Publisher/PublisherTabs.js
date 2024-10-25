@@ -449,9 +449,9 @@ export default function PublisherTabs(props) {
                 <Image
                   style={styles.imageStyle}
                   // resizeMode="contain"
-                  source={require('../../assets/icon_images/contacts.png')}
+                  source={require('../../assets/icon_images/ads.png')}
                 />
-                <TextBox style={styles.lableText}>Post An Ads</TextBox>
+                <TextBox style={styles.lableText}>Post An Ad</TextBox>
               </TouchableOpacity>
             </Shadow>
 

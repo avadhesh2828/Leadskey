@@ -20,7 +20,12 @@ import {v4 as uuidv4} from 'uuid';
 
 import onPressTabNavigation from '../util/navigation';
 
-import {getServicesDetails, getServicesPackagesList} from '../api/auth';
+import {
+  deleteMyProduct,
+  deleteMyService,
+  getServicesDetails,
+  getServicesPackagesList,
+} from '../api/auth';
 import {useUserInfo} from '../contexts/userInfo';
 import {statusList} from '../constants/variables';
 import RazorPayServices from '../Services/razorPayServices';
@@ -29,6 +34,8 @@ import {Utils} from '../Components/Utils';
 import PacksDialog from '../Components/packsDialog';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import SubscriptionPopup from '../Components/SubscriptionPopup';
+import ConfirmationDialog from '../Components/confirmationDialog';
+import {Toast} from 'react-native-toast-message/lib/src/Toast';
 
 const ServicesListScreen = ({navigation}) => {
   const [transactionId, setTransactionId] = useState('Tr-' + uuidv4());
@@ -52,6 +59,7 @@ const ServicesListScreen = ({navigation}) => {
   const [servicesPackagesList, setServicesPackagesList] = useState([]);
   const [servicesList, setServicesListData] = useState([]);
   const [paymentOrderInitDetails, setPaymentOrderInitDetails] = useState();
+  const [showServiceyDialog, setShowServiceDialog] = useState(false);
 
   useEffect(() => {
     init();
@@ -145,6 +153,31 @@ const ServicesListScreen = ({navigation}) => {
     }, 500);
   };
 
+  const deleteService = item => {
+    setIsLoading(true);
+    deleteMyService(profile?.mobile, profile?.mpin, item?.id)
+      .then(data => {
+        if (data.status === true) {
+          Toast.show({
+            type: 'success',
+            text1: 'Service Deleted successfully ',
+          });
+          setShowServiceDialog(false);
+          init();
+        }
+      })
+      .catch(er => {
+        Toast.show({
+          type: 'error',
+          text1: 'Failed To delete service',
+        });
+        console.log(er);
+      })
+      .finally(() => {
+        setIsLoading(false);
+      });
+  };
+
   const renderUserItem = ({item}) => (
     <View style={styles.userItem}>
       <Image
@@ -195,53 +228,88 @@ const ServicesListScreen = ({navigation}) => {
               ]}>{`Expiried on:${item?.expiry_date}`}</Text>
           ) : null}
         </View>
+        <View>
+          {statusList[2].value === item?.status ? (
+            <Button
+              style={{
+                justifyContent: 'center',
+                alignItems: 'center',
+                backgroundColor: colors.background3,
+                marginTop: spacing(10),
+              }}
+              onPress={() => getServicesPackages(item?.id, item?.category_id)}>
+              <Text style={[styles.statusText, {color: colors.white}]}>
+                Publish
+              </Text>
+            </Button>
+          ) : null}
 
-        {statusList[2].value === item?.status ? (
+          {statusList[3].value === item?.status ? (
+            <Button
+              style={{
+                justifyContent: 'center',
+                alignItems: 'center',
+                backgroundColor: colors.background3,
+                marginTop: spacing(10),
+              }}
+              onPress={() => onRenewPackage(item)}>
+              <Text style={[styles.statusText, {color: colors.white}]}>
+                Renew
+              </Text>
+            </Button>
+          ) : null}
           <Button
             style={{
               justifyContent: 'center',
               alignItems: 'center',
               backgroundColor: colors.background3,
+              marginTop: spacing(10),
             }}
-            onPress={() => getServicesPackages(item?.id, item?.category_id)}>
+            onPress={() => deleteService(item)}>
             <Text style={[styles.statusText, {color: colors.white}]}>
-              Publish
+              Delete
             </Text>
           </Button>
-        ) : null}
-
-        {statusList[3].value === item?.status ? (
-          <Button
-            style={{
-              justifyContent: 'center',
-              alignItems: 'center',
-              backgroundColor: colors.background3,
-            }}
-            onPress={() => onRenewPackage(item)}>
-            <Text style={[styles.statusText, {color: colors.white}]}>
-              Renew
-            </Text>
-          </Button>
-        ) : null}
-
-        {statusList[0].value === item?.status ||
-        statusList[2].value == item?.status ? (
-          <Button
-            style={{
-              justifyContent: 'center',
-              alignItems: 'center',
-              backgroundColor: colors.background3,
-            }}
-            onPress={() => {
-              // dispatch(setServiceDetailsData({}));
-              onPressTabNavigation(navigation, 'AddServices', {
-                service_id: item?.id,
-              });
-            }}>
-            <Text style={[styles.statusText, {color: colors.white}]}>Edit</Text>
-          </Button>
-        ) : null}
+          {statusList[0].value === item?.status ||
+          statusList[2].value == item?.status ? (
+            <Button
+              style={{
+                justifyContent: 'center',
+                alignItems: 'center',
+                backgroundColor: colors.background3,
+                marginTop: spacing(10),
+              }}
+              onPress={() => {
+                // dispatch(setServiceDetailsData({}));
+                onPressTabNavigation(navigation, 'AddServices', {
+                  service_id: item?.id,
+                });
+              }}>
+              <Text style={[styles.statusText, {color: colors.white}]}>
+                Edit
+              </Text>
+            </Button>
+          ) : null}
+        </View>
       </View>
+      <ConfirmationDialog
+        visible={showServiceyDialog}
+        confirmText="Complete"
+        cancelText="Delete"
+        onRequestClose={() => setShowServiceDialog(false)}
+        title="One service pending. complete that or delete to add new one"
+        onCancel={() => {
+          deleteService(
+            filteredServicesList[filteredServicesList?.length - 1]?.id,
+          );
+        }}
+        onConfirm={() => {
+          onPressTabNavigation(navigation, 'AddServices', {
+            service_id:
+              filteredServicesList[filteredServicesList?.length - 1]?.id,
+          });
+        }}
+      />
     </View>
   );
 
@@ -289,12 +357,15 @@ const ServicesListScreen = ({navigation}) => {
       </ScrollView>
       <Button
         mode="contained"
-        onPress={() =>
-          navigation.navigate('AddServices', {
-            screenName: 'AddServices',
-            isFromServices: true,
-          })
-        }
+        onPress={() => {
+          filteredServicesList.length > 0 &&
+          !filteredServicesList[filteredServicesList?.length - 1]?.image1
+            ? setShowServiceDialog(true)
+            : navigation.navigate('AddServices', {
+                screenName: 'AddServices',
+                isFromServices: true,
+              });
+        }}
         style={[
           styles.addButton,
           {...Utils.backgroundColor(colors.background3)},

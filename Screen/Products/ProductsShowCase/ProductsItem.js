@@ -126,7 +126,7 @@ export default function ProductsItem(props) {
       <View
         style={{flexDirection: 'row', alignItems: 'flex-end', marginTop: 20}}>
         <View style={{flex: 1}}>
-          {/* {price ? (
+          {item?.starting_price ? (
             <Text
               style={{
                 color: colors.background3,
@@ -134,9 +134,9 @@ export default function ProductsItem(props) {
                 fontWeight: 'bold',
                 marginTop: 10,
               }}>
-              Starts From : ₹ {price}
+              Starts From : ₹ {item?.starting_price}
             </Text>
-          ) : null} */}
+          ) : null}
           {/* <View
             style={{marginTop: 10, flexDirection: 'row', alignItems: 'center'}}>
             {item?.property_possession ? (

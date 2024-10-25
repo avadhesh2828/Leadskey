@@ -16,6 +16,7 @@ import PacksDialog from '../../../Components/packsDialog';
 import GradientButton from '../../../Components/button/gradientButton';
 import {useUserInfo} from '../../../contexts/userInfo';
 import getAppConfig from '../../../config/appconfig';
+import FastImage from 'react-native-fast-image';
 
 export default function MyRealEstateProjectItem(props) {
   const siteBaseUrl = getAppConfig().siteBaseUrl;
@@ -79,7 +80,7 @@ export default function MyRealEstateProjectItem(props) {
             marginRight: 15,
             borderTopLeftRadius: 10,
           }}>
-          <Image
+          <FastImage
             style={{
               height: 110,
               width: 100,
@@ -87,11 +88,12 @@ export default function MyRealEstateProjectItem(props) {
               // borderBottomLeftRadius: 10,
             }}
             // source={require('../../../assets/realestate/image.jpg')}
-            resizeMode="contain"
+            resizeMode={FastImage.resizeMode.contain}
             source={{
               uri: item?.image1
                 ? `${siteBaseUrl}/public/image1/${item?.image1}`
                 : `${siteBaseUrl}/public/assets/img/project.jpg`,
+              cache: FastImage.cacheControl.web,
             }}
           />
         </View>

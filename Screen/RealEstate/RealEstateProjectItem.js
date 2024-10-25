@@ -12,6 +12,7 @@ import {
   realEstateDetails,
 } from '../../api/auth';
 import getAppConfig from '../../config/appconfig';
+import FastImage from 'react-native-fast-image';
 
 export default function RealEstateProjectItem(props) {
   const siteBaseUrl = getAppConfig().siteBaseUrl;
@@ -21,86 +22,86 @@ export default function RealEstateProjectItem(props) {
   // const project_id = item.id;
   const project_id = item?.id;
   const property_type = item?.property_type;
-  const [price, setPrice] = useState('');
+  // const [price, setPrice] = useState('');
 
-  useEffect(() => {
-    if (property_type === 'Openlands') {
-      getOpenlandsPriceString();
-    } else if (property_type === 'Villas') {
-      getVillaPriceString();
-    } else if (property_type === 'Plots') {
-      getPlotPriceString();
-    } else if (property_type === 'Flats') {
-      getFlatPriceString();
-    } else {
-      console.log('propery_type does not match', property_type);
-    }
-  }, []);
+  // useEffect(() => {
+  //   if (property_type === 'Openlands') {
+  //     getOpenlandsPriceString();
+  //   } else if (property_type === 'Villas') {
+  //     getVillaPriceString();
+  //   } else if (property_type === 'Plots') {
+  //     getPlotPriceString();
+  //   } else if (property_type === 'Flats') {
+  //     getFlatPriceString();
+  //   } else {
+  //     console.log('propery_type does not match', property_type);
+  //   }
+  // }, []);
 
-  const getOpenlandsPriceString = () => {
-    setLoading(true);
-    getOpenlandsPrice(project_id)
-      .then(data => {
-        if (data.status) {
-          setPrice(data.responseData);
-          console.log('getOpenlandsPrice ', data.responseData);
-        }
-      })
-      .catch(er => {
-        console.log(er);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
-  };
-  const getVillaPriceString = () => {
-    setLoading(true);
-    getVillaPrice(project_id)
-      .then(data => {
-        if (data.status) {
-          setPrice(data.responseData);
-          console.log('getVillaPrice ', data.responseData);
-        }
-      })
-      .catch(er => {
-        console.log(er);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
-  };
-  const getPlotPriceString = () => {
-    setLoading(true);
-    getPlotPrice(project_id)
-      .then(data => {
-        if (data.status) {
-          setPrice(data.responseData);
-          console.log('getPlotPrice ', data.responseData);
-        }
-      })
-      .catch(er => {
-        console.log(er);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
-  };
-  const getFlatPriceString = () => {
-    setLoading(true);
-    getFlatPrice(project_id)
-      .then(data => {
-        if (data.status) {
-          setPrice(data.responseData);
-          console.log('getFlatPrice ', data.responseData);
-        }
-      })
-      .catch(er => {
-        console.log(er);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
-  };
+  // const getOpenlandsPriceString = () => {
+  //   setLoading(true);
+  //   getOpenlandsPrice(project_id)
+  //     .then(data => {
+  //       if (data.status) {
+  //         setPrice(data.responseData);
+  //         console.log('getOpenlandsPrice ', data.responseData);
+  //       }
+  //     })
+  //     .catch(er => {
+  //       console.log(er);
+  //     })
+  //     .finally(() => {
+  //       setLoading(false);
+  //     });
+  // };
+  // const getVillaPriceString = () => {
+  //   setLoading(true);
+  //   getVillaPrice(project_id)
+  //     .then(data => {
+  //       if (data.status) {
+  //         setPrice(data.responseData);
+  //         console.log('getVillaPrice ', data.responseData);
+  //       }
+  //     })
+  //     .catch(er => {
+  //       console.log(er);
+  //     })
+  //     .finally(() => {
+  //       setLoading(false);
+  //     });
+  // };
+  // const getPlotPriceString = () => {
+  //   setLoading(true);
+  //   getPlotPrice(project_id)
+  //     .then(data => {
+  //       if (data.status) {
+  //         setPrice(data.responseData);
+  //         console.log('getPlotPrice ', data.responseData);
+  //       }
+  //     })
+  //     .catch(er => {
+  //       console.log(er);
+  //     })
+  //     .finally(() => {
+  //       setLoading(false);
+  //     });
+  // };
+  // const getFlatPriceString = () => {
+  //   setLoading(true);
+  //   getFlatPrice(project_id)
+  //     .then(data => {
+  //       if (data.status) {
+  //         setPrice(data.responseData);
+  //         console.log('getFlatPrice ', data.responseData);
+  //       }
+  //     })
+  //     .catch(er => {
+  //       console.log(er);
+  //     })
+  //     .finally(() => {
+  //       setLoading(false);
+  //     });
+  // };
 
   // const getData = () => {
   //   setLoading(true);
@@ -146,7 +147,7 @@ export default function RealEstateProjectItem(props) {
             marginRight: 15,
             borderTopLeftRadius: 10,
           }}>
-          <Image
+          <FastImage
             style={{
               height: 110,
               width: spacing(100),
@@ -154,12 +155,12 @@ export default function RealEstateProjectItem(props) {
               // borderTopLeftRadius: 10,
               // borderBottomLeftRadius: 10,
             }}
-            // source={require('../../assets/realestate/image.jpg')}
-            // resizeMode="contain"
+            resizeMode={FastImage.resizeMode.contain}
             source={{
               uri: item?.image1
                 ? `${siteBaseUrl}/public/image1/${item?.image1}`
                 : `${siteBaseUrl}/public/assets/img/project.jpg`,
+              cache: FastImage.cacheControl.web,
             }}
           />
         </View>
@@ -190,7 +191,7 @@ export default function RealEstateProjectItem(props) {
               fontWeight: 'bold',
               marginTop: 10,
             }}>
-            {item.project_name}
+            {item.property_name}
           </Text>
           <Text
             numberOfLines={3}
@@ -202,7 +203,7 @@ export default function RealEstateProjectItem(props) {
       <View
         style={{flexDirection: 'row', alignItems: 'flex-end', marginTop: 20}}>
         <View style={{flex: 1}}>
-          {price ? (
+          {item?.plotprice || item?.flatprice || item?.villaprice ? (
             <Text
               style={{
                 color: colors.background3,
@@ -210,7 +211,8 @@ export default function RealEstateProjectItem(props) {
                 fontWeight: 'bold',
                 marginTop: 10,
               }}>
-              Starts From : ₹ {price}
+              Starts From : ₹{' '}
+              {item?.plotprice || item?.flatprice || item?.villaprice}
             </Text>
           ) : null}
           <View

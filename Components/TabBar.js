@@ -5,9 +5,14 @@ import {colors, spacing} from '../constants/appStyles';
 import TextBox from './textBox';
 import McIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import onPressTabNavigation from '../util/navigation';
-import {deleteMyProperty, myRealestateProjects} from '../api/auth';
+import {
+  deleteMyProperty,
+  getServicesDetails,
+  myRealestateProjects,
+} from '../api/auth';
 import {useUserInfo} from '../contexts/userInfo';
 import ConfirmationDialog from './confirmationDialog';
+import {getProductsDetails} from '../api/products';
 
 export default function TabBar(props) {
   let homeColor = props.screen === 'home' ? colors.primary : '#999';
@@ -18,13 +23,19 @@ export default function TabBar(props) {
     props.screen === 'addProperties' ? colors.primary : '#999';
 
   const [propertyData, setPropertyData] = useState([]);
+  const [productData, setProductData] = useState([]);
+  const [serviceData, setServiceData] = useState([]);
   const {user} = useUserInfo();
   const phone = user?.mobile;
   const mpin = user?.mpin;
   const [showPropertyDialog, setShowPropertyDialog] = useState(false);
+  const [showProductDialog, setShowProductDialog] = useState(false);
+  const [showServicesDialog, setShowServicesDialog] = useState(false);
 
   useEffect(() => {
     getPropertyData();
+    getProductData();
+    getServiceData();
   }, []);
 
   const getPropertyData = () => {
@@ -48,6 +59,54 @@ export default function TabBar(props) {
       });
   };
 
+  const getProductData = () => {
+    // setLoading(true);
+    getProductsDetails({mobile: phone, mpin: mpin})
+      .then(data => {
+        console.log(
+          'getProductsDetails',
+          data,
+          data?.data?.responseData?.products,
+        );
+        if (data.status) {
+          // let Projects = data.responseData?.Projects || [];
+          // let reProjects = data.responseData?.Real_Estate_Project || [];
+          setProductData(data?.data?.responseData?.products);
+          console.log('getProductsDetails', data);
+          // setFilterList([...Projects, ...reProjects]);
+        }
+      })
+      .catch(er => {
+        console.log(er);
+      })
+      .finally(() => {
+        console.log('Projects finally bllock');
+        // setLoading(false);
+      });
+  };
+
+  const getServiceData = () => {
+    // setLoading(true);
+    getServicesDetails({mobile: phone, mpin: mpin})
+      .then(data => {
+        console.log('getServicesDetails', data);
+        if (data.status) {
+          // let Projects = data.responseData?.Projects || [];
+          // let reProjects = data.responseData?.Real_Estate_Project || [];
+          setServiceData(data?.data?.responseData?.service);
+
+          // setFilterList([...Projects, ...reProjects]);
+        }
+      })
+      .catch(er => {
+        console.log(er);
+      })
+      .finally(() => {
+        console.log('Projects finally bllock');
+        // setLoading(false);
+      });
+  };
+
   const deleteProperties = () => {
     setShowPropertyDialog(false);
     props?.onAddPropertyPress.navigate('MyProperties');
@@ -58,6 +117,34 @@ export default function TabBar(props) {
     let screen = propertyData[propertyData?.length - 1]?.property_type;
     props?.onAddPropertyPress.navigate(screen, {
       projectId: propertyData[propertyData?.length - 1]?.id,
+    });
+  };
+
+  const deleteProduct = () => {
+    setShowProductDialog(false);
+    props?.onAddPropertyPress.navigate('ProductsListScreen');
+  };
+
+  const onEditProduct = () => {
+    setShowProductDialog(false);
+    props?.onAddPropertyPress.navigate('AddProducts', {
+      product_id: productData[productData?.length - 1]?.id,
+      screenName: 'AddProductsScreen',
+      isFromProducts: true,
+    });
+  };
+
+  const deleteService = () => {
+    setShowServicesDialog(false);
+    props?.onAddPropertyPress.navigate('ServicesListScreen');
+  };
+
+  const onEditService = () => {
+    setShowServicesDialog(false);
+    props?.onAddPropertyPress.navigate('AddServices', {
+      service_id: serviceData[serviceData?.length - 1]?.id,
+      screenName: 'AddServices',
+      isFromProducts: true,
     });
   };
 
@@ -103,7 +190,12 @@ export default function TabBar(props) {
             alignItems: 'center',
             width: '100%',
           }}
-          onPress={props.onWalletPress}>
+          onPress={() =>
+            productData.length > 0 &&
+            !productData[productData?.length - 1]?.image1
+              ? setShowProductDialog(true)
+              : onPressTabNavigation(props?.onAddPropertyPress, 'AddProducts')
+          }>
           <Image
             style={{width: 24, height: 24, tintColor: walletColor}}
             resizeMode="contain"
@@ -194,7 +286,12 @@ export default function TabBar(props) {
             alignItems: 'center',
             width: '100%',
           }}
-          onPress={props.onhelpPress}>
+          onPress={() =>
+            serviceData?.length > 0 &&
+            !serviceData[serviceData?.length - 1]?.image1
+              ? setShowServicesDialog(true)
+              : onPressTabNavigation(props?.onAddPropertyPress, 'AddServices')
+          }>
           <Image
             style={{width: 24, height: 24}}
             source={require('../assets/icon_images/addService.png')}
@@ -231,6 +328,32 @@ export default function TabBar(props) {
         }}
         onConfirm={() => {
           onEditProperty();
+        }}
+      />
+      <ConfirmationDialog
+        visible={showProductDialog}
+        confirmText="Complete"
+        cancelText="Delete"
+        onRequestClose={() => setShowProductDialog(false)}
+        title="One product pending. complete that or delete to add new one"
+        onCancel={() => {
+          deleteProduct();
+        }}
+        onConfirm={() => {
+          onEditProduct();
+        }}
+      />
+      <ConfirmationDialog
+        visible={showServicesDialog}
+        confirmText="Complete"
+        cancelText="Delete"
+        onRequestClose={() => setShowServicesDialog(false)}
+        title="One service pending. complete that or delete to add new one"
+        onCancel={() => {
+          deleteService();
+        }}
+        onConfirm={() => {
+          onEditService();
         }}
       />
     </View>

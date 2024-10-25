@@ -247,6 +247,27 @@ export default function AssignTelecaller(props) {
                 activeOpacity={0.9}
                 style={styles.touchStyle}
                 onPress={() => {
+                  // onPressNavigation('PublisherRequest');
+                }}>
+                <Image
+                  style={[styles.imageStyle, {tintColor: colors.skyblue}]}
+                  resizeMode="contain"
+                  source={require('../../assets/icon_images/phone.png')}
+                />
+                <TextBox style={[styles.lableText, {paddingLeft: spacing(10)}]}>
+                  Dedicated No.
+                </TextBox>
+              </TouchableOpacity>
+            </Shadow>
+            <Shadow
+              distance={4}
+              startColor={'#fff7'}
+              // endColor={'#fff0'}
+              offset={[0, 0]}>
+              <TouchableOpacity
+                activeOpacity={0.9}
+                style={styles.touchStyle}
+                onPress={() => {
                   onPressNavigation('PublisherRequest');
                 }}>
                 <Image
@@ -602,7 +623,7 @@ const styles = StyleSheet.create({
     // paddingHorizontal: 5,
     justifyContent: 'space-between',
     alignItems: 'center',
-    flexDirection: 'row',
+    // flexDirection: 'row',
     padding: spacing(10),
   },
   lableText: {

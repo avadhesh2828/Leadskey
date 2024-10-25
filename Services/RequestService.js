@@ -21,15 +21,16 @@ async function sendMobileOTP(phoneNumber) {
 }
 
 //! 2 Create Account Service Method
-async function createAccount(phoneNumber, otp) {
+async function createAccount(phoneNumber, otp, fcmToken) {
   const body = {
     phone: phoneNumber,
     // reference_code: referenceCode,
     otp: otp,
+    device_id: fcmToken,
   };
 
   const result = await fetch(
-    `${initUrl}/api/v1/verify-otp?otp=${otp}&mobile=${phoneNumber}`,
+    `${initUrl}/api/v1/verify-otp?otp=${otp}&mobile=${phoneNumber}&device_id=${fcmToken}`,
     {
       method: 'post',
       body: JSON.stringify(body),

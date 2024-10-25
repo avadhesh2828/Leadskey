@@ -12,7 +12,6 @@ import {
   Alert,
   Linking,
   PermissionsAndroid,
-  Platform,
   StatusBar,
   // SafeAreaView,
   // StatusBar,
@@ -20,6 +19,9 @@ import {
   Text,
   // useColorScheme,
   View,
+  NativeEventEmitter,
+  NativeModules,
+  Platform,
 } from 'react-native';
 import Navigator from './Route/homeStack';
 import SplashScreen from 'react-native-splash-screen';
@@ -38,6 +40,8 @@ import {
 } from 'react-native-permissions';
 import CodePush from 'react-native-code-push';
 import getAppConfig from './config/appconfig';
+import HyperSdkReact from 'hyper-sdk-react';
+import {v4 as uuidv4} from 'uuid';
 
 const codePushOptions = {
   checkFrequency: CodePush.CheckFrequency.ON_APP_RESUME,
@@ -47,8 +51,21 @@ const codePushOptions = {
 
 const App: () => Node = () => {
   useEffect(() => {
+    const eventEmitter = new NativeEventEmitter(NativeModules.HyperSdkReact);
+    const eventListener = eventEmitter.addListener(
+      'HyperEvent',
+      handleHyperEvent,
+    );
+
+    return () => {
+      eventListener.remove();
+    };
+  }, []);
+
+  useEffect(() => {
     SplashScreen.hide();
     getLatestVersion();
+    initiateJuspay();
     // AsyncStorage.clear();
     checkNotifications().then(({status, settings}) => {
       console.log('checkNotifications<<<<', status, settings);
@@ -108,11 +125,54 @@ const App: () => Node = () => {
     }
   };
 
+  const initiateJuspay = () => {
+    const preFetchPayload = {
+      service: 'in.juspay.hyperapi',
+      payload: {
+        clientId: getAppConfig().juspayClientId,
+      },
+    };
+
+    const initiatePayload = {
+      requestId: uuidv4(),
+      service: 'in.juspay.hyperpay',
+      payload: {
+        action: 'initiate',
+        merchantId: getAppConfig().juspayMerchantId,
+        clientId: getAppConfig().juspayClientId,
+        environment: 'production',
+      },
+    };
+
+    try {
+      HyperSdkReact.preFetch(JSON.stringify(preFetchPayload));
+      HyperSdkReact.createHyperServices();
+      HyperSdkReact.initiate(JSON.stringify(initiatePayload));
+    } catch (error) {
+      crashlytics().recordError(error);
+      console.info(`preFetch error: ${JSON.stringify(error)}`);
+    }
+  };
+
+  const handleHyperEvent = async resp => {
+    var data = JSON.parse(resp);
+
+    var event = data.event || '';
+    switch (event) {
+      case 'initiate_result':
+        var {status} = data?.payload || {};
+        if (status === 'success') {
+          //handle success
+          console.log('Juspay SDK initiated', JSON.stringify(data));
+        }
+        break;
+      default:
+        break;
+    }
+  };
+
   return (
     <>
-      {/* <View style={{backgroundColor: 'red',flex:1}}>
-        <Text>HELLO</Text>
-      </View> */}
       <StatusBar
         barStyle={'light-content'}
         backgroundColor={colors.background}

@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import {StyleSheet, View, TouchableOpacity, ScrollView} from 'react-native';
-import {myRealestateProjects} from '../../../api/auth';
+import {myRealestateAllProjects, myRealestateProjects} from '../../../api/auth';
 import {NavigationActions, StackActions} from 'react-navigation';
 import TabBar from '../../../Components/TabBar';
 import TextBox from '../../../Components/textBox';
@@ -22,7 +22,7 @@ export default function MyRealEstateProject(props) {
 
   const getData = () => {
     setLoading(true);
-    myRealestateProjects(phone, mpin)
+    myRealestateAllProjects(10, 1)
       .then(data => {
         if (data.status) {
           setData(data.responseData);

@@ -139,7 +139,7 @@ export default function RegisterScreen(props) {
                 textAlign: 'center',
                 color: colors.skyblue,
               }}>
-              {'Register'}
+              {'Enter a mobile no.'}
             </Text>
 
             <TextInput
@@ -205,7 +205,7 @@ export default function RegisterScreen(props) {
                     onPress={onRegister}>
                     <TextBox
                       style={{color: '#fff', fontWeight: 'bold', fontSize: 14}}>
-                      GET OTP
+                      Validate
                     </TextBox>
                   </TouchableOpacity>
                 )}
@@ -231,7 +231,7 @@ export default function RegisterScreen(props) {
           </View>)} */}
           </View>
 
-          <View
+          {/* <View
             style={{
               alignItems: 'center',
               flexDirection: 'row',
@@ -253,7 +253,7 @@ export default function RegisterScreen(props) {
               }}>
               LOGIN
             </Text>
-          </View>
+          </View> */}
           <View style={{marginTop: spacing(70), flex: 1}}>
             {!loading ? <MyCarouselImage adsList={adsList} /> : null}
           </View>

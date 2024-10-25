@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {
   ScrollView,
   StyleSheet,
@@ -25,7 +25,6 @@ import Loader from '../../Components/loader';
 import GlobleStyles from '../../Styles/GlobleStyles';
 import Header from '../../Components/Header';
 import MyProperties from './MyProperties';
-import ReferAndEarnDialog from './ReferAndEarnDialog';
 import MyProducts from './MyProducts';
 import MyServices from './MyServices';
 import onPressTabNavigation from '../../util/navigation';
@@ -33,6 +32,9 @@ import {getTelecallEarings} from '../../api/auth';
 import {getTotalEarningsWalletBalance} from '../../api/auth';
 import MCIcon from 'react-native-vector-icons/MaterialIcons';
 import Pressable from 'react-native/Libraries/Components/Pressable/Pressable';
+import BottomSheet from '@gorhom/bottom-sheet';
+import Contact from '../Contact';
+import {Modal} from 'react-native-paper';
 
 export function HeaderTab(props) {
   return props?.selected === props.value ? (
@@ -181,6 +183,10 @@ export default function ShareAndEarnUser(props) {
     },
   ]);
   const [walletDetails, setWalletDetails] = useState([]);
+  const [shareMobile, setShareMobile] = useState('');
+  const [modalVisible, setModalVisible] = useState(false);
+  //   const [item, setSelectedItem] = useState();
+  const refRBSheetContact = useRef(null);
 
   useEffect(() => {
     getWalletDetails();
@@ -206,182 +212,234 @@ export default function ShareAndEarnUser(props) {
       });
   };
 
-  return (
-    <View
-      style={{
-        flex: 1,
-        width: '100%',
-        backgroundColor: colors.background,
-        // alignItems: 'center',
-        // justifyContent: 'center',
-      }}>
-      <View
-        style={{
-          flexDirection: 'row',
-          justifyContent: 'flex-start',
-          alignItems: 'flex-start',
-          padding: spacing(10),
-        }}>
-        <TouchableOpacity
-          onPress={() => {
-            onPressTabNavigation(props.navigation, 'Home');
-          }}>
-          <Ionicons
-            name="chevron-back-outline"
-            size={30}
-            color={colors.white}
-          />
-        </TouchableOpacity>
-        <Text style={styles.realstateText}>Share & Earn</Text>
-      </View>
+  const onSelectContact = mobile => {
+    setShareMobile(mobile);
+    setModalVisible(false);
+  };
 
+  return (
+    <>
       <View
         style={{
-          margin: 10,
-          width: '95%',
-          flexDirection: 'row',
-          alignItems: 'center',
-          justifyContent: 'center',
+          flex: 1,
+          width: '100%',
+          backgroundColor: colors.background,
+          // alignItems: 'center',
+          // justifyContent: 'center',
         }}>
         <View
           style={{
             flexDirection: 'row',
-            borderRadius: 10,
-            backgroundColor: colors.background,
-            elevation: 8,
-            width: '100%',
-            padding: spacing(20),
-            marginHorizontal: spacing(20),
-            // paddingHorizontal: 5,
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            borderColor: '#fff7',
-            borderWidth: 1,
+            justifyContent: 'flex-start',
+            alignItems: 'flex-start',
+            padding: spacing(10),
           }}>
-          <View
-            style={{
-              // flexDirection: 'row',
-
-              // paddingHorizontal: 5,
-              justifyContent: 'center',
-              alignItems: 'center',
+          <TouchableOpacity
+            onPress={() => {
+              onPressTabNavigation(props.navigation, 'Home');
             }}>
-            <TextBox style={styles.lableText}>Wallet Balance</TextBox>
-            <View style={{flexDirection: 'row', alignItems: 'center'}}>
-              <TextBox style={styles.priceText}>
-                ₹{' '}
-                {walletDetails?.wallet_balance
-                  ? walletDetails?.wallet_balance
-                  : '0'}
-              </TextBox>
-              <Pressable onPress={() => props.navigation.navigate('Wallet')}>
-                <MCIcon name="arrow-right" size={40} color={colors.green} />
-              </Pressable>
-            </View>
-          </View>
-          <Image
-            style={{
-              width: spacing(40),
-              height: spacing(40),
-              tintColor: colors.white,
-              marginRight: spacing(20),
-            }}
-            resizeMode="contain"
-            source={require('../../assets/icon_images/ruppe.png')}
-          />
-          <View
-            style={{
-              // paddingHorizontal: 5,
-              justifyContent: 'center',
-              alignItems: 'center',
-            }}>
-            <TextBox style={styles.lableText}>Tottal Earnings</TextBox>
-            <View style={{flexDirection: 'row', alignItems: 'center'}}>
-              <TextBox style={styles.priceText}>
-                ₹ {walletDetails?.earnings ? walletDetails?.earnings : '0'}
-              </TextBox>
-              <Pressable
-                onPress={() => props.navigation.navigate('TotalSharingsUser')}>
-                <MCIcon name="arrow-right" size={40} color={colors.green} />
-              </Pressable>
-            </View>
-          </View>
+            <Ionicons
+              name="chevron-back-outline"
+              size={30}
+              color={colors.white}
+            />
+          </TouchableOpacity>
+          <Text style={styles.realstateText}>Share & Earn</Text>
         </View>
-      </View>
 
-      <View
-        style={{
-          width: '100%',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          flexDirection: 'row',
-          paddingHorizontal: spacing(20),
-        }}>
-        <HeaderTab
-          selected={selected}
-          value={1}
-          onPress={() => setSelected(1)}
-          title={'Properties'}
-        />
-        <HeaderTab
-          selected={selected}
-          value={2}
-          onPress={() => setSelected(2)}
-          title={'Products'}
-        />
-        <HeaderTab
-          selected={selected}
-          value={3}
-          onPress={() => setSelected(3)}
-          title={'Services'}
-        />
-      </View>
-
-      <ScrollView
-        style={{
-          flex: 1,
-          width: '100%',
-        }}>
         <View
           style={{
-            justifyContent: 'center',
+            margin: 10,
+            width: '95%',
+            flexDirection: 'row',
             alignItems: 'center',
+            justifyContent: 'center',
           }}>
-          {loading ? (
-            <View style={GlobleStyles.loaderScreen}>
-              <Loader large />
-            </View>
-          ) : data.length ? (
-            selected === 1 ? (
-              <MyProperties navigation={props?.navigation} />
-            ) : selected === 2 ? (
-              <MyProducts navigation={props?.navigation} />
-            ) : selected === 3 ? (
-              <MyServices navigation={props?.navigation} />
-            ) : selected === 4 ? (
-              <MyProperties navigation={props?.navigation} />
-            ) : null
-          ) : (
+          <View
+            style={{
+              flexDirection: 'row',
+              borderRadius: 10,
+              backgroundColor: colors.background,
+              elevation: 8,
+              width: '100%',
+              padding: spacing(20),
+              marginHorizontal: spacing(20),
+              // paddingHorizontal: 5,
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              borderColor: '#fff7',
+              borderWidth: 1,
+            }}>
             <View
-              style={[
-                styles.container,
-                {
-                  justifyContent: 'center',
-                  marginTop: 25,
-                  height: 300,
-                  marginBottom: 50,
-                  alignItems: 'center',
-                  backgroundColor: colors.background,
-                },
-              ]}>
-              <Text style={{fontSize: 20, color: colors.white}}>
-                Data not available
-              </Text>
+              style={{
+                // flexDirection: 'row',
+
+                // paddingHorizontal: 5,
+                justifyContent: 'center',
+                alignItems: 'center',
+              }}>
+              <TextBox style={styles.lableText}>Wallet Balance</TextBox>
+              <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                <TextBox style={styles.priceText}>
+                  ₹{' '}
+                  {walletDetails?.wallet_balance
+                    ? walletDetails?.wallet_balance
+                    : '0'}
+                </TextBox>
+                <Pressable onPress={() => props.navigation.navigate('Wallet')}>
+                  <MCIcon name="arrow-right" size={40} color={colors.green} />
+                </Pressable>
+              </View>
             </View>
-          )}
+            <Image
+              style={{
+                width: spacing(40),
+                height: spacing(40),
+                tintColor: colors.white,
+                marginRight: spacing(20),
+              }}
+              resizeMode="contain"
+              source={require('../../assets/icon_images/ruppe.png')}
+            />
+            <View
+              style={{
+                // paddingHorizontal: 5,
+                justifyContent: 'center',
+                alignItems: 'center',
+              }}>
+              <TextBox style={styles.lableText}>Tottal Earnings</TextBox>
+              <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                <TextBox style={styles.priceText}>
+                  ₹ {walletDetails?.earnings ? walletDetails?.earnings : '0'}
+                </TextBox>
+                <Pressable
+                  onPress={() =>
+                    props.navigation.navigate('TotalSharingsUser')
+                  }>
+                  <MCIcon name="arrow-right" size={40} color={colors.green} />
+                </Pressable>
+              </View>
+            </View>
+          </View>
         </View>
-      </ScrollView>
-    </View>
+
+        <View
+          style={{
+            width: '100%',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexDirection: 'row',
+            paddingHorizontal: spacing(20),
+          }}>
+          <HeaderTab
+            selected={selected}
+            value={1}
+            onPress={() => setSelected(1)}
+            title={'Properties'}
+          />
+          <HeaderTab
+            selected={selected}
+            value={2}
+            onPress={() => setSelected(2)}
+            title={'Products'}
+          />
+          <HeaderTab
+            selected={selected}
+            value={3}
+            onPress={() => setSelected(3)}
+            title={'Services'}
+          />
+        </View>
+
+        <ScrollView
+          style={{
+            flex: 1,
+            width: '100%',
+          }}>
+          <View
+            style={{
+              justifyContent: 'center',
+              alignItems: 'center',
+            }}>
+            {loading ? (
+              <View style={GlobleStyles.loaderScreen}>
+                <Loader large />
+              </View>
+            ) : data.length ? (
+              selected === 1 ? (
+                <MyProperties
+                  navigation={props?.navigation}
+                  shareMobile={shareMobile}
+                  setShareMobile={setShareMobile}
+                  modalVisible={modalVisible}
+                  setModalVisible={setModalVisible}
+                />
+              ) : selected === 2 ? (
+                <MyProducts
+                  navigation={props?.navigation}
+                  shareMobile={shareMobile}
+                  setShareMobile={setShareMobile}
+                  modalVisible={modalVisible}
+                  setModalVisible={setModalVisible}
+                />
+              ) : selected === 3 ? (
+                <MyServices
+                  navigation={props?.navigation}
+                  shareMobile={shareMobile}
+                  setShareMobile={setShareMobile}
+                  modalVisible={modalVisible}
+                  setModalVisible={setModalVisible}
+                />
+              ) : selected === 4 ? (
+                <MyProperties
+                  navigation={props?.navigation}
+                  shareMobile={shareMobile}
+                  setShareMobile={setShareMobile}
+                  modalVisible={modalVisible}
+                  setModalVisible={setModalVisible}
+                />
+              ) : null
+            ) : (
+              <View
+                style={[
+                  styles.container,
+                  {
+                    justifyContent: 'center',
+                    marginTop: 25,
+                    height: 300,
+                    marginBottom: 50,
+                    alignItems: 'center',
+                    backgroundColor: colors.background,
+                  },
+                ]}>
+                <Text style={{fontSize: 20, color: colors.white}}>
+                  Data not available
+                </Text>
+              </View>
+            )}
+          </View>
+        </ScrollView>
+      </View>
+      {/* <Modal
+        animationType="slide"
+        // transparent={true}
+        visible={modalVisible}
+        onRequestClose={() => setModalVisible(false)}
+        contentContainerStyle={{
+          backgroundColor: colors.background,
+          width: '100%',
+          height: '100%',
+        }}
+        style={{
+          width: '100%',
+          height: '100%',
+        }}>
+        <Contact
+          onSelect={mobile => onSelectContact(mobile)}
+          onRequestClose={() => setModalVisible(false)}
+        />
+      </Modal> */}
+    </>
   );
 }
 

@@ -257,7 +257,10 @@ const MediaDetails = ({
               </Pressable>
             ) : (
               <>
-                <AddImage onPress={() => handleImagePicker(index)} />
+                <AddImage
+                  onPress={() => handleImagePicker(index)}
+                  isDisable={index > 0 && !values?.mediaList[0]?.image?.uri}
+                />
               </>
             ),
           )}

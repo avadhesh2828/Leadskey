@@ -140,9 +140,9 @@ android {
         applicationId "com.leadskey"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-         vectorDrawables.useSupportLibrary = true
-        versionCode 18
-        versionName "1.18"
+        vectorDrawables.useSupportLibrary = true
+        versionCode 19
+        versionName "1.19"
         buildConfigField "boolean", "IS_NEW_ARCHITECTURE_ENABLED", isNewArchitectureEnabled().toString()
 
         if (isNewArchitectureEnabled()) {
@@ -287,7 +287,7 @@ dependencies {
     //noinspection GradleDynamicVersion
      implementation 'com.facebook.fresco:animated-gif:2.5.0'
     implementation "com.facebook.react:react-native:+"  // From node_modules
-
+       implementation project(':react-native-contacts')
     implementation "androidx.swiperefreshlayout:swiperefreshlayout:1.0.0"
 
     debugImplementation("com.facebook.flipper:flipper:${FLIPPER_VERSION}") {

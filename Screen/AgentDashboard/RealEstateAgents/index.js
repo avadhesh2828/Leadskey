@@ -3,25 +3,19 @@ import {
   View,
   Text,
   StyleSheet,
-  Image,
   ScrollView,
   TouchableOpacity,
+  FlatList,
+  RefreshControl,
+  ActivityIndicator,
 } from 'react-native';
 
-import {NavigationActions, StackActions} from 'react-navigation';
 import TextBox from '../../../Components/textBox';
-import Header from '../../../Components/Header';
 import {
   getAdvertisementByPage,
-  getAgentsSearchProperty,
-  getAllListAgentProperties,
-  getAllRealEstateAgentsList,
-  getAuthAgentMyProperties,
   getCityList,
   getStateList,
-  myRealestateProjects,
-  needTelecaller,
-  searchAgentsProfiles,
+  myRealestateAllAgents,
 } from '../../../api/auth';
 import {useUserInfo} from '../../../contexts/userInfo';
 import {
@@ -35,7 +29,6 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import Loader from '../../../Components/loader';
 
 import RealEstateAgentsItem from './RealEstateAgentsItem';
-import SearchInput from '../../../Components/SearchInput';
 import {Dropdown} from 'react-native-element-dropdown';
 import LinearGradient from 'react-native-linear-gradient';
 import MyCarouselImage from '../../../Components/ParallaxImageSlider/imageSlider';
@@ -72,6 +65,12 @@ export default function RealEstateAgents(props) {
     city: {},
   });
   const [adsList, setAdsList] = useState([]);
+  const [pagination, setPagination] = useState({
+    current_page: 1,
+    last_page: 0,
+    per_page: 10,
+    total: 10,
+  });
 
   useEffect(() => {
     setLoading(true);
@@ -97,19 +96,30 @@ export default function RealEstateAgents(props) {
   }, []);
 
   useEffect(() => {
-    getData();
+    getData(pagination?.per_page, pagination?.current_page);
     getStateDataList();
   }, []);
 
-  const getData = () => {
+  const getData = (perPage, currentPage) => {
     setLoading(true);
-    getAllRealEstateAgentsList(phone, mpin)
+    myRealestateAllAgents(perPage, currentPage, phone, mpin)
       .then(data => {
+        console.log('getAuthAgentMyProperties', data);
         if (data.status) {
           // let Projects = data.responseData?.Projects || [];
           // let reProjects = data.responseData?.Real_Estate_Project || [];
-          setData(data?.responseData?.agents);
-          console.log('getAuthAgentMyProperties', data);
+          setData(prevData => [
+            ...prevData,
+            ...data?.responseData?.agents?.data,
+          ]);
+          setPagination({
+            current_page: data?.responseData?.agents?.current_page,
+            last_page: data?.responseData?.agents?.last_page,
+            per_page: data?.responseData?.agents?.per_page,
+            total: data?.responseData?.agents?.total,
+          });
+          // setData(data?.responseData?.agents);
+
           // setFilterList([...Projects, ...reProjects]);
         }
       })
@@ -123,29 +133,29 @@ export default function RealEstateAgents(props) {
   };
 
   const getFillterAgentProperties = () => {
-    setLoading(true);
-    // if (!searchText) {
-    //   getData();
-    //   return;
-    // }
-    const {state, city} = agentProfileDetails;
-    searchAgentsProfiles(phone, mpin, state?.value, city?.value)
-      .then(data => {
-        if (data.status) {
-          // let Projects = data.responseData?.Projects || [];
-          // let reProjects = data.responseData?.Real_Estate_Project || [];
-          setData(data?.responseData?.search_agents);
-          console.log('properties filter', data?.responseData?.search_agents);
-          // setFilterList([...Projects, ...reProjects]);
-        }
-      })
-      .catch(er => {
-        console.log(er);
-      })
-      .finally(() => {
-        console.log('Projects finally bllock');
-        setLoading(false);
-      });
+    // setLoading(true);
+    // // if (!searchText) {
+    // //   getData();
+    // //   return;
+    // // }
+    // const {state, city} = agentProfileDetails;
+    // searchAgentsProfiles(phone, mpin, state?.value, city?.value)
+    //   .then(data => {
+    //     if (data.status) {
+    //       // let Projects = data.responseData?.Projects || [];
+    //       // let reProjects = data.responseData?.Real_Estate_Project || [];
+    //       setData(data?.responseData?.search_agents);
+    //       console.log('properties filter', data?.responseData?.search_agents);
+    //       // setFilterList([...Projects, ...reProjects]);
+    //     }
+    //   })
+    //   .catch(er => {
+    //     console.log(er);
+    //   })
+    //   .finally(() => {
+    //     console.log('Projects finally bllock');
+    //     setLoading(false);
+    //   });
   };
 
   const getStateDataList = () => {
@@ -156,7 +166,7 @@ export default function RealEstateAgents(props) {
         if (data.status) {
           let tempState = [];
 
-          data?.responseData?.States?.map((item, index) =>
+          data?.responseData?.States?.map(item =>
             tempState.push({label: item?.name, value: item?.id}),
           );
 
@@ -182,7 +192,7 @@ export default function RealEstateAgents(props) {
         if (data.status) {
           let tempState = [];
 
-          data?.responseData?.Cities?.map((item, index) =>
+          data?.responseData?.Cities?.map(item =>
             tempState.push({label: item?.name, value: item?.id}),
           );
           setCityList(tempState);
@@ -202,22 +212,58 @@ export default function RealEstateAgents(props) {
     setAgentProfileDetails({...agentProfileDetails, [key]: value});
   };
 
-  return isLoading ? (
-    <View
-      style={{
-        justifyContent: 'center',
-        alignItems: 'center',
-        flex: 1,
-        height: SCREEN_HEIGHT - 200,
-      }}>
-      <Loader large />
-    </View>
-  ) : (
+  function handleLoadMore() {
+    if (pagination?.current_page <= pagination?.last_page) {
+      getData(10, pagination?.current_page + 1);
+    }
+  }
+
+  const renderFooter = () => {
+    if (isLoading)
+      return <ActivityIndicator size={'large'} color={colors.primary} />;
+    if (pagination.current_page >= pagination.last_page) {
+      return (
+        <View style={styles.noMoreDataContainer}>
+          <Text
+            style={{
+              color: colors.white,
+              textAlign: 'center',
+            }}>
+            No more data available
+          </Text>
+        </View>
+      );
+    }
+    return null;
+  };
+
+  const onRefresh = () => {
+    getData(10, 1);
+    setPagination({
+      current_page: 1,
+      last_page: 0,
+      per_page: 10,
+      total: 10,
+    });
+  };
+
+  return (
+    // isLoading ? (
+    //   <View
+    //     style={{
+    //       justifyContent: 'center',
+    //       alignItems: 'center',
+    //       flex: 1,
+    //       height: SCREEN_HEIGHT - 200,
+    //     }}>
+    //     <Loader large />
+    //   </View>
+    // ) : (
     <>
       <View
         style={{flex: 1, width: '100%', backgroundColor: colors.background}}>
         {/* <HeaderBackButton {...props} title={'My Properties'} /> */}
-        <ScrollView style={{flex: 1, width: '100%'}}>
+        <View style={{flex: 1, width: '100%'}}>
           <View
             style={{
               flexDirection: 'row',
@@ -380,31 +426,54 @@ export default function RealEstateAgents(props) {
             style={{
               flexDirection: 'column',
               marginTop: 5,
+              paddingBottom: spacing(250),
             }}>
             {/* <SearchInput
               value={search}
               onChangeText={text => setSearch(text)}
             /> */}
-            {data && data?.length > 0 ? (
-              data.map((item, index) => (
-                <>
-                  {index === 2 ? (
-                    <View style={{marginVertical: spacing(10)}}>
-                      {!isLoading ? (
-                        <MyCarouselImage adsList={adsList} />
+
+            {data && data.length > 0 ? (
+              <FlatList
+                data={data}
+                keyExtractor={(item, index) => index.toString()}
+                renderItem={({item}, index) => {
+                  return (
+                    <View key={index}>
+                      {index == 2 ? (
+                        <View style={{marginVertical: spacing(10)}}>
+                          {isLoading ? (
+                            <MyCarouselImage adsList={adsList} />
+                          ) : null}
+                        </View>
                       ) : null}
+                      <RealEstateAgentsItem
+                        item={item}
+                        index={index}
+                        navigation={props.navigation}
+                        phone={phone}
+                        mpin={mpin}
+                        key={index}
+                      />
                     </View>
-                  ) : null}
-                  <RealEstateAgentsItem
-                    item={item}
-                    index={index}
-                    navigation={props.navigation}
-                    phone={phone}
-                    mpin={mpin}
-                    key={index}
+                  );
+                }}
+                style={styles.userList}
+                onEndReached={handleLoadMore}
+                onEndReachedThreshold={0.1}
+                refreshControl={
+                  <RefreshControl
+                    onRefresh={() => onRefresh()}
+                    enabled={true}
                   />
-                </>
-              ))
+                }
+                ListFooterComponent={renderFooter}
+                getItemLayout={(data, index) => ({
+                  length: 100,
+                  offset: 100 * index,
+                  index,
+                })}
+              />
             ) : (
               <View
                 style={{
@@ -424,7 +493,7 @@ export default function RealEstateAgents(props) {
               </View>
             )}
           </View>
-        </ScrollView>
+        </View>
       </View>
     </>
   );

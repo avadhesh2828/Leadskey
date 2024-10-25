@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {StyleSheet, View, TouchableOpacity, ScrollView} from 'react-native';
 import {
   getRealestateProjectsShareEarn,
@@ -26,6 +26,7 @@ export default function MyProperties(props) {
   const [data, setData] = useState([]);
   const [noData, setNoData] = useState(true);
   const [showCallback, setShowCallback] = useState(false);
+  const {shareMobile, setShareMobile, modalVisible, setModalVisible} = props;
   console.log('props.navigation', props.navigation);
   useEffect(() => {
     getData();
@@ -86,7 +87,6 @@ export default function MyProperties(props) {
       }),
     );
   }
-  function onProjectsPress() {}
 
   return (
     <View style={{flex: 1, width: '100%', backgroundColor: colors.background}}>
@@ -119,6 +119,10 @@ export default function MyProperties(props) {
                   navigation={props.navigation}
                   phone={phone}
                   mpin={mpin}
+                  shareMobile={shareMobile}
+                  setShareMobile={setShareMobile}
+                  modalVisible={modalVisible}
+                  setModalVisible={setModalVisible}
                 />
               ))}
             </View>

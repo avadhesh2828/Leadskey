@@ -4,6 +4,7 @@ import {View, Text, StyleSheet, TouchableOpacity, Image} from 'react-native';
 import {SCREEN_HEIGHT, colors, spacing} from '../../../constants/appStyles';
 
 import Loader from '../../../Components/loader';
+import FastImage from 'react-native-fast-image';
 
 export default function RealEstateAgentsItem(props) {
   //   const [item, setSelectedItem] = useState();
@@ -50,19 +51,19 @@ export default function RealEstateAgentsItem(props) {
           flex: 1,
           flexDirection: 'row',
         }}>
-        <Image
+        <FastImage
           style={{
-            // flex: 1,
             width: spacing(100),
             height: spacing(100),
             borderRadius: 150,
             backgroundColor: colors.white,
           }}
-          resizeMode="contain"
+          resizeMode={FastImage.resizeMode.contain}
           source={
             item?.auth_agent_photo
               ? {
                   uri: `https://myleadskey.com/public/authagentPhotos/${item?.auth_agent_photo}`,
+                  cache: FastImage.cacheControl.web,
                 }
               : require('../../../assets/icon_images/userProfile.png')
           }

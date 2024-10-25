@@ -227,6 +227,7 @@ export default function AddBudget(props) {
         product_id: item?.id,
         cat_id: item?.category_id,
         property_id: item?.id,
+        bidding_amount: bidding,
       };
     } else if (screenName === 'services') {
       body = {

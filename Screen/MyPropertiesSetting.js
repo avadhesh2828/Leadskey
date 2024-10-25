@@ -488,7 +488,7 @@ export default function MyPropertiesSetting(props) {
                   marginRight: spacing(20),
                 }}
                 resizeMode="contain"
-                source={require('../assets/icon_images/ruppe.png')}
+                source={require('../assets/icon_images/budget.png')}
               />
             </TouchableOpacity>
           </View>
@@ -511,7 +511,7 @@ export default function MyPropertiesSetting(props) {
                   tintColor: colors.primary,
                 }}
                 resizeMode="contain"
-                source={require('../assets/icon_images/supportPublisher.png')}
+                source={require('../assets/icon_images/assign_TC.png')}
               />
             </TouchableOpacity>
           </View>
@@ -529,22 +529,22 @@ export default function MyPropertiesSetting(props) {
                 }>
                 <Image
                   style={{
-                    width: spacing(35),
-                    height: spacing(35),
+                    width: spacing(30),
+                    height: spacing(30),
                     marginRight: spacing(20),
                     tintColor: colors.primary,
                   }}
                   resizeMode="contain"
-                  source={require('../assets/icon_images/pencil.png')}
+                  source={require('../assets/icon_images/edit.png')}
                 />
               </TouchableOpacity>
             </View>
           ) : null}
           <View style={styles.rowComponenet}>
             <View>
-              <Text style={[styles.realstateText]}> {'Allow Brokers'}</Text>
+              <Text style={[styles.realstateText]}> {'Allow Agents'}</Text>
               <Text style={[styles.subTitle]}>
-                {'All broker to sale property'}
+                {'All agent to sale property'}
               </Text>
             </View>
             <Switch
@@ -594,16 +594,23 @@ export default function MyPropertiesSetting(props) {
                 value={amount}
               />
               <Text style={[styles.realstateText, {alignSelf: 'center'}]}>
-                {'Broker Comission'}
+                {'Agent Comission'}
               </Text>
             </View>
           ) : null}
           <View style={styles.rowComponenet}>
             <View>
-              <Text style={[styles.realstateText]}> {'Add to Share Budget'}</Text>
-              <Text style={[styles.subTitle]}>{'Add budget to share property by user'}</Text>
+              <Text style={[styles.realstateText]}>
+                {' '}
+                {'Add to Share Budget'}
+              </Text>
+              <Text style={[styles.subTitle]}>
+                {'Add budget to share property by user'}
+              </Text>
             </View>
-            <TouchableOpacity onPress={() => setVisibleConfirmDelete(true)}>
+            <TouchableOpacity
+            // onPress={() => setVisibleConfirmDelete(true)}
+            >
               <Image
                 style={{
                   width: spacing(35),
@@ -613,7 +620,7 @@ export default function MyPropertiesSetting(props) {
                   tintColor: colors.primary,
                 }}
                 resizeMode="contain"
-                source={require('../assets/icon_images/delete.png')}
+                source={require('../assets/icon_images/add2share.png')}
               />
             </TouchableOpacity>
           </View>
@@ -624,7 +631,11 @@ export default function MyPropertiesSetting(props) {
                 {'Assign dedicated phone number '}
               </Text>
             </View>
-            <TouchableOpacity onPress={() => setVisibleConfirmDelete(true)}>
+            <TouchableOpacity
+            //   onPress={() =>
+            //   setVisibleConfirmDelete(true)
+            // }
+            >
               <Image
                 style={{
                   width: spacing(35),
@@ -634,7 +645,7 @@ export default function MyPropertiesSetting(props) {
                   tintColor: colors.primary,
                 }}
                 resizeMode="contain"
-                source={require('../assets/icon_images/delete.png')}
+                source={require('../assets/icon_images/phone.png')}
               />
             </TouchableOpacity>
           </View>

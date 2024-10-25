@@ -13,9 +13,10 @@ import MediaDetails from './MediaDetails';
 import {getProductsDetailsById} from '../../api/products';
 import ProductHighlights from './ProductHighlights';
 import {useUserInfo} from '../../contexts/userInfo';
-import {colors, spacing} from '../../constants/appStyles';
+import {colors, isIos, spacing} from '../../constants/appStyles';
 //
 import Ionicons from 'react-native-vector-icons/Ionicons';
+import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 
 const AddProducts = props => {
   const {
@@ -45,7 +46,7 @@ const AddProducts = props => {
     }),
   });
 
-  const {navigation} = props?.navigation;
+  const navigation = props?.navigation;
   const params = props?.navigation?.state?.params;
   const {user} = useUserInfo();
   const profile = user;
@@ -55,7 +56,7 @@ const AddProducts = props => {
   const [productId, setProductId] = useState('');
   // const [productsDetailsById, setProductDetailsData] = useState({});
 
-  console.log('onCallShareProperty<<<<,', params);
+  console.log('onCallShareProperty<<<<,', props);
 
   useEffect(() => {
     setProductId(params?.product_id);
@@ -140,7 +141,6 @@ const AddProducts = props => {
         </TouchableOpacity>
         <Text style={styles.realstateText}>Add products</Text>
       </View>
-
       {isSubmitting ? <Loader /> : null}
       {selectedTab === 1 ? (
         <ProductsDetails

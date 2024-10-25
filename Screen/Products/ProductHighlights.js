@@ -162,7 +162,10 @@ const ProductHighlights = ({
           mpin: profile?.mpin,
           product_id: product_id,
           product_details: values.products,
-          faqs: values.faq,
+          faqs:
+            values.faq[0].answer === '' && values.faq[0].question === ''
+              ? []
+              : values.faq,
           product_description: values.description,
           website: values.website,
           social_media_link: values.socialMedia,

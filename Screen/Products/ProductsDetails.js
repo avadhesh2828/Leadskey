@@ -1,6 +1,6 @@
 // Import necessary dependencies
 import React, {useEffect, useState} from 'react';
-import {View, StyleSheet, ScrollView} from 'react-native';
+import {View, StyleSheet, ScrollView, KeyboardAvoidingView} from 'react-native';
 import {TextInput, Button, Text} from 'react-native-paper';
 import {useFormik} from 'formik';
 import {Utils} from '../../Components/Utils';
@@ -16,6 +16,7 @@ import {
 import {useUserInfo} from '../../contexts/userInfo';
 import TextBox from '../../Components/textBox';
 import {colors} from '../../constants/appStyles';
+import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 
 const productsTypeList = [
   {label: 'Wholesale Products', value: 'Wholesale Products'},
@@ -331,33 +332,34 @@ const ProductsDetails = ({
   return (
     <View style={{flex: 1, padding: 20, backgroundColor: colors.background}}>
       {/* {props.isSubmitting ? <Loader /> : null} */}
-      <ScrollView>
-        {/* 1st Row */}
-        <View style={styles.containerMain}>
-          <Text style={styles.title}> Category:</Text>
-          <Dropdown
-            style={styles.dropdownStyle}
-            placeholder="Select category"
-            containerStyle={{
-              width: '62%',
-            }}
-            labelField={'product_category_name'}
-            valueField={'id'}
-            value={values.categories}
-            data={productsCategoryList}
-            onChange={item => setFieldValue('categories', item?.id)}
-            placeholderStyle={{color: colors.background}}
-            selectedTextStyle={{color: colors.background}}
-            inputSearchStyle={{color: colors.background}}
-            itemTextStyle={{color: colors.background}}
-          />
-        </View>
-        {touched.categories && errors.categories ? (
-          <TextBox color={colors.red} fontSize={14} style={{...Utils.mb(5)}}>
-            {errors.categories}
-          </TextBox>
-        ) : null}
-        {/* <View style={styles.containerMain}>
+      <KeyboardAvoidingView behavior="position">
+        <ScrollView>
+          {/* 1st Row */}
+          <View style={styles.containerMain}>
+            <Text style={styles.title}> Category:</Text>
+            <Dropdown
+              style={styles.dropdownStyle}
+              placeholder="Select category"
+              containerStyle={{
+                width: '62%',
+              }}
+              labelField={'product_category_name'}
+              valueField={'id'}
+              value={values.categories}
+              data={productsCategoryList}
+              onChange={item => setFieldValue('categories', item?.id)}
+              placeholderStyle={{color: colors.background}}
+              selectedTextStyle={{color: colors.background}}
+              inputSearchStyle={{color: colors.background}}
+              itemTextStyle={{color: colors.background}}
+            />
+          </View>
+          {touched.categories && errors.categories ? (
+            <TextBox color={colors.red} fontSize={14} style={{...Utils.mb(5)}}>
+              {errors.categories}
+            </TextBox>
+          ) : null}
+          {/* <View style={styles.containerMain}>
           <Text style={styles.title}> User:</Text>
           <Dropdown
             labelField={'user_name'}
@@ -382,365 +384,367 @@ const ProductsDetails = ({
           </TextBox>
         ) : null} */}
 
-        <View style={styles.containerMain}>
-          <Text style={styles.title}> Product Type:</Text>
-          <Dropdown
-            style={styles.dropdownStyle}
-            placeholder="Select product type"
-            containerStyle={{
-              width: '62%',
-            }}
-            labelField={'label'}
-            valueField={'value'}
-            value={values.productType}
-            data={productsTypeList}
-            onChange={item => setFieldValue('productType', item?.value)}
-            placeholderStyle={{color: colors.background}}
-            selectedTextStyle={{color: colors.background}}
-            inputSearchStyle={{color: colors.background}}
-            itemTextStyle={{color: colors.background}}
-          />
-        </View>
-        {touched.productType && errors.productType ? (
-          <TextBox color={colors.red} fontSize={14} style={{...Utils.mb(5)}}>
-            {errors.productType}
-          </TextBox>
-        ) : null}
-
-        {/* 2nd Row */}
-        <View style={styles.containerMain}>
-          <Text style={styles.title}>Product Name:</Text>
-          <TextInput
-            mode="outlined"
-            style={styles.input}
-            onChangeText={handleChange('productName')}
-            value={values.productName}
-            placeholder="Enter Product Name"
-          />
-        </View>
-        {touched.productName && errors.productName ? (
-          <TextBox color={colors.red} fontSize={14} style={{...Utils.mb(5)}}>
-            {errors.productName}
-          </TextBox>
-        ) : null}
-        {/* 3rd Row */}
-        <View style={styles.containerMain}>
-          <Text style={styles.title}>Supplier Name:</Text>
-          <TextInput
-            mode="outlined"
-            style={styles.input}
-            onChangeText={handleChange('supplierName')}
-            value={values.supplierName}
-            placeholder="Enter Supplier Name"
-          />
-        </View>
-        {touched.supplierName && errors.supplierName ? (
-          <TextBox color={colors.red} fontSize={14} style={{...Utils.mb(5)}}>
-            {errors.supplierName}
-          </TextBox>
-        ) : null}
-        {/* 4th Row */}
-        {values.productType === 'Wholesale Products' ? (
-          <View>
-            <View style={styles.containerMain}>
-              <Text style={styles.title}>Minimum Order:</Text>
-              <TextInput
-                mode="outlined"
-                style={styles.input}
-                onChangeText={handleChange('minimumOrder')}
-                value={values.minimumOrder}
-                placeholder="Enter minimum order"
-              />
-            </View>
-            {touched.minimumOrder && errors.minimumOrder ? (
-              <TextBox
-                color={colors.red}
-                fontSize={14}
-                style={{...Utils.mb(5)}}>
-                {errors.minimumOrder}
-              </TextBox>
-            ) : null}
-            {/* 6th Row */}
-
-            <View style={styles.containerMain}>
-              <Text style={styles.title}> Quantity Type:</Text>
-              <Dropdown
-                style={styles.dropdownStyle}
-                placeholder="Select quantity type"
-                containerStyle={{
-                  width: '62%',
-                }}
-                labelField={'label'}
-                valueField={'value'}
-                value={values.quantityType}
-                data={productsQuantityTypeList}
-                onChange={item => setFieldValue('quantityType', item?.value)}
-                placeholderStyle={{color: colors.background}}
-                selectedTextStyle={{color: colors.background}}
-                inputSearchStyle={{color: colors.background}}
-                itemTextStyle={{color: colors.background}}
-              />
-            </View>
-            {touched.quantityType && errors.quantityType ? (
-              <TextBox
-                color={colors.red}
-                fontSize={14}
-                style={{...Utils.mb(5)}}>
-                {errors.quantityType}
-              </TextBox>
-            ) : null}
-            <Text
-              style={[
-                styles.title,
-                {fontWeight: '700', fontSize: 24, marginVertical: 10},
-              ]}>
-              Pricing
-            </Text>
-            <View
-              style={{
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                width: '100%',
-                marginVertical: 10,
-              }}>
-              {/* <View style={styles.containerMain}> */}
-              <Text style={styles.title}>1-5</Text>
-              <TextInput
-                mode="outlined"
-                style={styles.inputPrice}
-                onChangeText={handleChange('price_1_5')}
-                value={values.price_1_5}
-                placeholder=""
-              />
-
-              {/* </View>
-          <View style={styles.containerMain}> */}
-              <Text style={styles.title}>5-60</Text>
-              <TextInput
-                mode="outlined"
-                style={styles.inputPrice}
-                onChangeText={handleChange('price_6_50')}
-                value={values.price_6_50}
-                placeholder=""
-              />
-            </View>
-            {touched.price_1_5 && errors.price_1_5 ? (
-              <TextBox
-                color={colors.red}
-                fontSize={14}
-                style={{...Utils.mb(5)}}>
-                {errors.price_1_5}
-              </TextBox>
-            ) : null}
-            {touched.price_6_50 && errors.price_6_50 ? (
-              <TextBox
-                color={colors.red}
-                fontSize={14}
-                style={{...Utils.mb(5)}}>
-                {errors.price_6_50}
-              </TextBox>
-            ) : null}
-            <View
-              style={{
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                width: '100%',
-                marginVertical: 10,
-              }}>
-              {/* <View style={styles.containerMain}> */}
-              <Text style={styles.title}>51-499</Text>
-              <TextInput
-                mode="outlined"
-                style={styles.inputPrice}
-                onChangeText={handleChange('price_51_499')}
-                value={values.price_51_499}
-                placeholder=""
-              />
-
-              {/* </View>
-          <View style={styles.containerMain}> */}
-              <Text style={styles.title}>500-999</Text>
-              <TextInput
-                mode="outlined"
-                style={styles.inputPrice}
-                onChangeText={handleChange('price_500_900')}
-                value={values.price_500_900}
-                placeholder=""
-              />
-            </View>
-            {touched.price_500_900 && errors.price_500_900 ? (
-              <TextBox
-                color={colors.red}
-                fontSize={14}
-                style={{...Utils.mb(5)}}>
-                {errors.price_500_900}
-              </TextBox>
-            ) : null}
-            {touched.price_51_499 && errors.price_51_499 ? (
-              <TextBox
-                color={colors.red}
-                fontSize={14}
-                style={{...Utils.mb(5)}}>
-                {errors.price_51_499}
-              </TextBox>
-            ) : null}
-            <View
-              style={{
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                width: '100%',
-                marginVertical: 10,
-              }}>
-              {/* <View style={styles.containerMain}> */}
-              <Text style={styles.title}>1000-4999</Text>
-              <TextInput
-                mode="outlined"
-                style={styles.inputPrice}
-                onChangeText={handleChange('price_1000_4999')}
-                value={values.price_1000_4999}
-                placeholder=""
-              />
-
-              {/* </View>
-          <View style={styles.containerMain}> */}
-              <Text style={styles.title}>5k-above</Text>
-              <TextInput
-                mode="outlined"
-                style={styles.inputPrice}
-                onChangeText={handleChange('price_5k_above')}
-                value={values.price_5k_above}
-                placeholder=""
-              />
-            </View>
-            {touched.price_1000_4999 && errors.price_1000_4999 ? (
-              <TextBox
-                color={colors.red}
-                fontSize={14}
-                style={{...Utils.mb(5)}}>
-                {errors.price_1000_4999}
-              </TextBox>
-            ) : null}
-            {touched.price_5k_above && errors.price_5k_above ? (
-              <TextBox
-                color={colors.red}
-                fontSize={14}
-                style={{...Utils.mb(5)}}>
-                {errors.price_5k_above}
-              </TextBox>
-            ) : null}
+          <View style={styles.containerMain}>
+            <Text style={styles.title}> Product Type:</Text>
+            <Dropdown
+              style={styles.dropdownStyle}
+              placeholder="Select product type"
+              containerStyle={{
+                width: '62%',
+              }}
+              labelField={'label'}
+              valueField={'value'}
+              value={values.productType}
+              data={productsTypeList}
+              onChange={item => setFieldValue('productType', item?.value)}
+              placeholderStyle={{color: colors.background}}
+              selectedTextStyle={{color: colors.background}}
+              inputSearchStyle={{color: colors.background}}
+              itemTextStyle={{color: colors.background}}
+            />
           </View>
-        ) : (
-          <View>
-            <View style={styles.containerMain}>
-              <Text style={styles.title}>Established Year:</Text>
-              <TextInput
-                mode="outlined"
-                style={styles.input}
-                onChangeText={handleChange('establishedYear')}
-                value={values.establishedYear}
-                placeholder="Enter Established Year"
-              />
+          {touched.productType && errors.productType ? (
+            <TextBox color={colors.red} fontSize={14} style={{...Utils.mb(5)}}>
+              {errors.productType}
+            </TextBox>
+          ) : null}
 
-              {touched.establishedYear && errors.establishedYear ? (
-                <TextBox
-                  color={colors.red}
-                  fontSize={14}
-                  style={{...Utils.mb(5)}}>
-                  {errors.supplierName}
-                </TextBox>
-              ) : null}
-            </View>
-
-            <View style={styles.containerMain}>
-              <Text style={styles.title}> Launch Year:</Text>
-              <TextInput
-                mode="outlined"
-                style={styles.input}
-                onChangeText={handleChange('franchisingLaunchYear')}
-                value={values.franchisingLaunchYear}
-                placeholder="Enter Franchising Launch Year"
-              />
-
-              {touched.franchisingLaunchYear && errors.franchisingLaunchYear ? (
-                <TextBox
-                  color={colors.red}
-                  fontSize={14}
-                  style={{...Utils.mb(5)}}>
-                  {errors.franchisingLaunchYear}
-                </TextBox>
-              ) : null}
-            </View>
-
-            <View style={styles.containerMain}>
-              <Text style={styles.title}>Head Quarter:</Text>
-              <TextInput
-                mode="outlined"
-                style={styles.input}
-                onChangeText={handleChange('headQuarter')}
-                value={values.headQuarter}
-                placeholder="Enter Head Quarter"
-              />
-
-              {touched.headQuarter && errors.headQuarter ? (
-                <TextBox
-                  color={colors.red}
-                  fontSize={14}
-                  style={{...Utils.mb(5)}}>
-                  {errors.headQuarter}
-                </TextBox>
-              ) : null}
-            </View>
-            <View>
-              <Text style={styles.title}>Investment Range(Lakhs) :</Text>
-              <TextInput
-                mode="outlined"
-                style={styles.input}
-                onChangeText={handleChange('investmentFromRange')}
-                value={values.investmentFromRange}
-                placeholder="Enter From"
-              />
-              <Text style={styles.title}>To</Text>
-              <TextInput
-                mode="outlined"
-                style={styles.input}
-                onChangeText={handleChange('investmentToRange')}
-                value={values.investmentToRange}
-                placeholder="Enter To"
-              />
-            </View>
-            <View>
-              <Text style={styles.title}>Space Requirement(Sqft) :</Text>
-              <TextInput
-                mode="outlined"
-                style={styles.input}
-                onChangeText={handleChange('spaceFromRequirement')}
-                value={values.spaceFromRequirement}
-                placeholder="Enter From"
-              />
-              <Text style={styles.title}>To</Text>
-              <TextInput
-                mode="outlined"
-                style={styles.input}
-                onChangeText={handleChange('spaceToRequirement')}
-                value={values.spaceToRequirement}
-                placeholder="Enter To"
-              />
-            </View>
+          {/* 2nd Row */}
+          <View style={styles.containerMain}>
+            <Text style={styles.title}>Product Name:</Text>
+            <TextInput
+              mode="outlined"
+              style={styles.input}
+              onChangeText={handleChange('productName')}
+              value={values.productName}
+              placeholder="Enter Product Name"
+            />
           </View>
-        )}
-        <Button
-          mode="contained"
-          onPress={() => onHandleSave()}
-          style={[
-            styles.button,
-            {...Utils.backgroundColor(colors.background3)},
-          ]}>
-          Next
-        </Button>
-      </ScrollView>
+          {touched.productName && errors.productName ? (
+            <TextBox color={colors.red} fontSize={14} style={{...Utils.mb(5)}}>
+              {errors.productName}
+            </TextBox>
+          ) : null}
+          {/* 3rd Row */}
+          <View style={styles.containerMain}>
+            <Text style={styles.title}>Supplier Name:</Text>
+            <TextInput
+              mode="outlined"
+              style={styles.input}
+              onChangeText={handleChange('supplierName')}
+              value={values.supplierName}
+              placeholder="Enter Supplier Name"
+            />
+          </View>
+          {touched.supplierName && errors.supplierName ? (
+            <TextBox color={colors.red} fontSize={14} style={{...Utils.mb(5)}}>
+              {errors.supplierName}
+            </TextBox>
+          ) : null}
+          {/* 4th Row */}
+          {values.productType === 'Wholesale Products' ? (
+            <View>
+              <View style={styles.containerMain}>
+                <Text style={styles.title}>Minimum Order:</Text>
+                <TextInput
+                  mode="outlined"
+                  style={styles.input}
+                  onChangeText={handleChange('minimumOrder')}
+                  value={values.minimumOrder}
+                  placeholder="Enter minimum order"
+                />
+              </View>
+              {touched.minimumOrder && errors.minimumOrder ? (
+                <TextBox
+                  color={colors.red}
+                  fontSize={14}
+                  style={{...Utils.mb(5)}}>
+                  {errors.minimumOrder}
+                </TextBox>
+              ) : null}
+              {/* 6th Row */}
+
+              <View style={styles.containerMain}>
+                <Text style={styles.title}> Quantity Type:</Text>
+                <Dropdown
+                  style={styles.dropdownStyle}
+                  placeholder="Select quantity type"
+                  containerStyle={{
+                    width: '62%',
+                  }}
+                  labelField={'label'}
+                  valueField={'value'}
+                  value={values.quantityType}
+                  data={productsQuantityTypeList}
+                  onChange={item => setFieldValue('quantityType', item?.value)}
+                  placeholderStyle={{color: colors.background}}
+                  selectedTextStyle={{color: colors.background}}
+                  inputSearchStyle={{color: colors.background}}
+                  itemTextStyle={{color: colors.background}}
+                />
+              </View>
+              {touched.quantityType && errors.quantityType ? (
+                <TextBox
+                  color={colors.red}
+                  fontSize={14}
+                  style={{...Utils.mb(5)}}>
+                  {errors.quantityType}
+                </TextBox>
+              ) : null}
+              <Text
+                style={[
+                  styles.title,
+                  {fontWeight: '700', fontSize: 24, marginVertical: 10},
+                ]}>
+                Pricing
+              </Text>
+              <View
+                style={{
+                  flexDirection: 'row',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  width: '100%',
+                  marginVertical: 10,
+                }}>
+                {/* <View style={styles.containerMain}> */}
+                <Text style={styles.title}>1-5</Text>
+                <TextInput
+                  mode="outlined"
+                  style={styles.inputPrice}
+                  onChangeText={handleChange('price_1_5')}
+                  value={values.price_1_5}
+                  placeholder=""
+                />
+
+                {/* </View>
+          <View style={styles.containerMain}> */}
+                <Text style={styles.title}>5-60</Text>
+                <TextInput
+                  mode="outlined"
+                  style={styles.inputPrice}
+                  onChangeText={handleChange('price_6_50')}
+                  value={values.price_6_50}
+                  placeholder=""
+                />
+              </View>
+              {touched.price_1_5 && errors.price_1_5 ? (
+                <TextBox
+                  color={colors.red}
+                  fontSize={14}
+                  style={{...Utils.mb(5)}}>
+                  {errors.price_1_5}
+                </TextBox>
+              ) : null}
+              {touched.price_6_50 && errors.price_6_50 ? (
+                <TextBox
+                  color={colors.red}
+                  fontSize={14}
+                  style={{...Utils.mb(5)}}>
+                  {errors.price_6_50}
+                </TextBox>
+              ) : null}
+              <View
+                style={{
+                  flexDirection: 'row',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  width: '100%',
+                  marginVertical: 10,
+                }}>
+                {/* <View style={styles.containerMain}> */}
+                <Text style={styles.title}>51-499</Text>
+                <TextInput
+                  mode="outlined"
+                  style={styles.inputPrice}
+                  onChangeText={handleChange('price_51_499')}
+                  value={values.price_51_499}
+                  placeholder=""
+                />
+
+                {/* </View>
+          <View style={styles.containerMain}> */}
+                <Text style={styles.title}>500-999</Text>
+                <TextInput
+                  mode="outlined"
+                  style={styles.inputPrice}
+                  onChangeText={handleChange('price_500_900')}
+                  value={values.price_500_900}
+                  placeholder=""
+                />
+              </View>
+              {touched.price_500_900 && errors.price_500_900 ? (
+                <TextBox
+                  color={colors.red}
+                  fontSize={14}
+                  style={{...Utils.mb(5)}}>
+                  {errors.price_500_900}
+                </TextBox>
+              ) : null}
+              {touched.price_51_499 && errors.price_51_499 ? (
+                <TextBox
+                  color={colors.red}
+                  fontSize={14}
+                  style={{...Utils.mb(5)}}>
+                  {errors.price_51_499}
+                </TextBox>
+              ) : null}
+              <View
+                style={{
+                  flexDirection: 'row',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  width: '100%',
+                  marginVertical: 10,
+                }}>
+                {/* <View style={styles.containerMain}> */}
+                <Text style={styles.title}>1000-4999</Text>
+                <TextInput
+                  mode="outlined"
+                  style={styles.inputPrice}
+                  onChangeText={handleChange('price_1000_4999')}
+                  value={values.price_1000_4999}
+                  placeholder=""
+                />
+
+                {/* </View>
+          <View style={styles.containerMain}> */}
+                <Text style={styles.title}>5k-above</Text>
+                <TextInput
+                  mode="outlined"
+                  style={styles.inputPrice}
+                  onChangeText={handleChange('price_5k_above')}
+                  value={values.price_5k_above}
+                  placeholder=""
+                />
+              </View>
+              {touched.price_1000_4999 && errors.price_1000_4999 ? (
+                <TextBox
+                  color={colors.red}
+                  fontSize={14}
+                  style={{...Utils.mb(5)}}>
+                  {errors.price_1000_4999}
+                </TextBox>
+              ) : null}
+              {touched.price_5k_above && errors.price_5k_above ? (
+                <TextBox
+                  color={colors.red}
+                  fontSize={14}
+                  style={{...Utils.mb(5)}}>
+                  {errors.price_5k_above}
+                </TextBox>
+              ) : null}
+            </View>
+          ) : (
+            <View>
+              <View style={styles.containerMain}>
+                <Text style={styles.title}>Established Year:</Text>
+                <TextInput
+                  mode="outlined"
+                  style={styles.input}
+                  onChangeText={handleChange('establishedYear')}
+                  value={values.establishedYear}
+                  placeholder="Enter Established Year"
+                />
+
+                {touched.establishedYear && errors.establishedYear ? (
+                  <TextBox
+                    color={colors.red}
+                    fontSize={14}
+                    style={{...Utils.mb(5)}}>
+                    {errors.supplierName}
+                  </TextBox>
+                ) : null}
+              </View>
+
+              <View style={styles.containerMain}>
+                <Text style={styles.title}> Launch Year:</Text>
+                <TextInput
+                  mode="outlined"
+                  style={styles.input}
+                  onChangeText={handleChange('franchisingLaunchYear')}
+                  value={values.franchisingLaunchYear}
+                  placeholder="Enter Franchising Launch Year"
+                />
+
+                {touched.franchisingLaunchYear &&
+                errors.franchisingLaunchYear ? (
+                  <TextBox
+                    color={colors.red}
+                    fontSize={14}
+                    style={{...Utils.mb(5)}}>
+                    {errors.franchisingLaunchYear}
+                  </TextBox>
+                ) : null}
+              </View>
+
+              <View style={styles.containerMain}>
+                <Text style={styles.title}>Head Quarter:</Text>
+                <TextInput
+                  mode="outlined"
+                  style={styles.input}
+                  onChangeText={handleChange('headQuarter')}
+                  value={values.headQuarter}
+                  placeholder="Enter Head Quarter"
+                />
+
+                {touched.headQuarter && errors.headQuarter ? (
+                  <TextBox
+                    color={colors.red}
+                    fontSize={14}
+                    style={{...Utils.mb(5)}}>
+                    {errors.headQuarter}
+                  </TextBox>
+                ) : null}
+              </View>
+              <View>
+                <Text style={styles.title}>Investment Range(Lakhs) :</Text>
+                <TextInput
+                  mode="outlined"
+                  style={styles.input}
+                  onChangeText={handleChange('investmentFromRange')}
+                  value={values.investmentFromRange}
+                  placeholder="Enter From"
+                />
+                <Text style={styles.title}>To</Text>
+                <TextInput
+                  mode="outlined"
+                  style={styles.input}
+                  onChangeText={handleChange('investmentToRange')}
+                  value={values.investmentToRange}
+                  placeholder="Enter To"
+                />
+              </View>
+              <View>
+                <Text style={styles.title}>Space Requirement(Sqft) :</Text>
+                <TextInput
+                  mode="outlined"
+                  style={styles.input}
+                  onChangeText={handleChange('spaceFromRequirement')}
+                  value={values.spaceFromRequirement}
+                  placeholder="Enter From"
+                />
+                <Text style={styles.title}>To</Text>
+                <TextInput
+                  mode="outlined"
+                  style={styles.input}
+                  onChangeText={handleChange('spaceToRequirement')}
+                  value={values.spaceToRequirement}
+                  placeholder="Enter To"
+                />
+              </View>
+            </View>
+          )}
+          <Button
+            mode="contained"
+            onPress={() => onHandleSave()}
+            style={[
+              styles.button,
+              {...Utils.backgroundColor(colors.background3)},
+            ]}>
+            Next
+          </Button>
+        </ScrollView>
+      </KeyboardAvoidingView>
     </View>
   );
 };

@@ -82,7 +82,7 @@ export default function RealEstateItem(props) {
       <Text
         style={[styles.realstateText, {marginTop: 10, width: spacing(200)}]}
         numberOfLines={1}>
-        {item?.project_name?.slice(0, 30)}
+        {item?.property_name?.slice(0, 30)}
       </Text>
       {/* <Text style={styles.hurryText} numberOfLines={2}>
       {item?.company_name}

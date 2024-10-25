@@ -38,7 +38,6 @@ export default function MyPropertiesItem(props) {
   const [uploadPopup, setUploadPopup] = useState(false);
   const [packsPublisher, setPacksPublisher] = useState([]);
   const [visibleConfirmDelete, setVisibleConfirmDelete] = useState(false);
-  //   const [item, setSelectedItem] = useState();
 
   const {
     item,
@@ -49,6 +48,10 @@ export default function MyPropertiesItem(props) {
     mpin,
     propertyId,
     callInit,
+    shareMobile,
+    setShareMobile,
+    modalVisible,
+    setModalVisible,
   } = props;
   {
     console.log('filterList,,,,,,,,,,,', item);
@@ -436,6 +439,12 @@ export default function MyPropertiesItem(props) {
         mobile={phone}
         mpin={mpin}
         screenName={'properties'}
+        shareMobile={shareMobile}
+        setShareMobile={setShareMobile}
+        modalVisible={modalVisible}
+        setModalVisible={setModalVisible}
+        navigation={props.navigation}
+
         // onConfirm={() => {
         //   setcallBackRequests();
 
