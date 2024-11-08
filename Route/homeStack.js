@@ -132,6 +132,10 @@ import TotalSharingsUser from '../Screen/ShareAndEarnUser/TotalSharingsUser';
 import TotalSharingsPublisher from '../Screen/ShareAndEarn/TotalSharingsPublisher';
 import AssignTelecaller from '../Screen/Publisher/AssignTelecaller';
 import Contact from '../Screen/Contact';
+//import TeleCaller from '../Components/Telecaller';
+import TeleCaller from '../Components/Telecaller/ind';
+
+
 const Title = ({title, color}) => (
   <Text
     style={{fontSize: 20, fontWeight: 'bold', color: color || colors.white}}>
@@ -247,13 +251,20 @@ const screens = {
   // IDProofs: { screen: IDProofs },
 
   // loginMPIN:{screen:loginMPIN},
-
+  // TeleCaller: {
+  //   screen: TeleCaller,
+  //   navigationOptions: {
+  //     headerShown: false,
+  //   },
+  // },
+  
   VerifyMPIN: {
     screen: VerifyMPIN,
     navigationOptions: {
       headerShown: false,
     },
   },
+ 
 
   Contact: {
     screen: Contact,

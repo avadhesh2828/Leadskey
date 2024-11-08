@@ -1,5 +1,5 @@
-import React, {useEffect, useState, useCallback} from 'react';
-import {StyleSheet, View, FlatList, RefreshControl, Text} from 'react-native';
+import React, {useEffect, useState, useCallback, useRef} from 'react';
+import {StyleSheet, View, FlatList, RefreshControl,Alert, Text, Modal} from 'react-native';
 import {
   getOrgainLeadsRequests,
   getAdvertisementByPage,
@@ -15,6 +15,7 @@ import RealEstateProjectItem from './RealEstateProjectItem';
 import onPressTabNavigation from '../../util/navigation';
 import MyCarouselImage from '../../Components/ParallaxImageSlider/imageSlider';
 import {ActivityIndicator} from 'react-native-paper';
+import BottomSheetFilterComponent from '../../Components/FilterSheet';
 
 export default function RealEstates(props) {
   const {user} = useUserInfo();
@@ -26,12 +27,16 @@ export default function RealEstates(props) {
   const [search, setSearch] = useState('');
   const [filterList, setFilterList] = useState([]);
   const [adsList, setAdsList] = useState([]);
+  const [isVisible, setModalVisibility] = useState(false);
   const [pagination, setPagination] = useState({
     current_page: 1,
     last_page: 0,
     per_page: 10,
     total: 10,
   });
+
+  const refFilterSheet = useRef(null);
+
 
   useEffect(() => {
     setLoading(true);
@@ -152,70 +157,37 @@ export default function RealEstates(props) {
     });
   };
 
+  const FilterOption = () => {
+
+  }
+
+  const handleOpenBottomSheet = useCallback(() => {
+    setModalVisibility(true)
+    //refFilterSheet.current?.expand();
+  }, []);
+
+  const onClose = () => {
+    refFilterSheet.current?.close()
+    setModalVisibility(false)
+  }
+
   return (
     <View style={{flex: 1, width: '100%', backgroundColor: colors.background}}>
-      <View style={{flex: 1, width: '100%'}}>
-        <SearchInput value={search} onChangeText={text => setSearch(text)} />
-        {console.log('filterList', filterList)}
-        <View style={styles.container}>
-          {filterList.length > 0 ? (
-            <FlatList
-              data={filterList}
-              keyExtractor={(item, index) => index.toString()}
-              renderItem={({item, index}) => (
-                <View key={index}>
-                  {index === 1 && (
-                    <View style={{marginVertical: spacing(10)}}>
-                      {isLoading ? <MyCarouselImage adsList={adsList} /> : null}
-                    </View>
-                  )}
-                  <RealEstateProjectItem
-                    onPress={() => onItemPress(item)}
-                    item={item}
-                  />
-                </View>
-              )}
-              style={styles.userList}
-              onEndReached={handleLoadMore}
-              onEndReachedThreshold={0.1}
-              ListFooterComponent={renderFooter}
-              refreshControl={
-                <RefreshControl onRefresh={() => onRefresh()} enabled={true} />
-              }
-              getItemLayout={(data, index) => ({
-                length: 100,
-                offset: 100 * index,
-                index,
-              })}
-            />
-          ) : (
-            <View style={styles.noDataContainer}>
-              <TextBox style={{fontSize: 16, color: colors.white}}>
-                {filterList.length > 0
-                  ? 'Fetching Data...'
-                  : 'Data not available'}
-              </TextBox>
-            </View>
-          )}
+      {/* <Modal visible={isVisible} animationType='slide'>
+        <View style={styles.modalBackground}>
+          <BottomSheetFilterComponent filterRef={refFilterSheet} />
         </View>
+      </Modal> */}
+      <BottomSheetFilterComponent onClose={onClose} isVisible = {isVisible} filterRef={refFilterSheet} />
+      <View style={{flex: 1, width: '100%'}}>
+        <SearchInput value={search} 
+           onPressFilterIcon= {handleOpenBottomSheet}
+           onChangeText={text => setSearch(text)} />
+        {console.log('filterList', filterList)}
+       
         <View style={{height: 70}}></View>
       </View>
-      <View style={styles.tabBarContainer}>
-        <TabBar
-          screen="home"
-          onHomePress={() => onPressTabNavigation(props.navigation, 'Home')}
-          onProfilePress={() =>
-            onPressTabNavigation(props.navigation, 'Profile')
-          }
-          onWalletPress={() =>
-            onPressTabNavigation(props.navigation, 'AddProducts')
-          }
-          onhelpPress={() =>
-            onPressTabNavigation(props.navigation, 'AddServices')
-          }
-          onAddPropertyPress={props.navigation}
-        />
-      </View>
+    
     </View>
   );
 }
@@ -252,5 +224,12 @@ const styles = StyleSheet.create({
     height: 50,
     borderTopColor: '#ddd',
     borderTopWidth: 1,
+  },
+  modalBackground: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)', // Semi-transparent black background
+    justifyContent: 'center',
+    alignItems: 'center',
+    height:'100%'
   },
 });

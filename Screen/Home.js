@@ -7,6 +7,7 @@ import {
   ScrollView,
   TouchableOpacity,
   Alert,
+  SafeAreaView,
 } from 'react-native';
 import TabBar from '../Components/TabBar';
 import {NavigationActions, StackActions} from 'react-navigation';
@@ -54,6 +55,7 @@ import RealEstateServicesItem from '../Components/RealEstateServicesItem';
 import {ActivityIndicator} from 'react-native-paper';
 import RealEstateProductsItem from '../Components/RealEstateProductsItem';
 import ImagePopup from '../Components/ImagePopup';
+import BottomSheetFilterComponent from '../Components/FilterSheet';
 
 export default function Home(props) {
   const {user} = useUserInfo();
@@ -445,16 +447,20 @@ export default function Home(props) {
   };
 
   return (
-    <>
+    <SafeAreaView style={{flex:1}}>
+        {/* <BottomSheetFilterComponent/> */}
+
       <View
         style={{
           flex: 1,
           width: '100%',
+          height:'100%',
           backgroundColor: colors.homeBackground,
           marginTop: isAndroid ? -30 : 0,
         }}>
         <Header {...props} title="Leads Key" />
-        <ScrollView style={{flex: 1, width: '100%'}}>
+        <ScrollView contentContainerStyle={{flexGrow: 1}} style={{flex: 1, width: '100%', height:'100%'}}>
+
           <View
             style={{
               backgroundColor: colors.background3,
@@ -822,8 +828,8 @@ export default function Home(props) {
               </ScrollView>
             )}
           </View>
-        </ScrollView>
 
+        </ScrollView>
         <View
           style={{
             width: '100%',
@@ -921,7 +927,7 @@ export default function Home(props) {
           navigation={props.navigation}
         />
       </View>
-    </>
+    </SafeAreaView>
   );
 }
 

@@ -2,8 +2,10 @@ import React from 'react';
 import {View, TextInput, Image, TouchableOpacity} from 'react-native';
 import {colors, spacing} from '../constants/appStyles';
 import MCIcon from 'react-native-vector-icons/MaterialIcons';
-
+//withFilterIcon
 export default function SearchInput(props) {
+
+
   return (
     <View
       style={{
@@ -41,6 +43,13 @@ export default function SearchInput(props) {
           onPress={() => props.onClickIcon(props.value)}
           style={{position: 'absolute', right: 0, marginRight: spacing(30)}}>
           <MCIcon name="search" size={30} color={colors.white} />
+        </TouchableOpacity>
+      ) : null}
+      {true ? (
+        <TouchableOpacity
+          onPress={() => props.onPressFilterIcon()}
+          style={{position: 'absolute', right: 0, marginRight: spacing(30)}}>
+          <MCIcon name="filter-list" size={30} color={colors.white} />
         </TouchableOpacity>
       ) : null}
     </View>
