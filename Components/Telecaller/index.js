@@ -1,41 +1,120 @@
-import React, { useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import React, {useState} from 'react';
+import {View, Text, StyleSheet, TouchableOpacity} from 'react-native';
 import Header from '../Header';
-import { colors, isAndroid } from '../../constants/appStyles';
+import {colors, isAndroid, spacing} from '../../constants/appStyles';
+import CheckBox from '@react-native-community/checkbox';
 
-const TeleCaller = (props) => {
+const DedicatedTeleCaller = props => {
   const [selectedOption, setSelectedOption] = useState(null);
 
   return (
     <View style={{flex: 1, marginTop: isAndroid ? -30 : 0}}>
-      <Header {...props} title="Telecaller" />
+      <Header {...props} title="Dedicated Number" />
 
-    <View style={styles.container}>
-      <View style={styles.optionContainer}>
-        <TouchableOpacity style={styles.option} onPress={() => setSelectedOption('dedicated')}>
-          <View style={[styles.radio, selectedOption === 'dedicated' && styles.radioSelected]} />
-          <View style={styles.textContainer}>
-            <Text style={styles.optionTitle}>I want Dedicated Phone number to My Project</Text>
-            <Text style={styles.optionText}>Month - 600.00</Text>
-            <Text style={styles.optionText}>Installation - 0.00</Text>
-            <Text style={styles.optionText}>Pay for 3 months</Text>
+      <View style={styles.container}>
+        {/* <View style={styles.optionContainer}>
+          <TouchableOpacity
+            style={styles.option}
+            onPress={() => setSelectedOption('dedicated')}>
+            <View
+              style={[
+                styles.radio,
+                selectedOption === 'dedicated' && styles.radioSelected,
+              ]}
+            />
+            <View style={styles.textContainer}>
+              <Text style={styles.optionTitle}>
+                I want Dedicated Phone number to My Project
+              </Text>
+              <Text style={styles.optionText}>Month - 600.00</Text>
+              <Text style={styles.optionText}>Installation - 0.00</Text>
+              <Text style={styles.optionText}>Pay for 3 months</Text>
+            </View>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.option}
+            onPress={() => setSelectedOption('shared')}>
+            <View
+              style={[
+                styles.radio,
+                selectedOption === 'shared' && styles.radioSelected,
+              ]}
+            />
+            <View style={styles.textContainer}>
+              <Text style={styles.optionTitle}>
+                I will Continue with Shared Phone number
+              </Text>
+              <Text style={styles.optionText}>Month - 0.00</Text>
+              <Text style={styles.optionText}>Installation - 0.00</Text>
+            </View>
+          </TouchableOpacity>
+        </View> */}
+        <View style={styles.existingNumbersContainer}>
+          {/* <Text style={styles.existingNumbersTitle}>
+            Existing Dedicated Numbers
+          </Text> */}
+          <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+            <View
+              style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+              <CheckBox
+                value={true}
+
+                // onValueChange={() => handleCheckboxChange(location, setSelectedLocations, selectedLocations[location])}
+              />
+
+              <Text style={styles.numberText}>834556674</Text>
+            </View>
+            <Text style={styles.numberText}>{'22-11-2024'}</Text>
+            <Text style={styles.active}>Active</Text>
           </View>
-        </TouchableOpacity>
-        <TouchableOpacity style={styles.option} onPress={() => setSelectedOption('shared')}>
-          <View style={[styles.radio, selectedOption === 'shared' && styles.radioSelected]} />
-          <View style={styles.textContainer}>
-            <Text style={styles.optionTitle}>I will Continue with Shared Phone number</Text>
-            <Text style={styles.optionText}>Month - 0.00</Text>
-            <Text style={styles.optionText}>Installation - 0.00</Text>
+          <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+            <View
+              style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+              <CheckBox
+                value={true}
+                tintColors={{
+                  false: 'gray',
+                }}
+                // onValueChange={() => handleCheckboxChange(location, setSelectedLocations, selectedLocations[location])}
+              />
+
+              <Text style={styles.numberText}>934556674</Text>
+            </View>
+            <Text style={styles.numberText}>{'20-11-2024'}</Text>
+            <Text style={styles.surrendered}>Surrendered</Text>
           </View>
+          <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+            <View
+              style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+              <CheckBox
+                value={true}
+                tintColors={{
+                  false: 'gray',
+                }}
+                // onValueChange={() => handleCheckboxChange(location, setSelectedLocations, selectedLocations[location])}
+              />
+
+              <Text style={styles.numberText}>734556674</Text>
+            </View>
+            <Text style={styles.numberText}>{'15-11-2024'}</Text>
+            <Text style={styles.surrendered}>Surrendered</Text>
+          </View>
+        </View>
+        <TouchableOpacity
+          style={{
+            width: '95%',
+            backgroundColor: colors.background3,
+            paddingVertical: spacing(10),
+            paddingHorizontal: spacing(15),
+            justifyContent: 'center',
+            alignItems: 'center',
+            marginTop: spacing(80),
+          }}>
+          <Text style={[{fontSize: 14, color: colors.white}]}>
+            Request For New Number
+          </Text>
         </TouchableOpacity>
       </View>
-      <View style={styles.existingNumbersContainer}>
-        <Text style={styles.existingNumbersTitle}>Existing Dedicated Numbers</Text>
-        <Text style={styles.numberText}>834556674 - <Text style={styles.active}>Active</Text></Text>
-        <Text style={styles.numberText}>865445555 - <Text style={styles.surrendered}>Surrendered</Text></Text>
-      </View>
-    </View>
     </View>
   );
 };
@@ -98,4 +177,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default TeleCaller;
+export default DedicatedTeleCaller;

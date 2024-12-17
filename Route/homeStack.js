@@ -133,8 +133,9 @@ import TotalSharingsPublisher from '../Screen/ShareAndEarn/TotalSharingsPublishe
 import AssignTelecaller from '../Screen/Publisher/AssignTelecaller';
 import Contact from '../Screen/Contact';
 //import TeleCaller from '../Components/Telecaller';
-import TeleCaller from '../Components/Telecaller/ind';
-
+import TeleCaller from '../Components/Telecaller/index';
+import AddTelecallerShift from '../Screen/Telecaller/AddTelecallerShift';
+import DedicatedTeleCaller from '../Components/Telecaller/index';
 
 const Title = ({title, color}) => (
   <Text
@@ -257,14 +258,41 @@ const screens = {
   //     headerShown: false,
   //   },
   // },
-  
+
   VerifyMPIN: {
     screen: VerifyMPIN,
     navigationOptions: {
       headerShown: false,
     },
   },
- 
+
+  DedicatedTeleCaller: {
+    screen: DedicatedTeleCaller,
+    navigationOptions: {
+      headerShown: false,
+    },
+  },
+  VerifyMPIN: {
+    screen: VerifyMPIN,
+    navigationOptions: {
+      headerShown: false,
+    },
+  },
+  AddTelecallerShift: {
+    screen: AddTelecallerShift,
+    navigationOptions: {
+      headerTitle: () => <Title title="Telecaller Shift" />,
+      headerStyle,
+      headerTintColor,
+    },
+  },
+
+  TeleCaller: {
+    screen: TeleCaller,
+    navigationOptions: {
+      headerShown: false,
+    },
+  },
 
   Contact: {
     screen: Contact,
