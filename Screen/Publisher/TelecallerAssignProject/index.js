@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -9,9 +9,9 @@ import {
   TouchableOpacity,
 } from 'react-native';
 import TabBar from '../../../Components/TabBar';
-import {NavigationActions, StackActions} from 'react-navigation';
+import { NavigationActions, StackActions } from 'react-navigation';
 import TextBox from '../../../Components/textBox';
-import {useUserInfo} from '../../../contexts/userInfo';
+import { useUserInfo } from '../../../contexts/userInfo';
 import {
   colors,
   HORIZONTAL_SPACE,
@@ -20,13 +20,13 @@ import {
   spacing,
 } from '../../../constants/appStyles';
 
-import {getAllTelecallerProfiles} from '../../../api/auth';
+import { getAllTelecallerProfiles } from '../../../api/auth';
 import TelecallerAssignItem from './TelecallerAssignItem';
 import Loader from '../../../Components/loader';
 import GlobleStyles from '../../../Styles/GlobleStyles';
 
 export default function TelecallerAssignProject(props) {
-  const {user} = useUserInfo();
+  const { user } = useUserInfo();
 
   const phone = user?.mobile;
   const mpin = user?.mpin;
@@ -49,6 +49,7 @@ export default function TelecallerAssignProject(props) {
 
   const getData = () => {
     setLoading(true);
+    //to pass shift
     getAllTelecallerProfiles(phone, mpin, project_id, project_type)
       .then(data => {
         if (data.status) {
@@ -68,9 +69,9 @@ export default function TelecallerAssignProject(props) {
   };
 
   return (
-    <View style={{flex: 1, width: '100%', backgroundColor: colors.background}}>
-      <ScrollView style={{flex: 1, width: '100%'}}>
-        <View style={{height: 10}}></View>
+    <View style={{ flex: 1, width: '100%', backgroundColor: colors.background }}>
+      <ScrollView style={{ flex: 1, width: '100%' }}>
+        <View style={{ height: 10 }}></View>
         <View
           style={{
             flexDirection: 'row',
@@ -98,7 +99,7 @@ export default function TelecallerAssignProject(props) {
             ))
           ) : (
             <View style={GlobleStyles.NoDataScreen}>
-              <TextBox style={{fontSize: 16, color: colors.white}}>
+              <TextBox style={{ fontSize: 16, color: colors.white }}>
                 No Telecaller available
               </TextBox>
             </View>

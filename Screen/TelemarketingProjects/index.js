@@ -1,17 +1,21 @@
-import React, {useEffect, useState} from 'react';
-import {StyleSheet, View, ScrollView} from 'react-native';
-import {projectsList, getPopularProjects, needTelecaller} from '../../api/auth';
-import {NavigationActions, StackActions} from 'react-navigation';
+import React, { useEffect, useState } from 'react';
+import { StyleSheet, View, ScrollView } from 'react-native';
+import { projectsList, getPopularProjects, needTelecaller, getServicesDetails } from '../../api/auth';
+import { NavigationActions, StackActions } from 'react-navigation';
 import TabBar from '../../Components/TabBar';
 import TextBox from '../../Components/textBox';
-import {useUserInfo} from '../../contexts/userInfo';
-import {colors, SCREEN_HEIGHT} from '../../constants/appStyles';
+import { useUserInfo } from '../../contexts/userInfo';
+import { colors, SCREEN_HEIGHT, spacing } from '../../constants/appStyles';
 import Loader from '../../Components/loader';
 import SearchInput from '../../Components/SearchInput';
 import TelemarketingProjectItem from './TelemarketingProjectItem';
+import Header from '../../Components/Header';
+import { HeaderTab } from '../ShareAndEarnUser';
+import { getProductsDetails } from '../../api/products';
+import TelecallerShiftModal from './ShiftSelection';
 
 export default function TelemarketingProjects(props) {
-  const {user} = useUserInfo();
+  const { user } = useUserInfo();
 
   const phone = user?.mobile;
   const mpin = user?.mpin;
@@ -22,11 +26,77 @@ export default function TelemarketingProjects(props) {
   const [isPopularLoading, setPopularLoading] = useState(true);
   const [dataPopular, setDataPopular] = useState([]);
   const [iDs, setIDs] = useState([]);
+  const [selectedTab, setSelected] = useState(1);
+  const [shiftSelectionVisibile, setShitfSelectionVisibility] = useState(false);
+  const [selectedShift, setShift] = useState(null)
+
+  const params = props?.navigation?.state?.params;
+  const isCallerDedicated = params.caller_type === '1'
+  // products & services list in tabs
+
 
   useEffect(() => {
     getData();
     setSearch('');
   }, []);
+
+  const getProductsData = (selectedOption) => {
+    setSelected(selectedOption)
+    setLoading(true);
+    getProductsDetails({
+      mobile: phone,
+      mpin: mpin,
+    })
+      .then(data => {
+        if (data?.data.status) {
+          // let Projects = data?.data.responseData?.Projects || [];
+          // let reProjects = data?.data.responseData?.Real_Estate_Project || [];
+          let fillterData = [];
+          fillterData = data?.data?.responseData?.products?.filter(
+            item => item?.status === 1,
+          );
+          setData(fillterData);
+          console.log('Products', data?.data, fillterData);
+          // setFilterList([...Projects, ...reProjects]);
+        }
+      })
+      .catch(er => {
+        console.log(er);
+      })
+      .finally(() => {
+        console.log('Projects finally bllock');
+        setLoading(false);
+      });
+  };
+
+  const getServices = (selectedOption) => {
+    setSelected(selectedOption)
+    setLoading(true);
+    getServicesDetails({
+      mobile: phone,
+      mpin: mpin,
+    })
+      .then(data => {
+        if (data?.data.status) {
+          // let Projects = data?.data.responseData?.Projects || [];
+          // let reProjects = data?.data.responseData?.Real_Estate_Project || [];
+          let fillterData = [];
+          fillterData = data?.data?.responseData?.service?.filter(
+            item => item?.status === 1,
+          );
+          setData(fillterData);
+          console.log('myRealestateProjects', data?.data, fillterData);
+          // setFilterList([...Projects, ...reProjects]);
+        }
+      })
+      .catch(er => {
+        console.log(er);
+      })
+      .finally(() => {
+        console.log('Projects finally bllock');
+        setLoading(false);
+      });
+  };
 
   const getData = () => {
     setLoading(true);
@@ -82,6 +152,7 @@ export default function TelemarketingProjects(props) {
   }, [search]);
 
   function onItemPress(item) {
+    setShitfSelectionVisibility(true)
     console.log('onItemPress', props);
     // props.navigation.navigate('Flats', {
     //   projectId: item.id,
@@ -92,7 +163,7 @@ export default function TelemarketingProjects(props) {
     props.navigation.dispatch(
       StackActions.reset({
         index: 0,
-        actions: [NavigationActions.navigate({routeName: 'Home'})],
+        actions: [NavigationActions.navigate({ routeName: 'Home' })],
       }),
     );
   }
@@ -100,7 +171,7 @@ export default function TelemarketingProjects(props) {
     props.navigation.dispatch(
       StackActions.reset({
         index: 0,
-        actions: [NavigationActions.navigate({routeName: 'AddProducts'})],
+        actions: [NavigationActions.navigate({ routeName: 'AddProducts' })],
       }),
     );
   }
@@ -108,17 +179,45 @@ export default function TelemarketingProjects(props) {
     props.navigation.dispatch(
       StackActions.reset({
         index: 0,
-        actions: [NavigationActions.navigate({routeName: 'SaveEarn'})],
+        actions: [NavigationActions.navigate({ routeName: 'SaveEarn' })],
       }),
     );
   }
-  function onProjectsPress() {}
+  function onProjectsPress() { }
 
   return (
-    <View style={{flex: 1, width: '100%', backgroundColor: colors.background}}>
-      <ScrollView style={{flex: 1, width: '100%'}}>
+    <View style={{ flex: 1, width: '100%', backgroundColor: colors.background }}>
+
+      <View
+        style={{
+          width: '100%',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexDirection: 'row',
+          paddingHorizontal: spacing(20),
+        }}>
+        <HeaderTab
+          selected={selectedTab}
+          value={1}
+          onPress={() => setSelected(1)}
+          title={'Properties'}
+        />
+        <HeaderTab
+          selected={selectedTab}
+          value={2}
+          onPress={() => getProductsData(2)}
+          title={'Products'}
+        />
+        <HeaderTab
+          selected={selectedTab}
+          value={3}
+          onPress={() => getServices(3)}
+          title={'Services'}
+        />
+      </View>
+      <ScrollView style={{ flex: 1, width: '100%' }}>
         <SearchInput value={search} onChangeText={text => setSearch(text)} />
-        <View style={{height: 10}}></View>
+        <View style={{ height: 10 }}></View>
         <View
           style={{
             flexDirection: 'row',
@@ -140,6 +239,8 @@ export default function TelemarketingProjects(props) {
             filterList.map((item, index) => (
               <View>
                 <TelemarketingProjectItem
+                  // proceedForShiftSelection={proceedForShiftSelection}
+                  isCallerDedicated={isCallerDedicated}
                   onPress={() => onItemPress(item)}
                   // item={{
                   //   ...item,
@@ -168,13 +269,13 @@ export default function TelemarketingProjects(props) {
                 justifyContent: 'center',
                 flex: 1,
               }}>
-              <TextBox style={{fontSize: 16, color: colors.white}}>
+              <TextBox style={{ fontSize: 16, color: colors.white }}>
                 Data not available
               </TextBox>
             </View>
           )}
         </View>
-        <View style={{height: 70}}></View>
+        <View style={{ height: 70 }}></View>
       </ScrollView>
       <View
         style={{
@@ -191,6 +292,14 @@ export default function TelemarketingProjects(props) {
           onProfilePress={onProjectsPress}
         />
       </View>
+      {shiftSelectionVisibile && (
+        <TelecallerShiftModal
+          closeModal={() => setShitfSelectionVisibility(false)}
+          selectedShift={selectedShift}
+          setShift={selectedShift}
+        />
+      )
+      }
     </View>
   );
 }

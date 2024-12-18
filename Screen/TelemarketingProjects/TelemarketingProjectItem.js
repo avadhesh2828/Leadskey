@@ -1,5 +1,5 @@
-import React, {useEffect, useState} from 'react';
-import {View, Image, Text, StyleSheet, TouchableOpacity} from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { View, Image, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import {
   colors,
   fontSize,
@@ -13,14 +13,14 @@ import GradientButton from '../../Components/button/gradientButton';
 import Loader from '../../Components/loader';
 import PacksDialog from '../../Components/packsDialog';
 import ConfirmationDialog from '../../Components/confirmationDialog';
-import {projectsPriceList, reprojectsPriceList} from '../../api/auth';
-import {useUserInfo} from '../../contexts/userInfo';
+import { projectsPriceList, reprojectsPriceList } from '../../api/auth';
+import { useUserInfo } from '../../contexts/userInfo';
 import getAppConfig from '../../config/appconfig';
 
 export default function TelemarketingProjectItem(props) {
-  const {onPress} = props;
+  const { onPress, } = props;
   const siteBaseUrl = getAppConfig().siteBaseUrl;
-  const {user} = useUserInfo();
+  const { user } = useUserInfo();
   const phone = user?.mobile;
   const mpin = user?.mpin;
   const item = props?.item;
@@ -93,7 +93,7 @@ export default function TelemarketingProjectItem(props) {
         marginHorizontal: 10,
         padding: 10,
       }}>
-      <View style={{width: '100%', flexDirection: 'row'}}>
+      <View style={{ width: '100%', flexDirection: 'row' }}>
         <View
           style={{
             marginRight: 15,
@@ -111,7 +111,7 @@ export default function TelemarketingProjectItem(props) {
             }}
           />
         </View>
-        <View style={{flex: 1, paddingTop: 0}}>
+        <View style={{ flex: 1, paddingTop: 0 }}>
           <View
             style={{
               // backgroundColor: colors.primary,
@@ -134,7 +134,7 @@ export default function TelemarketingProjectItem(props) {
             }}>
             {item?.project_name}
           </Text>
-          <Text style={{color: colors.borderGray, fontSize: 14}}>
+          <Text style={{ color: colors.borderGray, fontSize: 14 }}>
             {item?.company_name}
           </Text>
 
@@ -145,9 +145,9 @@ export default function TelemarketingProjectItem(props) {
         </View>
       </View>
       <View
-        style={{flexDirection: 'row', alignItems: 'flex-end', marginTop: 20}}>
-        <View style={{flex: 1}}>
-          <Text
+        style={{ flexDirection: 'row', alignItems: 'flex-end', marginTop: 20 }}>
+        <View style={{ flex: 1 }}>
+          {!props.isCallerDedicated && <Text
             style={{
               color: colors.primary,
               fontSize: 16,
@@ -155,7 +155,7 @@ export default function TelemarketingProjectItem(props) {
               marginTop: 10,
             }}>
             Budget: ₹ {item?.tele_budget}
-          </Text>
+          </Text>}
           <Text
             style={{
               color: colors.primary,
@@ -184,18 +184,18 @@ export default function TelemarketingProjectItem(props) {
             {item.status === 0
               ? 'Under Verification'
               : item.status === 1
-              ? 'Published'
-              : item.status === 2
-              ? 'Approved'
-              : item.status === 3
-              ? 'Waiting to be published'
-              : item.status === 4
-              ? 'Cancelled'
-              : null}
+                ? 'Published'
+                : item.status === 2
+                  ? 'Approved'
+                  : item.status === 3
+                    ? 'Waiting to be published'
+                    : item.status === 4
+                      ? 'Cancelled'
+                      : null}
           </TextBox>
         ) : (
           <>
-            <GradientButton
+            {!props.isCallerDedicated && <GradientButton
               onPress={() => {
                 if (item.status === 1 && item.paid_amount === 0) {
                   // Upgrade subscription button funcality
@@ -224,59 +224,66 @@ export default function TelemarketingProjectItem(props) {
                     refetchData,
                   });
                 }
+
               }}
-              style={{alignItems: 'center'}}>
+              style={{ alignItems: 'center' }}>
               <Ionicons name="add" size={spacing(18)} color={colors.primary} />
-              <Text style={{color: colors.primary, fontWeight: 'bold'}}>
+              <Text style={{ color: colors.primary, fontWeight: 'bold' }}>
                 {' '}
                 Budget
               </Text>
-            </GradientButton>
+            </GradientButton>}
             <GradientButton
               onPress={() => {
                 console.log('Item1232332', item);
-                if (item.status === 1 && item.paid_amount === 0) {
-                  // Upgrade subscription button funcality
-                  setPay_type(1);
-                  setMessage('To assign Telecaller \n Need to upgrade package');
-                  setCancelText('Not now');
-                  setConfirmText('Upgrade');
-                  setShowDialog2(true);
-                } else if (item.status === 2) {
-                  // Publish button funcality
-                  setPay_type(1);
-                  setMessage('To assign Telecaller \n Need to Publish Project');
-                  setCancelText('Not now');
-                  setConfirmText('Publish');
-                  setShowDialog2(true);
-                } else if (item.status === 9) {
-                  // Renew button funcality
-                  setPay_type(9);
-                  setMessage('To assign Telecaller \n Need to Renew Project');
-                  setCancelText('Not now');
-                  setConfirmText('Renew');
-                  setShowDialog2(true);
-                } else if (
-                  item?.status === 1 &&
-                  item?.paid_amount > 0 &&
-                  item?.tele_budget === 0
-                ) {
-                  setMessage('To assign Telecaller \n Need to add Budget');
-                  setCancelText('Not now');
-                  setConfirmText('Add Budget');
-                  setShowDialog2(true);
-                } else if (item?.tele_budget === 0) {
-                  setMessage('To assign Telecaller \n Need to add Budget');
-                  setCancelText('Not now');
-                  setConfirmText('Add Budget');
-                  setShowDialog2(true);
-                } else {
-                  props.navigation.navigate('TelecallerAssignProject', {item});
+                if (props.isCallerDedicated) {
+                  onPress()
+                }
+                else {
+                  if (item.status === 1 && item.paid_amount === 0) {
+                    // Upgrade subscription button funcality
+                    setPay_type(1);
+                    setMessage('To assign Telecaller \n Need to upgrade package');
+                    setCancelText('Not now');
+                    setConfirmText('Upgrade');
+                    setShowDialog2(true);
+                  } else if (item.status === 2) {
+                    // Publish button funcality
+                    setPay_type(1);
+                    setMessage('To assign Telecaller \n Need to Publish Project');
+                    setCancelText('Not now');
+                    setConfirmText('Publish');
+                    setShowDialog2(true);
+                  } else if (item.status === 9) {
+                    // Renew button funcality
+                    setPay_type(9);
+                    setMessage('To assign Telecaller \n Need to Renew Project');
+                    setCancelText('Not now');
+                    setConfirmText('Renew');
+                    setShowDialog2(true);
+                  } else if (
+                    item?.status === 1 &&
+                    item?.paid_amount > 0 &&
+                    item?.tele_budget === 0
+                  ) {
+                    setMessage('To assign Telecaller \n Need to add Budget');
+                    setCancelText('Not now');
+                    setConfirmText('Add Budget');
+                    setShowDialog2(true);
+                  } else if (item?.tele_budget === 0) {
+                    setMessage('To assign Telecaller \n Need to add Budget');
+                    setCancelText('Not now');
+                    setConfirmText('Add Budget');
+                    setShowDialog2(true);
+                  } else {
+                    //popup open for shift(if budget is added)
+                    props.navigation.navigate('TelecallerAssignProject', { item });
+                  }
                 }
               }}
-              style={{alignItems: 'center'}}>
+              style={{ alignItems: 'center', alignSelf: 'flex-end' }}>
               <Ionicons name="add" size={spacing(18)} color={colors.primary} />
-              <Text style={{color: colors.primary, fontWeight: 'bold'}}>
+              <Text style={{ color: colors.primary, fontWeight: 'bold' }}>
                 {' '}
                 Telecaller
               </Text>

@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -9,13 +9,13 @@ import {
   Linking,
 } from 'react-native';
 import TabBar from '../../Components/TabBar';
-import {NavigationActions, StackActions} from 'react-navigation';
+import { NavigationActions, StackActions } from 'react-navigation';
 import TextBox from '../../Components/textBox';
-import {useUserInfo} from '../../contexts/userInfo';
-import {colors, spacing} from '../../constants/appStyles';
+import { useUserInfo } from '../../contexts/userInfo';
+import { colors, spacing } from '../../constants/appStyles';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import FeatherIcon from 'react-native-vector-icons/Feather';
-import {Shadow} from 'react-native-shadow-2';
+import { Shadow } from 'react-native-shadow-2';
 import ConfirmationDialog from '../../Components/confirmationDialog';
 import {
   activeInactiveTelecaller,
@@ -27,9 +27,9 @@ import Fontisto from 'react-native-vector-icons/Fontisto';
 import Loader from '../../Components/loader';
 import GlobleStyles from '../../Styles/GlobleStyles';
 import onPressTabNavigation from '../../util/navigation';
-import {acceptCallsPublisherRequest} from '../../api/auth';
+import { acceptCallsPublisherRequest } from '../../api/auth';
 export default function AssignTelecaller(props) {
-  const {user} = useUserInfo();
+  const { user } = useUserInfo();
 
   const phone = user?.mobile;
   const mpin = user?.mpin;
@@ -57,7 +57,7 @@ export default function AssignTelecaller(props) {
             ...item,
             isSent: true,
           }));
-          console.log('Data', [...Received, ...Sent]);
+          console.log('callers', [...Received, ...Sent]);
           setTelecallers([...Received, ...Sent]);
           let tempTele = [];
           [...Received, ...Sent].map(item =>
@@ -188,7 +188,7 @@ export default function AssignTelecaller(props) {
   }
 
   return (
-    <View style={{flex: 1, width: '100%', backgroundColor: colors.background}}>
+    <View style={{ flex: 1, width: '100%', backgroundColor: colors.background }}>
       <View
         style={{
           flexDirection: 'row',
@@ -208,7 +208,7 @@ export default function AssignTelecaller(props) {
         </TouchableOpacity>
         <Text style={styles.realstateText}>TELEMARKETING</Text>
       </View>
-      <ScrollView style={{flex: 1, width: '100%', marginBottom: 5}}>
+      <ScrollView style={{ flex: 1, width: '100%', marginBottom: 5 }}>
         <View
           style={{
             flex: 1,
@@ -226,14 +226,15 @@ export default function AssignTelecaller(props) {
                 activeOpacity={0.9}
                 style={styles.touchStyle}
                 onPress={() => {
-                  onPressNavigation('TelemarketingProjects');
+                  props.navigation.navigate('ChooseTeleCaller')
+                  // onPressNavigation('TelemarketingProjects');
                 }}>
                 <Image
-                  style={[styles.imageStyle, {tintColor: '#71c837'}]}
+                  style={[styles.imageStyle, { tintColor: '#71c837' }]}
                   resizeMode="contain"
                   source={require('../../assets/icon_images/assignTelecaller.png')}
                 />
-                <TextBox style={[styles.lableText, {paddingLeft: spacing(10)}]}>
+                <TextBox style={[styles.lableText, { paddingLeft: spacing(10) }]}>
                   Assign Telecaller
                 </TextBox>
               </TouchableOpacity>
@@ -250,11 +251,11 @@ export default function AssignTelecaller(props) {
                   // onPressNavigation('PublisherRequest');
                 }}>
                 <Image
-                  style={[styles.imageStyle, {tintColor: colors.skyblue}]}
+                  style={[styles.imageStyle, { tintColor: colors.skyblue }]}
                   resizeMode="contain"
                   source={require('../../assets/icon_images/phone.png')}
                 />
-                <TextBox style={[styles.lableText, {paddingLeft: spacing(10)}]}>
+                <TextBox style={[styles.lableText, { paddingLeft: spacing(10) }]}>
                   Dedicated No.
                 </TextBox>
               </TouchableOpacity>
@@ -271,11 +272,11 @@ export default function AssignTelecaller(props) {
                   onPressNavigation('PublisherRequest');
                 }}>
                 <Image
-                  style={[styles.imageStyle, {tintColor: 'yellow'}]}
+                  style={[styles.imageStyle, { tintColor: 'yellow' }]}
                   resizeMode="contain"
                   source={require('../../assets/icon_images/telecallerRequest.png')}
                 />
-                <TextBox style={[styles.lableText, {paddingLeft: spacing(10)}]}>
+                <TextBox style={[styles.lableText, { paddingLeft: spacing(10) }]}>
                   Telecaller Request
                 </TextBox>
               </TouchableOpacity>
@@ -321,8 +322,8 @@ export default function AssignTelecaller(props) {
                   source={
                     item?.telecaller_photo
                       ? {
-                          uri: `https://myleadskey.com/public/telecallerPhotos/${item?.telecaller_photo}`,
-                        }
+                        uri: `https://myleadskey.com/public/telecallerPhotos/${item?.telecaller_photo}`,
+                      }
                       : require('../../assets/icon_images/userProfile.png')
                   }
                 />
@@ -340,7 +341,7 @@ export default function AssignTelecaller(props) {
                   <TextBox
                     style={[
                       styles.lableCaller,
-                      {fontSize: 14, color: colors.gray},
+                      { fontSize: 14, color: colors.gray },
                     ]}>
                     {item?.project_name
                       ? item?.project_name
@@ -349,7 +350,7 @@ export default function AssignTelecaller(props) {
                 </View>
                 <TouchableOpacity
                   onPress={() =>
-                    props.navigation.navigate('CallsListPublisher', {item})
+                    props.navigation.navigate('CallsListPublisher', { item })
                   }
                   style={{
                     borderWidth: 1,
@@ -361,7 +362,7 @@ export default function AssignTelecaller(props) {
                     alignItems: 'center',
                     justifyContent: 'center',
                   }}>
-                  <TextBox style={{color: colors.gray, fontWeight: 'bold'}}>
+                  <TextBox style={{ color: colors.gray, fontWeight: 'bold' }}>
                     {/* <Ionicons color={colors.white} name="logo-whatsapp" size={25} />{' '} */}
                     Call List{' '}
                   </TextBox>
@@ -384,45 +385,68 @@ export default function AssignTelecaller(props) {
               <View
                 style={{
                   flexDirection: 'row',
-                  justifyContent: 'flex-start',
+                  justifyContent: 'space-between',
                   alignItems: 'center',
+                  width: '100%'
                 }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                  <TouchableOpacity
+                    onPress={() => {
+                      setChecked({ ...checked, [index]: !checked[index] });
+                      let active_inactive = checked[index] ? 0 : 1;
+                      console.log('active_inactive', active_inactive);
+                      setActiveInactive(item?.req_id, active_inactive);
+                    }}
+                    style={{
+                      // backgroundColor: 'yellow',
+                      justifyContent: 'center',
+                      marginVertical: spacing(10),
+                      padding: spacing(5),
+                      width: undefined,
+                      minWidth: 50,
+                      height: undefined,
+                      minHeight: 50,
+                    }}>
+                    {isLoading ? (
+                      <Loader large />
+                    ) : checked[index] ? (
+                      <Fontisto
+                        color={colors.gray}
+                        name="checkbox-active"
+                        size={20}
+                      />
+                    ) : (
+                      <Fontisto
+                        color={colors.gray}
+                        name="checkbox-passive"
+                        size={20}
+                      />
+                    )}
+                  </TouchableOpacity>
+                  <TextBox style={{ color: colors.gray, fontWeight: 'bold' }}>
+                    Activate/Deactive
+                  </TextBox>
+                </View>
                 <TouchableOpacity
                   onPress={() => {
-                    setChecked({...checked, [index]: !checked[index]});
-                    let active_inactive = checked[index] ? 0 : 1;
-                    console.log('active_inactive', active_inactive);
-                    setActiveInactive(item?.req_id, active_inactive);
+                    //pay salary screen
                   }}
                   style={{
-                    // backgroundColor: 'yellow',
+                    borderWidth: 1,
+                    borderColor: colors.gray,
+                    borderRadius: spacing(10),
+                    flexDirection: 'row',
+                    paddingVertical: spacing(8),
+                    paddingHorizontal: spacing(10),
+                    alignItems: 'center',
                     justifyContent: 'center',
-                    marginVertical: spacing(10),
-                    padding: spacing(5),
-                    width: undefined,
-                    minWidth: 50,
-                    height: undefined,
-                    minHeight: 50,
+                    // alignSelf: 'flex-end',
                   }}>
-                  {isLoading ? (
-                    <Loader large />
-                  ) : checked[index] ? (
-                    <Fontisto
-                      color={colors.gray}
-                      name="checkbox-active"
-                      size={20}
-                    />
-                  ) : (
-                    <Fontisto
-                      color={colors.gray}
-                      name="checkbox-passive"
-                      size={20}
-                    />
-                  )}
+                  <TextBox style={{ color: colors.gray, fontWeight: 'bold' }}>
+                    {/* <Ionicons color={colors.white} name="logo-whatsapp" size={25} />{' '} */}
+                    Pay Salary
+                  </TextBox>
                 </TouchableOpacity>
-                <TextBox style={{color: colors.gray, fontWeight: 'bold'}}>
-                  Activate/Deactive
-                </TextBox>
               </View>
               <View
                 style={{
@@ -467,7 +491,7 @@ export default function AssignTelecaller(props) {
                   <Text
                     style={[
                       styles.lableText,
-                      {fontSize: 14, paddingHorizontal: spacing(5)},
+                      { fontSize: 14, paddingHorizontal: spacing(5) },
                     ]}>
                     Reports
                   </Text>
@@ -518,7 +542,7 @@ export default function AssignTelecaller(props) {
                   <Text
                     style={[
                       styles.lableText,
-                      {fontSize: 14, paddingHorizontal: spacing(5)},
+                      { fontSize: 14, paddingHorizontal: spacing(5) },
                     ]}>
                     Discuss
                   </Text>
@@ -560,7 +584,7 @@ export default function AssignTelecaller(props) {
           ))
         ) : (
           <View style={GlobleStyles.NoDataScreen}>
-            <TextBox style={{fontSize: 16, color: colors.white}}>
+            <TextBox style={{ fontSize: 16, color: colors.white }}>
               No Assigned Telecaller
             </TextBox>
           </View>
@@ -666,7 +690,7 @@ const styles = StyleSheet.create({
     borderColor: colors.black,
     borderWidth: spacing(0.3),
     shadowColor: colors.background3,
-    shadowOffset: {width: 2, height: 2},
+    shadowOffset: { width: 2, height: 2 },
     shadowOpacity: 0.8,
     shadowRadius: 3,
   },

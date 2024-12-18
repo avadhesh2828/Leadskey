@@ -1,5 +1,5 @@
-import {createStackNavigator} from 'react-navigation-stack';
-import {createAppContainer} from 'react-navigation';
+import { createStackNavigator } from 'react-navigation-stack';
+import { createAppContainer } from 'react-navigation';
 import Verification from '../Screen/Verification';
 import RegisterScreen from '../Screen/RegisterScreen';
 import Home from '../Screen/Home';
@@ -16,7 +16,7 @@ import Invest from '../Screen/Invest';
 import Profile from '../Screen/Profile';
 import ProjectDetails from '../Screen/ProjectDetails';
 import Header from '../Components/Header';
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import BuyGoldCoins from '../Screen/GoldScreens/BuyGoldCoins';
 import BuyGoldCoin from '../Screen/GoldScreens/BuyGoldCoin';
 import SellGoldCoins from '../Screen/GoldScreens/SellGoldCoins';
@@ -25,8 +25,8 @@ import InvestOnGoldDetails from '../Screen/GoldScreens/InvestOnGoldDetails';
 import Reedem from '../Screen/GoldScreens/Reedem';
 import ReedemDetails from '../Screen/GoldScreens/ReedemDetails';
 import NoNetScreen from '../Screen/NoNetScreen';
-import {Button, Linking, Text, TouchableOpacity, View} from 'react-native';
-import {useUserInfo} from '../contexts/userInfo';
+import { Button, Linking, Text, TouchableOpacity, View } from 'react-native';
+import { useUserInfo } from '../contexts/userInfo';
 import ForgetPassword from '../Screen/ForgetPassword';
 import VerifyPasswordOtp from '../Screen/ForgetPassword/VerifyPasswordOtp';
 import SetForgetPassword from '../Screen/ForgetPassword/SetForgetPassword';
@@ -40,7 +40,7 @@ import Bid from '../Screen/Bid';
 import PostProject from '../Screen/PostProject';
 import MyProjects from '../Screen/PostProject/MyProjects';
 import Notification from '../Screen/Notification/index';
-import {colors, spacing} from '../constants/appStyles';
+import { colors, spacing } from '../constants/appStyles';
 import AboutUs from '../Screen/AboutUs';
 import BuyRequestsList from '../Screen/PostProject/BuyRequestsList';
 import LinearGradient from 'react-native-linear-gradient';
@@ -109,8 +109,8 @@ import AuthAgentEnquiries from '../Screen/AgentDashboard/AuthAgentEnquiries';
 import RealEstateAgents from '../Screen/AgentDashboard/RealEstateAgents';
 import AgentsDetails from '../Screen/AgentDashboard/AgentsDetails';
 import Help from '../Screen/Help';
-import {deleteMyProperty, myRealestateProjects} from '../api/auth';
-import {Toast} from 'react-native-toast-message/lib/src/Toast';
+import { deleteMyProperty, myRealestateProjects } from '../api/auth';
+import { Toast } from 'react-native-toast-message/lib/src/Toast';
 import Services from '../Screen/Services';
 import ServicesDetails from '../Screen/ServicesDetails';
 import ShareAndEarn from '../Screen/ShareAndEarn';
@@ -136,10 +136,11 @@ import Contact from '../Screen/Contact';
 import TeleCaller from '../Components/Telecaller/index';
 import AddTelecallerShift from '../Screen/Telecaller/AddTelecallerShift';
 import DedicatedTeleCaller from '../Components/Telecaller/index';
+import ChooseTeleCaller from '../Components/Telecaller/ChooseTeleCaller';
 
-const Title = ({title, color}) => (
+const Title = ({ title, color }) => (
   <Text
-    style={{fontSize: 20, fontWeight: 'bold', color: color || colors.white}}>
+    style={{ fontSize: 20, fontWeight: 'bold', color: color || colors.white }}>
     {title}
   </Text>
 );
@@ -157,7 +158,7 @@ const headerGradientStyle = {
 const headerTintColor = '#fff';
 
 const RealEstateRightButton = props => {
-  const {user} = useUserInfo();
+  const { user } = useUserInfo();
 
   const phone = user?.mobile;
   const mpin = user?.mpin;
@@ -205,11 +206,11 @@ const RealEstateRightButton = props => {
     });
   };
   return (
-    <View style={{justifyContent: 'center', alignItems: 'center'}}>
+    <View style={{ justifyContent: 'center', alignItems: 'center' }}>
       <GradientButton
         onPress={() => {
           propertyData.length > 0 &&
-          !propertyData[propertyData?.length - 1]?.image1
+            !propertyData[propertyData?.length - 1]?.image1
             ? setShowPropertyDialog(true)
             : props.navigation.navigate('AddProperty');
         }}>
@@ -272,12 +273,6 @@ const screens = {
       headerShown: false,
     },
   },
-  VerifyMPIN: {
-    screen: VerifyMPIN,
-    navigationOptions: {
-      headerShown: false,
-    },
-  },
   AddTelecallerShift: {
     screen: AddTelecallerShift,
     navigationOptions: {
@@ -287,8 +282,8 @@ const screens = {
     },
   },
 
-  TeleCaller: {
-    screen: TeleCaller,
+  ChooseTeleCaller: {
+    screen: ChooseTeleCaller,
     navigationOptions: {
       headerShown: false,
     },
@@ -310,7 +305,7 @@ const screens = {
 
   ProductsDetails: {
     screen: ProductsDetails,
-    navigationOptions: ({navigation}) => {
+    navigationOptions: ({ navigation }) => {
       return {
         headerTitle: () => <Title title="Product Details" />,
         headerStyle,
@@ -322,7 +317,7 @@ const screens = {
 
   ProductsShowCase: {
     screen: ProductsShowCase,
-    navigationOptions: ({navigation}) => {
+    navigationOptions: ({ navigation }) => {
       return {
         headerTitle: () => <Title title="Products" />,
         headerStyle,
@@ -747,20 +742,20 @@ const screens = {
   },
   TelecallerTelemarketingProjects: {
     screen: TelecallerTelemarketingProjects,
-    navigationOptions: ({navigation}) => {
+    navigationOptions: ({ navigation }) => {
       return {
         headerTitle: () => <Title title="Telemarketing" />,
         headerStyle,
         headerTintColor,
         headerRight: () => (
-          <View style={{justifyContent: 'center', alignItems: 'center'}}>
+          <View style={{ justifyContent: 'center', alignItems: 'center' }}>
             <TouchableOpacity
               onPress={() => {
                 navigation.navigate('AddTelecallerProfile');
               }}>
               <LinearGradient
-                start={{x: 0, y: 0}}
-                end={{x: 0, y: 1}}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 0, y: 1 }}
                 colors={['#96939e', '#2b263e']}
                 style={{
                   marginRight: 10,
@@ -802,20 +797,20 @@ const screens = {
   },
   Projects: {
     screen: Projects,
-    navigationOptions: ({navigation}) => {
+    navigationOptions: ({ navigation }) => {
       return {
         headerTitle: () => <Title title="Projects" />,
         headerStyle,
         headerTintColor,
         headerRight: () => (
-          <View style={{justifyContent: 'center', alignItems: 'center'}}>
+          <View style={{ justifyContent: 'center', alignItems: 'center' }}>
             <TouchableOpacity
               onPress={() => {
                 navigation.navigate('PostProject');
               }}>
               <LinearGradient
-                start={{x: 0, y: 0}}
-                end={{x: 0, y: 1}}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 0, y: 1 }}
                 colors={['#96939e', '#2b263e']}
                 style={{
                   marginRight: 10,
@@ -845,7 +840,7 @@ const screens = {
 
   TelemarketingProjects: {
     screen: TelemarketingProjects,
-    navigationOptions: ({navigation}) => {
+    navigationOptions: ({ navigation }) => {
       return {
         headerTitle: () => <Title title="Projects to telemarketing" />,
         headerStyle,
@@ -857,7 +852,7 @@ const screens = {
 
   TelemarketingBudget: {
     screen: TelemarketingBudget,
-    navigationOptions: ({navigation}) => {
+    navigationOptions: ({ navigation }) => {
       return {
         headerTitle: () => <Title title="Add Budget" />,
         headerStyle,
@@ -869,7 +864,7 @@ const screens = {
 
   RealEstates: {
     screen: RealEstates,
-    navigationOptions: ({navigation}) => {
+    navigationOptions: ({ navigation }) => {
       return {
         headerTitle: () => <Title title="Realestate" />,
         headerStyle,
@@ -890,7 +885,7 @@ const screens = {
 
   Services: {
     screen: Services,
-    navigationOptions: ({navigation}) => {
+    navigationOptions: ({ navigation }) => {
       return {
         headerTitle: () => <Title title="Services" />,
         headerStyle,
@@ -953,20 +948,20 @@ const screens = {
   },
   MyProjects: {
     screen: MyProjects,
-    navigationOptions: ({navigation}) => {
+    navigationOptions: ({ navigation }) => {
       return {
         headerTitle: () => <Title title="My Projects" />,
         headerStyle,
         headerTintColor,
         headerRight: () => (
-          <View style={{justifyContent: 'center', alignItems: 'center'}}>
+          <View style={{ justifyContent: 'center', alignItems: 'center' }}>
             <TouchableOpacity
               onPress={() => {
                 navigation.navigate('BuyRequestsList');
               }}>
               <LinearGradient
-                start={{x: 0, y: 0}}
-                end={{x: 0, y: 1}}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 0, y: 1 }}
                 colors={['#96939e', '#2b263e']}
                 style={{
                   marginRight: 10,
@@ -1129,7 +1124,7 @@ const screens = {
       headerTitle: () => <Title title="Invest on Gold" color="#000" />,
     },
   },
-  Reedem: {screen: Reedem},
+  Reedem: { screen: Reedem },
   ReedemDetails: {
     screen: ReedemDetails,
     navigationOptions: {
@@ -1144,7 +1139,7 @@ const screens = {
       headerTintColor,
     },
   },
-  Bid: {screen: Bid},
+  Bid: { screen: Bid },
   Profile: {
     screen: Profile,
     navigationOptions: {
@@ -1163,20 +1158,20 @@ const screens = {
   },
   ProfileExpert: {
     screen: ProfileExpert,
-    navigationOptions: ({navigation}) => {
+    navigationOptions: ({ navigation }) => {
       return {
         headerTitle: () => <Title title="Profile Expert" />,
         headerStyle,
         headerTintColor,
         headerRight: () => (
-          <View style={{justifyContent: 'center', alignItems: 'center'}}>
+          <View style={{ justifyContent: 'center', alignItems: 'center' }}>
             <TouchableOpacity
               onPress={() => {
                 navigation.navigate('Leads');
               }}>
               <LinearGradient
-                start={{x: 0, y: 0}}
-                end={{x: 0, y: 1}}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 0, y: 1 }}
                 colors={['#96939e', '#2b263e']}
                 style={{
                   marginRight: 10,
@@ -1266,7 +1261,7 @@ const Loginstack = {
     screen: SetPassword,
     navigationOptions: {
       headerTitle: () => <Title title="Set m-PIN" />,
-      headerStyle: {backgroundColor: '#374158'},
+      headerStyle: { backgroundColor: '#374158' },
       headerTintColor,
     },
   },
@@ -1274,7 +1269,7 @@ const Loginstack = {
     screen: Verification,
     navigationOptions: {
       headerTitle: () => <Title title="Verification" />,
-      headerStyle: {backgroundColor: '#374158'},
+      headerStyle: { backgroundColor: '#374158' },
       headerTintColor,
     },
   },
@@ -1284,7 +1279,7 @@ const Loginstack = {
       headerTitle: () => (
         <Title title="Set Password and m-PIN" color={colors.white} />
       ),
-      headerStyle: {backgroundColor: colors.background},
+      headerStyle: { backgroundColor: colors.background },
     },
   },
 
@@ -1307,7 +1302,7 @@ const Stack = createAppContainer(createStackNavigator(Loginstack));
 const HomeStack = createAppContainer(createStackNavigator(screens));
 const NoNetstack = createAppContainer(createStackNavigator(noNetstackdata));
 function Routes() {
-  const {isSignIn, netInfo = {}, user = {}} = useUserInfo();
+  const { isSignIn, netInfo = {}, user = {} } = useUserInfo();
   console.log('Routes isSignInd', isSignIn, netInfo);
 
   if (!netInfo.isConnected) {
